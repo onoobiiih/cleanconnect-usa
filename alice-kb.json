@@ -189,9 +189,9 @@
    "es": "¿Diferencia entre Oro y Diamante?"
   },
   "a": {
-   "en": "Bronze $19.99/month: up to 30 clients, 1 team member, 15 proposals, 20 ALICE uses/day. Silver $39.99: unlimited clients, 3 team members, 60 proposals, 60 ALICE/day, invoices, expenses, photo quotes. Gold $79.99: up to 15 team members, unlimited proposals, 200 ALICE/day, plus Helper SOS, AI marketing, growth advisor, receipt reading, stock and accountant reports. Diamond $149.99: everything in Gold plus unlimited team, 1,000 ALICE/day and multi-branch. New accounts get a 14-day free trial.",
-   "pt": "Bronze US$ 19,99/mês: até 30 clientes, 1 pessoa na equipe, 15 propostas, 20 usos da ALICE por dia. Prata US$ 39,99: clientes ilimitados, 3 pessoas, 60 propostas, 60 ALICE/dia, invoices, despesas e orçamento por fotos. Ouro US$ 79,99: até 15 pessoas, propostas ilimitadas, 200 ALICE/dia, Helper SOS, marketing com IA, consultor de crescimento, leitura de recibos, estoque e relatórios para contador. Diamante US$ 149,99: tudo do Ouro, mais equipe ilimitada, 1.000 ALICE/dia e múltiplas filiais. Contas novas têm 14 dias grátis.",
-   "es": "Bronce US$19.99/mes: hasta 30 clientes, 1 persona, 15 propuestas, 20 usos de ALICE al día. Plata US$39.99: clientes ilimitados, 3 personas, 60 propuestas, 60 ALICE/día, facturas, gastos y cotización por fotos. Oro US$79.99: hasta 15 personas, propuestas ilimitadas, 200 ALICE/día, Helper SOS, marketing con IA, asesor de crecimiento, lectura de recibos, inventario e informes. Diamante US$149.99: todo lo de Oro más equipo ilimitado, 1,000 ALICE/día y múltiples sucursales. Cuentas nuevas tienen 14 días gratis."
+   "en": "Bronze $19.99/month: up to 30 clients, 1 team member, 15 proposals, 20 ALICE uses/day. Silver $39.99: unlimited clients, 3 team members, 60 proposals, 60 ALICE/day, invoices, expenses, photo quotes. Gold $79.99: up to 15 team members, unlimited proposals, 200 ALICE/day, plus Helper SOS, AI marketing, growth advisor, receipt reading, stock and accountant reports. Diamond $149.99: everything in Gold plus unlimited team, 1,000 ALICE/day and multi-branch. New accounts get a 14-day free trial. GIH AI per month: Bronze 5 texts + 1 video (5s); Silver 15 texts + 3 videos (10s) with narration and scheduling; Gold 40 texts + 8 videos (15s) plus automatic marketing; Diamond 100 texts + 20 videos (30s) and premium brand memory. Verification depends on document approval, on any plan.",
+   "pt": "Bronze US$ 19,99/mês: até 30 clientes, 1 pessoa na equipe, 15 propostas, 20 usos da ALICE por dia. Prata US$ 39,99: clientes ilimitados, 3 pessoas, 60 propostas, 60 ALICE/dia, invoices, despesas e orçamento por fotos. Ouro US$ 79,99: até 15 pessoas, propostas ilimitadas, 200 ALICE/dia, Helper SOS, marketing com IA, consultor de crescimento, leitura de recibos, estoque e relatórios para contador. Diamante US$ 149,99: tudo do Ouro, mais equipe ilimitada, 1.000 ALICE/dia e múltiplas filiais. Contas novas têm 14 dias grátis. GIH IA por mês: Bronze 5 textos + 1 vídeo (5s); Prata 15 textos + 3 vídeos (10s) com narração e publicações programadas; Ouro 40 textos + 8 vídeos (15s) e marketing automático; Diamante 100 textos + 20 vídeos (30s) e memória premium da marca. A verificação depende da aprovação dos documentos, em qualquer pacote.",
+   "es": "Bronce US$19.99/mes: hasta 30 clientes, 1 persona, 15 propuestas, 20 usos de ALICE al día. Plata US$39.99: clientes ilimitados, 3 personas, 60 propuestas, 60 ALICE/día, facturas, gastos y cotización por fotos. Oro US$79.99: hasta 15 personas, propuestas ilimitadas, 200 ALICE/día, Helper SOS, marketing con IA, asesor de crecimiento, lectura de recibos, inventario e informes. Diamante US$149.99: todo lo de Oro más equipo ilimitado, 1,000 ALICE/día y múltiples sucursales. Cuentas nuevas tienen 14 días gratis. GIH IA por mes: Bronce 5 textos + 1 video (5s); Plata 15 textos + 3 videos (10s) con narración y programación; Oro 40 textos + 8 videos (15s) y marketing automático; Diamante 100 textos + 20 videos (30s) y memoria premium. La verificación depende de la aprobación de documentos."
   }
  },
  {
@@ -327,6 +327,66 @@
    "en": "Yes. Each company must approve you separately. Schedules, permissions and time punches stay separate for each company. See them in Profile → My companies.",
    "pt": "Sim. Cada companhia precisa aprovar você separadamente. Agendas, permissões e registros de ponto ficam separados por companhia. Veja em Perfil → Minhas companhias.",
    "es": "Sí. Cada compañía debe aprobarte por separado. Agendas, permisos y registros quedan separados por compañía. Míralos en Perfil → Mis compañías."
+  }
+ },
+ {
+  "id": "kb23",
+  "tags": "verificacao verification aprovacao approval documentos documents seguro insurance selo badge verified",
+  "open": "bizApp",
+  "q": {
+   "en": "How does company verification work?",
+   "pt": "Como funciona a verificação da companhia?",
+   "es": "¿Cómo funciona la verificación de la compañía?"
+  },
+  "a": {
+   "en": "Business → Manage company → Documents & insurance. Fill in the 5 short steps (company, documents, insurance with the Certificate of Insurance, extra info, review) and tap Send for review. The CleanConnect team checks them and may ask for more info. After approval you can get the Verified Business and Insurance Verified badges. Until then you can set everything up but don't show publicly as a verified company. Badges can't be bought.",
+   "pt": "Negócios → Gerenciar companhia → Documentação e seguro. Preencha as 5 etapas curtas (empresa, documentos, seguro com o Certificate of Insurance, complementar e revisão) e toque em Enviar para análise. A equipe do CleanConnect confere e pode pedir mais informações. Depois da aprovação você pode receber os selos Verified Business e Insurance Verified. Até lá você configura tudo, mas não aparece publicamente como companhia verificada. Selos não podem ser comprados.",
+   "es": "Negocios → Gestionar compañía → Documentos y seguro. Completa los 5 pasos (empresa, documentos, seguro con el Certificate of Insurance, complementario y revisión) y toca Enviar a revisión. El equipo de CleanConnect revisa y puede pedir más información. Tras la aprobación puedes recibir los sellos Verified Business e Insurance Verified. Los sellos no se compran."
+  }
+ },
+ {
+  "id": "kb24",
+  "tags": "cores colors tema theme identidade visual identity brand",
+  "open": "bizTheme",
+  "q": {
+   "en": "How do I use my logo colors in the app?",
+   "pt": "Como uso as cores da minha logomarca no app?",
+   "es": "¿Cómo uso los colores de mi logo?"
+  },
+  "a": {
+   "en": "Business → Manage company → Visual identity. Choose “Use my logo colors” (the app reads the main colors of your logo), “Choose colors”, or the CleanConnect default. Check the preview and tap Apply. Only the colors of your company area, your team's panel and your public page change.",
+   "pt": "Negócios → Gerenciar companhia → Identidade visual. Escolha “Usar as cores da logomarca” (o app lê as cores principais da sua logo), “Escolher cores” ou o padrão do CleanConnect. Confira a prévia e toque em Aplicar. Só mudam as cores da área da companhia, do painel da equipe e da sua página.",
+   "es": "Negocios → Gestionar compañía → Identidad visual. Elige “Usar los colores del logo”, “Elegir colores” o el predeterminado. Revisa la vista previa y toca Aplicar."
+  }
+ },
+ {
+  "id": "kb25",
+  "tags": "curriculo resume cv perfil profissional experiencia",
+  "open": "me",
+  "q": {
+   "en": "How do I create my résumé?",
+   "pt": "Como crio meu currículo?",
+   "es": "¿Cómo creo mi currículum?"
+  },
+  "a": {
+   "en": "Profile → My résumé. Fill in languages, experience, availability and a short presentation, and add a PDF if you have one. Under each item choose whether companies can see it. Your work history inside the app is marked “Verified by CleanConnect”; what you type is marked as declared by you. Age is optional and never used to rank candidates.",
+   "pt": "Perfil → Meu currículo. Preencha idiomas, experiência, disponibilidade e uma pequena apresentação, e anexe um PDF se tiver. Embaixo de cada item escolha se as companhias podem ver. Seu histórico de trabalho dentro do app aparece como “Verificado pelo CleanConnect”; o que você escreve aparece como declarado por você. A idade é opcional e nunca é usada para classificar candidatas.",
+   "es": "Perfil → Mi currículum. Completa idiomas, experiencia, disponibilidad y una presentación, y agrega un PDF si tienes. Elige qué pueden ver las compañías. Tu historial en la app aparece como “Verificado por CleanConnect”."
+  }
+ },
+ {
+  "id": "kb26",
+  "tags": "perfil empresarial pagina business page sobre about portfolio fotos photos whatsapp instagram",
+  "open": "bizPage",
+  "q": {
+   "en": "How do I set up my business page?",
+   "pt": "Como monto a página da minha companhia?",
+   "es": "¿Cómo armo la página de mi compañía?"
+  },
+  "a": {
+   "en": "Business → Manage company → Business profile: slogan, “About our company”, services, areas, languages, hours, WhatsApp, Instagram, Facebook, website and up to 4 portfolio photos (you confirm you have permission for clients' homes; AI images are labeled illustrative). Clients see buttons to chat, WhatsApp you with a ready message, open your Instagram, follow you and request a quote.",
+   "pt": "Negócios → Gerenciar companhia → Perfil empresarial: slogan, “Sobre nossa companhia”, serviços, regiões, idiomas, horários, WhatsApp, Instagram, Facebook, site e até 4 fotos de portfólio (você confirma que tem autorização das casas das clientes; imagens de IA aparecem como ilustrativas). As clientes veem botões para conversar, chamar no WhatsApp com mensagem pronta, abrir seu Instagram, seguir e pedir orçamento.",
+   "es": "Negocios → Gestionar compañía → Perfil empresarial: eslogan, “Sobre nuestra compañía”, servicios, zonas, idiomas, horario, redes y hasta 4 fotos de portafolio. Los clientes ven botones para chatear, WhatsApp con mensaje listo, Instagram, seguir y pedir cotización."
   }
  }
 ]

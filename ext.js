@@ -54,7 +54,9 @@ module.exports = function ext(ctx) {
     if (col === 'tnotes' || col === 'hphotos') return d.company === me || await hasAccess(me, d.company);
     return false;
   }
-  async function pubView(d) { // public profile + server-owned fields
+  async function fullUser(id) { const i = await userById(id); return i ? await store.get('user:' + crypto.createHash('sha256').update(String(i.email).trim().toLowerCase()).digest('hex'), null) : null; }
+  function pubView(d) { // an expired insurance loses its badge automatically
+    if (d && d.badges && d.badges.includes('insurance') && d.insEnd && d.insEnd < new Date().toISOString().slice(0, 10)) return { ...d, badges: d.badges.filter(b => b !== 'insurance'), insExpired: true };
     return d;
   }
   async function colRoutes(req, res, p, me) {
@@ -63,7 +65,7 @@ module.exports = function ext(ctx) {
     if (req.method === 'GET' && !id) {
       const all = await store.list(K); const out = [];
       const since = +new URL(req.url, 'http://x').searchParams.get('since') || 0;
-      for (const d of all) if ((d._ts || 0) > since && await canRead(col, d, me)) out.push(col === 'hphotos' ? { id: d.id, company: d.company, ts: d.ts } : d);
+      for (const d of all) if ((d._ts || 0) > since && await canRead(col, d, me)) out.push(col === 'hphotos' ? { id: d.id, company: d.company, ts: d.ts } : col === 'pub' ? pubView(d) : d);
       return send(res, 200, { docs: col === 'punches' ? out.sort((a, b) => b.ts - a.ts).slice(0, 3000) : out, now: Date.now() });
     }
     if (!id) return send(res, 400, { error: 'id' });
@@ -81,7 +83,9 @@ module.exports = function ext(ctx) {
       if (col === 'pub') {
         if (id !== me) return send(res, 403, { error: 'forbidden' });
         const base = patch ? (cur || {}) : {}; next = { ...base, ...data };
-        next.verified = cur ? !!cur.verified : false; next.suspended = cur ? !!cur.suspended : false; // admin-only
+        { const fu = await fullUser(me); const app = await store.get('app:' + me, null); // server-owned fields: only the admin changes them
+          next.acctStatus = (fu && fu.status) || 'incomplete'; next.badges = (fu && fu.badges) || []; next.verified = ['approved', 'verified'].includes(next.acctStatus) && next.badges.length > 0;
+          next.insEnd = app && app.insurance ? app.insurance.end || '' : ''; next.suspended = next.acctStatus === 'suspended'; delete next.insured; }
         next.cleanId = await ensureCleanId(me);
         const act = (await membershipsOf(me)).filter(x => ACCESS.includes(x.status)).sort((a, b) => (b.since || 0) - (a.since || 0));
         next.company = act[0] ? act[0].company : ''; next.companies = act.map(x => x.company);
@@ -142,7 +146,7 @@ module.exports = function ext(ctx) {
     // --- my identity ---
     if (p === '/api/id' && req.method === 'GET') {
       const mems = await membershipsOf(me); const out = [];
-      for (const mm of mems) { const b = await bizOf(mm.company, true); out.push({ company: mm.company, bizId: b.bizId, bizName: b.name, logo: b.logo ? '/media/' + b.logo : '', status: mm.status, role: mm.role, perms: ACCESS.includes(mm.status) ? mm.perms || [] : [], note: mm.note || '', requestedAt: mm.requestedAt }); }
+      for (const mm of mems) { const b = await bizOf(mm.company, true); out.push({ company: mm.company, bizId: b.bizId, bizName: b.name, logo: b.logo ? '/media/' + b.logo : '', theme: ACCESS.includes(mm.status) ? b.theme || null : null, status: mm.status, role: mm.role, perms: ACCESS.includes(mm.status) ? mm.perms || [] : [], note: mm.note || '', requestedAt: mm.requestedAt }); }
       const own = await bizOf(me, false);
       return send(res, 200, { cleanId: await ensureCleanId(me), biz: own ? { ...own, logo: own.logo ? '/media/' + own.logo : '', cover: own.cover ? '/media/' + own.cover : '' } : null, memberships: out });
     }
@@ -153,6 +157,7 @@ module.exports = function ext(ctx) {
         const cur = await bizOf(me, true); const okMedia = v => v === '' || (/^[a-f0-9-]{36}$/.test(v || '') && true);
         const next = { ...cur }; if ('name' in b) next.name = str(b.name, 80);
         if ('logo' in b && okMedia(b.logo)) next.logo = b.logo; if ('cover' in b && okMedia(b.cover)) next.cover = b.cover;
+        if (b.theme && typeof b.theme === 'object') { const hx = v => /^#[0-9a-fA-F]{6}$/.test(v || '') ? v : ''; next.theme = { mode: ['auto', 'manual', 'default'].includes(b.theme.mode) ? b.theme.mode : 'default', c1: hx(b.theme.c1), c2: hx(b.theme.c2) }; }
         await store.set('biz:' + me, next); return send(res, 200, { biz: { ...next, logo: next.logo ? '/media/' + next.logo : '', cover: next.cover ? '/media/' + next.cover : '' } });
       });
     }

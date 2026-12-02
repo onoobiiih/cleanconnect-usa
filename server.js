@@ -135,16 +135,17 @@ async function userRoutes(req, res, p) {
     if (!name) return send(res, 400, { error: 'name_required' });
     const role = ROLES.includes(b.role) ? b.role : '', phone = phoneKey(b.phone);
     const k = emailKey(email); if (await store.get(k, null)) return send(res, 409, { error: 'email_exists' });
-    const salt = crypto.randomBytes(16).toString('hex'); const u = { id: crypto.randomUUID(), email, name, role, phone, salt, hash: await scrypt(pw, salt), created: Date.now() };
-    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, role, phone, created: u.created }); await store.set('users', idx.slice(0, 50000));
-    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name, role } });
+    const salt = crypto.randomBytes(16).toString('hex'); const lang = ['en', 'pt', 'es'].includes(b.lang) ? b.lang : ''; const u = { id: crypto.randomUUID(), email, name, role, roles: role ? [role] : [], phone, lang, status: 'incomplete', salt, hash: await scrypt(pw, salt), created: Date.now() };
+    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, role, phone, created: u.created, status: 'incomplete' }); await store.set('users', idx.slice(0, 50000));
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name, role, lang } });
   }
   if (p === '/api/auth/login' && req.method === 'POST') {
     const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(); const ip = (req.headers['x-forwarded-for'] || '').split(',')[0];
     if (tooMany(ip + email)) return send(res, 429, { error: 'too_many' });
     const u = await store.get(emailKey(email), null); const h = u ? await scrypt(String(b.password || ''), u.salt) : '';
     if (!u || !crypto.timingSafeEqual(Buffer.from(h.padEnd(128, '0')), Buffer.from(u.hash.padEnd(128, '0')))) { bump(ip + email); return send(res, 401, { error: 'wrong_login' }); }
-    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name, role: u.role || '' } });
+    if (u.status === 'suspended') return send(res, 403, { error: 'suspended' });
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name, role: u.role || '', lang: u.lang || '' } });
   }
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
   if (p === '/api/auth/forgot' && req.method === 'POST') { // email a one-hour reset link; same answer whether or not the account exists
@@ -181,7 +182,7 @@ async function userRoutes(req, res, p) {
   return false;
 }
 const loginTries = new Map();
-let extRoute = null;
+let extRoute = null, ext2Route = null;
 
 /* ---------- routes ---------- */
 async function route(req, res) {
@@ -197,6 +198,7 @@ async function route(req, res) {
   }
   if (p.startsWith('/media/') && req.method === 'GET') {
     const id = p.slice(7); if (!/^[a-f0-9-]{36}$/.test(id)) return send(res, 404, { error: 'not found' });
+    if (await store.get('doc:' + id, null)) return send(res, 404, { error: 'not found' });
     const m = await store.getMedia(id); if (!m) return send(res, 404, { error: 'not found' });
     const buf = Buffer.from(m.data); const range = req.headers.range;
     const head = { 'Content-Type': m.type, 'Cache-Control': 'public, max-age=86400', 'Accept-Ranges': 'bytes' };
@@ -206,6 +208,7 @@ async function route(req, res) {
     }
     res.writeHead(200, { ...head, 'Content-Length': buf.length }); return res.end(buf);
   }
+  { const r = await ext2Route(req, res, p); if (r !== false) return; }
   { const r = await extRoute(req, res, p); if (r !== false) return; }
   if (p.startsWith('/api/auth/') || p === '/api/me' || p === '/api/state') { const r = await userRoutes(req, res, p); if (r !== false) return; }
   if (p === '/api/lead' && req.method === 'POST') {
@@ -239,6 +242,7 @@ async function route(req, res) {
 
 store.init().then(() => {
   extRoute = require('./ext')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump });
+  ext2Route = require('./ext2')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump, emailKey, userToken });
   http.createServer((req, res) => route(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, e.code === 413 ? 413 : e.code === 400 ? 400 : 500, { error: e.message }); }))
     .listen(PORT, () => console.log('CleanConnect API on', PORT, pool ? '(postgres)' : '(files)'));
 }).catch(e => { console.error('startup failed', e); process.exit(1); });

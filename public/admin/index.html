@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CleanConnect USA — Admin</title>
+<link rel="icon" href="../logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Admin console: calm, functional, brand pink/blue accents on white */
+:root{--pink:#EC78A6;--pink2:#D95789;--blue:#6598E8;--ink:#253047;--mut:#788296;--bg:#FAF9FC;--line:#EEEDF3;--pinks:#FCE4EE;--blues:#E7F0FF;--green:#38B98A;--red:#D9475A;--grad:linear-gradient(120deg,#EC78A6,#B68BD6 52%,#6598E8)}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .w{display:flex;align-items:center;gap:12px;height:66px}
+header img{width:40px;height:40px;border-radius:50%}header b{font-size:18px}header a{margin-left:auto;color:var(--mut);font-weight:700;font-size:14px}
+.tabs{display:flex;gap:8px;margin:20px 0;overflow-x:auto}.tabs button{border:0;padding:10px 18px;border-radius:99px;font:700 15px inherit;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mut);flex:none}.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 18px rgb(37 48 71/.06);margin-bottom:14px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}.mut{color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}.f{margin-bottom:14px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:46px}textarea{min-height:90px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:12px;border:0;font:800 15px inherit;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);text-decoration:none}
+.btn.p{background:var(--grad);color:#fff;box-shadow:none}.btn.d{color:var(--red);box-shadow:inset 0 0 0 1.5px #fde8eb}.btn.s{min-height:36px;padding:6px 12px;font-size:13.5px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.ad{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:start}
+.pv{width:140px;height:100px;border-radius:14px;background:var(--bg);overflow:hidden;display:grid;place-items:center;color:var(--mut);font-size:12px}.pv img,.pv video{width:100%;height:100%;object-fit:cover}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:var(--blues);color:var(--blue)}.chip.on{background:#E3F6EE;color:var(--green)}.chip.off{background:var(--bg);color:var(--mut)}
+.prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px;display:none}.prog i{display:block;height:100%;width:0;background:var(--grad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:20}
+.login{max-width:400px;margin:12vh auto;text-align:center}.login img{width:96px;height:96px;border-radius:50%}
+.lead{border-bottom:1px solid var(--line);padding:12px 0}.lead:last-child{border:0}
+@media(max-width:620px){.g2{grid-template-columns:1fr}.ad{grid-template-columns:1fr}.pv{width:100%;height:170px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api.onrender.com');
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tok=(()=>{try{return sessionStorage.getItem('cctok')||''}catch(e){return ''}})(),D={ads:[],settings:{},leads:[]},tab='ads',edit=null,busy=false;
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(r.status===401&&path!=='/api/login'){tok='';try{sessionStorage.removeItem('cctok')}catch(e){}render();throw new Error('Sessão expirada')}if(!r.ok)throw new Error(j.error||('Erro '+r.status));return j}
+const mediaUrl=id=>API+'/media/'+id;
+function login(){app.innerHTML=`<div class="login w"><img src="../logo.png" alt=""><h1 style="margin-top:14px">Painel Admin</h1><p class="mut">CleanConnect USA</p><div class="card" style="text-align:left"><div class="f"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn p" style="width:100%" id="go">Entrar</button><p class="mut" id="msg" style="margin:10px 0 0"></p></div><p class="mut">A primeira entrada pode levar até 1 minuto (o servidor acorda).</p></div>`;
+ const go=async()=>{const b=$('#go');b.disabled=true;$('#msg').textContent='Entrando…';try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});tok=r.token;try{sessionStorage.setItem('cctok',tok)}catch(e){}await load()}catch(e){$('#msg').textContent=e.message==='wrong password'?'Senha incorreta.':e.message}b.disabled=false};
+ $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()}}
+async function load(){app.innerHTML='<p class="w" style="padding:30px">Carregando…</p>';D=await api('/api/admin/data');render()}
+function render(){if(!tok)return login();
+ const n=D.leads.filter(l=>!l.done).length;
+ app.innerHTML=`<header><div class="w"><img src="../logo.png" alt=""><b>Admin</b><a href="../" target="_blank" rel="noopener">Ver site ↗</a><a href="#" id="out" style="margin-left:14px">Sair</a></div></header><div class="w">
+ <div class="tabs">${[['ads','Publicidades'],['settings','Configurações do site'],['leads','Contatos de vendas'+(n?' · '+n:'')]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="body"></div></div>`;
+ $('#out').onclick=e=>{e.preventDefault();tok='';try{sessionStorage.removeItem('cctok')}catch(_){}render()};
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;edit=null;render()});
+ ({ads:viewAds,settings:viewSettings,leads:viewLeads})[tab]()}
+const today=()=>new Date().toISOString().slice(0,10);
+const status=a=>!a.active?['off','Pausado']:(a.start&&a.start>today())?['','Agendado']:(a.end&&a.end<today())?['off','Encerrado']:['on','No ar'];
+function prev(a){return a.media?(a.mediaType.startsWith('video')?`<video src="${mediaUrl(a.media)}" muted playsinline preload="metadata"></video>`:`<img src="${mediaUrl(a.media)}" alt="">`):a.youtube?'YouTube':'Sem mídia'}
+function viewAds(){const b=$('#body');if(edit)return viewEdit();
+ b.innerHTML=`<div class="row sp" style="margin-bottom:14px"><div><h1>Publicidades do site</h1><p class="mut" style="margin:0">Aparecem no início do site. Foto, vídeo ou YouTube.</p></div><button class="btn p" id="new">+ Nova publicidade</button></div>
+ ${D.ads.length?D.ads.map((a,i)=>{const[c,l]=status(a);return `<div class="card ad"><div class="pv">${prev(a)}</div><div><div class="row sp"><b style="font-size:17px">${esc(a.title||'(sem título)')}</b><span class="chip ${c}">${l}</span></div><p class="mut" style="margin:4px 0">${esc(a.text)}</p>
+ <p class="mut" style="margin:0 0 10px">${a.placement==='top'?'Faixa no topo':'Destaques no início'}${a.start?' · de '+a.start:''}${a.end?' até '+a.end:''}${a.sponsor?' · '+esc(a.sponsor):''}</p>
+ <div class="row"><button class="btn s" data-e="${i}">Editar</button><button class="btn s" data-t="${i}">${a.active?'Pausar':'Ativar'}</button><button class="btn s" data-u="${i}" ${i?'':'disabled'}>↑</button><button class="btn s" data-dn="${i}" ${i<D.ads.length-1?'':'disabled'}>↓</button><button class="btn s d" data-x="${i}">Excluir</button></div></div></div>`}).join(''):`<div class="card"><p class="mut">Nenhuma publicidade ainda. Toque em “Nova publicidade”.</p></div>`}`;
+ $('#new').onclick=()=>{edit={active:true,placement:'section',title:'',text:'',cta:'Saiba mais',link:'',sponsor:'',start:today(),end:'',media:'',mediaType:'',youtube:''};render()};
+ b.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{edit={...D.ads[+x.dataset.e],_i:+x.dataset.e};render()});
+ b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const a=D.ads[+x.dataset.t];a.active=!a.active;saveAds()});
+ b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const i=+x.dataset.u;[D.ads[i-1],D.ads[i]]=[D.ads[i],D.ads[i-1]];saveAds()});
+ b.querySelectorAll('[data-dn]').forEach(x=>x.onclick=()=>{const i=+x.dataset.dn;[D.ads[i+1],D.ads[i]]=[D.ads[i],D.ads[i+1]];saveAds()});
+ b.querySelectorAll('[data-x]').forEach(x=>x.onclick=async()=>{const a=D.ads[+x.dataset.x];if(!confirmDel(x))return;D.ads.splice(+x.dataset.x,1);await saveAds();if(a.media)api('/api/admin/media/'+a.media,{method:'DELETE'}).catch(()=>{})})}
+function confirmDel(btn){if(btn.dataset.sure)return true;btn.dataset.sure=1;btn.textContent='Toque de novo para excluir';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='Excluir'}},3000);return false}
+async function saveAds(){try{const r=await api('/api/admin/ads',{method:'PUT',body:JSON.stringify({ads:D.ads})});D.ads=r.ads;toast('Salvo ✓')}catch(e){toast('⚠ '+e.message)}render()}
+function viewEdit(){const a=edit,b=$('#body');
+ b.innerHTML=`<div class="card"><h2>${a._i!=null?'Editar':'Nova'} publicidade</h2>
+ <div class="f"><label>Foto ou vídeo</label><div class="pv" style="width:100%;height:220px;margin-bottom:8px" id="pvBox">${prev(a)}</div><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><div class="prog" id="prog"><i></i></div><p class="mut" style="margin:6px 0 0">JPG, PNG, WEBP, GIF, MP4, WEBM ou MOV · até 40 MB. Vídeos aparecem sem som até o visitante ativar.</p></div>
+ <div class="f"><label for="yt">Ou link do YouTube</label><input id="yt" value="${esc(a.youtube)}" placeholder="https://www.youtube.com/watch?v=…"></div>
+ <div class="f"><label for="ti">Título</label><input id="ti" value="${esc(a.title)}" maxlength="120"></div>
+ <div class="f"><label for="tx">Texto</label><textarea id="tx" maxlength="600">${esc(a.text)}</textarea></div>
+ <div class="g2"><div class="f"><label for="ct">Texto do botão</label><input id="ct" value="${esc(a.cta)}" maxlength="40"></div><div class="f"><label for="ln">Link do botão (https://…)</label><input id="ln" value="${esc(a.link)}" placeholder="https://"></div>
+ <div class="f"><label for="sp">Anunciante (opcional)</label><input id="sp" value="${esc(a.sponsor)}" maxlength="80"></div><div class="f"><label for="pl">Onde aparece</label><select id="pl"><option value="section" ${a.placement!=='top'?'selected':''}>Destaques no início do site</option><option value="top" ${a.placement==='top'?'selected':''}>Faixa no topo do site</option></select></div>
+ <div class="f"><label for="st">Início</label><input id="st" type="date" value="${esc(a.start)}"></div><div class="f"><label for="en">Fim (opcional)</label><input id="en" type="date" value="${esc(a.end)}"></div></div>
+ <label class="row" style="font-size:15px;color:var(--ink)"><input type="checkbox" id="ac" style="width:22px;min-height:22px" ${a.active?'checked':''}> Publicar no site</label>
+ <div class="row" style="margin-top:16px"><button class="btn p" id="sv">Salvar</button><button class="btn" id="cn">Cancelar</button></div></div>`;
+ $('#file').onchange=()=>upload($('#file').files[0]);
+ $('#cn').onclick=()=>{edit=null;render()};
+ $('#sv').onclick=async()=>{if(busy)return toast('Aguarde o envio terminar');const g=id=>$('#'+id).value.trim();Object.assign(a,{youtube:g('yt'),title:g('ti'),text:g('tx'),cta:g('ct'),link:g('ln'),sponsor:g('sp'),placement:g('pl'),start:g('st'),end:g('en'),active:$('#ac').checked});
+  if(a.link&&!/^https:\/\//.test(a.link))return toast('O link precisa começar com https://');if(!a.title&&!a.media&&!a.youtube)return toast('Adicione um título, foto ou vídeo');
+  const i=a._i;delete a._i;if(i!=null)D.ads[i]=a;else D.ads.unshift(a);edit=null;await saveAds()}}
+function upload(file){if(!file)return;if(file.size>40*1024*1024)return toast('Arquivo maior que 40 MB');busy=true;const pr=$('#prog'),bar=pr.querySelector('i');pr.style.display='block';
+ const type=file.type==='video/quicktime'||/\.mov$/i.test(file.name)?'video/quicktime':file.type;
+ const x=new XMLHttpRequest();x.open('POST',API+'/api/admin/media');x.setRequestHeader('Authorization','Bearer '+tok);x.setRequestHeader('Content-Type',type);
+ x.upload.onprogress=e=>{if(e.lengthComputable)bar.style.width=(e.loaded/e.total*100)+'%'};
+ x.onload=()=>{busy=false;let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status!==200){pr.style.display='none';return toast('⚠ '+(j.error||'Falha no envio'))}
+  const old=edit.media;edit.media=j.id;edit.mediaType=j.type;bar.style.width='100%';$('#pvBox').innerHTML=prev(edit);toast('Mídia enviada ✓');if(old&&!D.ads.some(a=>a.media===old))api('/api/admin/media/'+old,{method:'DELETE'}).catch(()=>{})};
+ x.onerror=()=>{busy=false;pr.style.display='none';toast('⚠ Falha de conexão')};x.send(file)}
+function viewSettings(){const s=D.settings||{};$('#body').innerHTML=`<div class="card"><h2>Contato de vendas</h2><p class="mut">Aparece no site como botões “Falar com vendas”.</p>
+ <div class="g2"><div class="f"><label for="wa">WhatsApp (com DDD e código do país)</label><input id="wa" value="${esc(s.whatsapp)}" placeholder="13055551234"></div><div class="f"><label for="em">E-mail</label><input id="em" type="email" value="${esc(s.email)}"></div>
+ <div class="f"><label for="ig">Instagram</label><input id="ig" value="${esc(s.instagram)}" placeholder="cleanconnectusa"></div></div>
+ <h2 style="margin-top:8px">Aviso no topo do site</h2><div class="f"><label for="an">Texto (deixe vazio para esconder)</label><input id="an" value="${esc(s.announce)}" maxlength="200" placeholder="Promoção de lançamento: 1º mês com 50% de desconto!"></div><div class="f"><label for="al">Link do aviso (opcional)</label><input id="al" value="${esc(s.announceLink)}" placeholder="https://"></div>
+ <button class="btn p" id="ss">Salvar</button></div>`;
+ $('#ss').onclick=async()=>{const g=id=>$('#'+id).value.trim();try{const r=await api('/api/admin/settings',{method:'PUT',body:JSON.stringify({whatsapp:g('wa'),email:g('em'),instagram:g('ig'),announce:g('an'),announceLink:g('al')})});D.settings=r.settings;toast('Salvo ✓');render()}catch(e){toast('⚠ '+e.message)}}}
+function viewLeads(){const L=D.leads||[];$('#body').innerHTML=`<div class="card"><h2>Contatos recebidos pelo site</h2>${L.length?L.map((l,i)=>`<div class="lead"><div class="row sp"><b>${esc(l.name)}${l.company?' · '+esc(l.company):''}</b><span class="chip ${l.done?'off':'on'}">${l.done?'Respondido':'Novo'}</span></div><div>${esc(l.contact)}</div>${l.msg?`<p class="mut" style="margin:4px 0">${esc(l.msg)}</p>`:''}<div class="row sp"><span class="mut">${new Date(l.ts).toLocaleString('pt-BR')}</span><button class="btn s" data-l="${i}">${l.done?'Marcar como novo':'Marcar respondido'}</button></div></div>`).join(''):'<p class="mut">Nenhum contato ainda.</p>'}</div>`;
+ document.querySelectorAll('[data-l]').forEach(x=>x.onclick=async()=>{const l=L[+x.dataset.l];l.done=!l.done;try{await api('/api/admin/leads',{method:'PUT',body:JSON.stringify({leads:L})});render()}catch(e){toast('⚠ '+e.message)}})}
+if(tok)load().catch(()=>render());else render();
+}
+</script>
+</body>
+</html>

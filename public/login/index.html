@@ -17,40 +17,81 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;border:0;font:800 16px inherit;cursor:pointer;text-decoration:none}
 .p{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(236 120 166/.3)}.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:10px}.wa{background:#25D366;color:#fff;margin-top:10px}
 .msg{min-height:22px;font-size:14px;font-weight:700;color:var(--pink2);margin:-4px 0 10px}.msg.ok{color:var(--green)}
-.links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}.links a{color:var(--mut);font-weight:700}
+.links{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:13px}.links a{color:var(--mut);font-weight:700}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.roles button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:700 14px inherit;color:var(--ink);cursor:pointer;min-height:40px}.roles button.on{border-color:var(--pink);background:#FDEEF4;color:var(--pink2)}
+.small{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:13px}.small button,.small a{border:0;background:none;padding:4px;font:600 13px inherit;color:var(--mut);text-decoration:underline;cursor:pointer}
+.pane h2{font-size:20px;margin:0 0 6px}.pane p{color:var(--mut);font-size:14px;margin:0 0 14px}.hint{background:#F1F7FF;border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:12px;word-break:break-all}
+.sup{position:fixed;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px 7px 8px;font:700 13px inherit;text-decoration:none;box-shadow:0 6px 18px rgb(37 48 71/.16);z-index:9}.sup i{width:22px;height:22px;border-radius:50%;background:#25D366;display:grid;place-items:center}
 .lang{display:flex;justify-content:center;gap:6px;margin-top:16px}.lang button{border:0;background:none;font:700 13px inherit;color:var(--mut);cursor:pointer;padding:6px 10px;border-radius:9px}.lang button.on{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
 <div class="box"><div class="top"><img src="../logo.png" alt="CleanConnect USA"><h1 id="h"></h1><p id="sub"></p></div>
-<div class="card"><div class="seg"><button data-m="in"></button><button data-m="up"></button></div>
-<form id="f" novalidate><div id="nameF"><label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80"></div>
+<div class="card"><div id="main"><div class="seg"><button data-m="in"></button><button data-m="up"></button></div>
+<form id="f" novalidate><div id="upF"><label data-t="iam"></label><div class="roles" id="roles"></div>
+<label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80">
+<label for="ph" data-t="phone"></label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"></div>
 <label for="em" data-t="email"></label><input id="em" type="email" autocomplete="email" maxlength="120" inputmode="email">
 <label for="pw" data-t="pass"></label><input id="pw" type="password" maxlength="200">
 <div class="msg" id="msg" role="status"></div><button class="btn p" id="go"></button></form>
-<a class="btn o" href="../app/" data-t="demo"></a><a class="btn wa" href="https://wa.me/13513564939" target="_blank" rel="noopener" data-t="support"></a>
-<div class="links"><a href="https://wa.me/13513564939?text=Forgot%20my%20password%20-%20CleanConnect" target="_blank" rel="noopener" data-t="forgot"></a><a href="../" data-t="home"></a></div></div>
+<div class="small" id="forgotRow"><button data-p="forgot" data-t="forgot"></button><button data-p="findmail" data-t="forgotMail"></button></div></div>
+<form class="pane" id="pforgot" hidden novalidate><h2 data-t="fTitle"></h2><p data-t="fSub"></p><label for="fem" data-t="email"></label><input id="fem" type="email" autocomplete="email" inputmode="email" maxlength="120"><div class="msg" id="fmsg" role="status"></div><button class="btn p" data-t="fBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
+<form class="pane" id="pfindmail" hidden novalidate><h2 data-t="eTitle"></h2><p data-t="eSub"></p><label for="eph" data-t="phone"></label><input id="eph" type="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"><div id="eout"></div><div class="msg" id="emsg" role="status"></div><button class="btn p" data-t="eBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
+<form class="pane" id="preset" hidden novalidate><h2 data-t="rTitle"></h2><p data-t="rSub"></p><label for="rp1" data-t="newPass"></label><input id="rp1" type="password" autocomplete="new-password" maxlength="200"><label for="rp2" data-t="newPass2"></label><input id="rp2" type="password" autocomplete="new-password" maxlength="200"><div class="msg" id="rmsg" role="status"></div><button class="btn p" data-t="rBtn"></button></form>
+</div>
+<div class="links"><a href="../app/" data-t="demo"></a><a href="../" data-t="home"></a></div>
 <div class="lang"><button data-l="en">English</button><button data-l="pt">Português</button><button data-l="es">Español</button></div></div>
+<a class="sup" href="https://wa.me/13513564939" target="_blank" rel="noopener" aria-label="WhatsApp (351) 356-4939"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.8-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg></i><span data-t="sup"></span></a>
 <script>
 {
 const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
-const T={en:{in:"Sign in",up:"Create account",hIn:"Welcome back",hUp:"Create your account",sub:"Clean smarter. Work better. Grow together.",name:"Your name",email:"Email",pass:"Password (8+ characters)",demo:"Try the demo without an account",support:"Support on WhatsApp · (351) 356-4939",forgot:"Forgot password?",home:"Back to site",wait:"Please wait… (first access can take up to 1 minute)",
- err:{wrong_login:"Wrong email or password.",email_exists:"This email already has an account. Sign in instead.",invalid_email:"Enter a valid email.",weak_password:"Use at least 8 characters.",name_required:"Enter your name.",too_many:"Too many attempts. Wait 15 minutes.",net:"No connection. Try again."}},
-pt:{in:"Entrar",up:"Criar conta",hIn:"Bem-vinda de volta",hUp:"Crie sua conta",sub:"Clean smarter. Work better. Grow together.",name:"Seu nome",email:"E-mail",pass:"Senha (8 ou mais caracteres)",demo:"Testar a demonstração sem conta",support:"Suporte no WhatsApp · (351) 356-4939",forgot:"Esqueci minha senha",home:"Voltar ao site",wait:"Aguarde… (o primeiro acesso pode levar até 1 minuto)",
- err:{wrong_login:"E-mail ou senha incorretos.",email_exists:"Este e-mail já tem conta. Use Entrar.",invalid_email:"Digite um e-mail válido.",weak_password:"Use pelo menos 8 caracteres.",name_required:"Digite seu nome.",too_many:"Muitas tentativas. Aguarde 15 minutos.",net:"Sem conexão. Tente novamente."}},
-es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta",sub:"Clean smarter. Work better. Grow together.",name:"Tu nombre",email:"Correo",pass:"Contraseña (8+ caracteres)",demo:"Probar la demo sin cuenta",support:"Soporte por WhatsApp · (351) 356-4939",forgot:"Olvidé mi contraseña",home:"Volver al sitio",wait:"Espera… (el primer acceso puede tardar 1 minuto)",
- err:{wrong_login:"Correo o contraseña incorrectos.",email_exists:"Este correo ya tiene cuenta. Entra.",invalid_email:"Escribe un correo válido.",weak_password:"Usa al menos 8 caracteres.",name_required:"Escribe tu nombre.",too_many:"Demasiados intentos. Espera 15 minutos.",net:"Sin conexión. Intenta de nuevo."}}};
-const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');let mode=location.hash==='#signup'?'up':'in';
-try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'){location.replace('../app/');}}catch(e){}
+const T={en:{in:"Sign in",up:"Create account",hIn:"Welcome back",hUp:"Create your account",sub:"For clients, companies and cleaning teams.",iam:"I am",name:"Your name",phone:"Mobile phone",email:"Email",pass:"Password (8+ characters)",demo:"Try the demo",home:"Back to site",sup:"Support",forgot:"Forgot password?",forgotMail:"Forgot email?",back:"Back to sign in",
+ fTitle:"Reset your password",fSub:"Type the email of your account. We'll send a link to create a new password.",fBtn:"Send link",fOk:"If this email has an account, the link is on its way. Check your inbox and spam.",fOff:"Email recovery isn't active yet. Tap Support and we'll help you right away.",
+ eTitle:"Find your email",eSub:"Type the mobile phone you used when you created your account.",eBtn:"Find my email",eFound:"Your account email:",eNone:"No account with this phone. Tap Support and we'll help.",
+ rTitle:"Create a new password",rSub:"Choose a password with 8+ characters.",newPass:"New password",newPass2:"Repeat new password",rBtn:"Save and sign in",mismatch:"The passwords don't match.",
+ roles:{client:"Client",company:"Company",indep:"Independent",helper:"Helper",employee:"Employee"},pickRole:"Choose who you are.",wait:"Please wait… (first access can take up to 1 minute)",
+ err:{wrong_login:"Wrong email or password.",email_exists:"This email already has an account. Sign in instead.",invalid_email:"Enter a valid email.",weak_password:"Use at least 8 characters.",name_required:"Enter your name.",too_many:"Too many attempts. Wait 15 minutes.",invalid_phone:"Enter the full phone number.",link_expired:"This link expired. Ask for a new one.",net:"No connection. Try again."}},
+pt:{in:"Entrar",up:"Criar conta",hIn:"Bem-vinda de volta",hUp:"Crie sua conta",sub:"Para clientes, empresas e equipes de limpeza.",iam:"Eu sou",name:"Seu nome",phone:"Celular",email:"E-mail",pass:"Senha (8 ou mais caracteres)",demo:"Testar a demonstração",home:"Voltar ao site",sup:"Suporte",forgot:"Esqueci minha senha",forgotMail:"Esqueci meu e-mail",back:"Voltar para entrar",
+ fTitle:"Recuperar senha",fSub:"Digite o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.",fBtn:"Enviar link",fOk:"Se este e-mail tiver conta, o link já está a caminho. Veja a caixa de entrada e o spam.",fOff:"A recuperação por e-mail ainda não está ativa. Toque em Suporte e ajudamos na hora.",
+ eTitle:"Encontrar meu e-mail",eSub:"Digite o celular que você usou quando criou a conta.",eBtn:"Encontrar meu e-mail",eFound:"O e-mail da sua conta:",eNone:"Nenhuma conta com este celular. Toque em Suporte que ajudamos.",
+ rTitle:"Criar nova senha",rSub:"Escolha uma senha com 8 ou mais caracteres.",newPass:"Nova senha",newPass2:"Repita a nova senha",rBtn:"Salvar e entrar",mismatch:"As senhas não são iguais.",
+ roles:{client:"Cliente",company:"Empresa",indep:"Independente",helper:"Ajudante",employee:"Funcionária"},pickRole:"Escolha quem você é.",wait:"Aguarde… (o primeiro acesso pode levar até 1 minuto)",
+ err:{wrong_login:"E-mail ou senha incorretos.",email_exists:"Este e-mail já tem conta. Use Entrar.",invalid_email:"Digite um e-mail válido.",weak_password:"Use pelo menos 8 caracteres.",name_required:"Digite seu nome.",too_many:"Muitas tentativas. Aguarde 15 minutos.",invalid_phone:"Digite o celular completo.",link_expired:"Este link expirou. Peça um novo.",net:"Sem conexão. Tente novamente."}},
+es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta",sub:"Para clientes, empresas y equipos de limpieza.",iam:"Soy",name:"Tu nombre",phone:"Celular",email:"Correo",pass:"Contraseña (8+ caracteres)",demo:"Probar la demo",home:"Volver al sitio",sup:"Soporte",forgot:"Olvidé mi contraseña",forgotMail:"Olvidé mi correo",back:"Volver a entrar",
+ fTitle:"Recuperar contraseña",fSub:"Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una nueva contraseña.",fBtn:"Enviar enlace",fOk:"Si este correo tiene cuenta, el enlace va en camino. Revisa la bandeja y el spam.",fOff:"La recuperación por correo aún no está activa. Toca Soporte y te ayudamos.",
+ eTitle:"Encontrar mi correo",eSub:"Escribe el celular que usaste al crear la cuenta.",eBtn:"Encontrar mi correo",eFound:"El correo de tu cuenta:",eNone:"No hay cuenta con este celular. Toca Soporte y te ayudamos.",
+ rTitle:"Crear nueva contraseña",rSub:"Elige una contraseña de 8+ caracteres.",newPass:"Nueva contraseña",newPass2:"Repite la contraseña",rBtn:"Guardar y entrar",mismatch:"Las contraseñas no coinciden.",
+ roles:{client:"Cliente",company:"Empresa",indep:"Independiente",helper:"Ayudante",employee:"Empleada"},pickRole:"Elige quién eres.",wait:"Espera… (el primer acceso puede tardar 1 minuto)",
+ err:{wrong_login:"Correo o contraseña incorrectos.",email_exists:"Este correo ya tiene cuenta. Entra.",invalid_email:"Escribe un correo válido.",weak_password:"Usa al menos 8 caracteres.",name_required:"Escribe tu nombre.",too_many:"Demasiados intentos. Espera 15 minutos.",invalid_phone:"Escribe el celular completo.",link_expired:"Este enlace venció. Pide uno nuevo.",net:"Sin conexión. Intenta de nuevo."}}};
+const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');
+let mode=location.hash==='#signup'?'up':'in',role=new URLSearchParams(location.search).get('role')||'',pane='main';
+const resetTok=(location.hash.match(/^#reset=([\w-]{20,})/)||[])[1];if(resetTok)pane='reset';
+try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'&&!resetTok){location.replace('../app/');}}catch(e){}
 function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;document.querySelectorAll('[data-m]').forEach(b=>{b.textContent=t[b.dataset.m];b.classList.toggle('on',b.dataset.m===mode)});
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
- $('#h').textContent=mode==='in'?t.hIn:t.hUp;$('#sub').textContent=t.sub;$('#go').textContent=mode==='in'?t.in:t.up;$('#nameF').style.display=mode==='up'?'':'none';$('#pw').autocomplete=mode==='in'?'current-password':'new-password'}
-document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}});
-$('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');b.disabled=true;msg.className='msg ok';msg.textContent=t.wait;
- try{const r=await fetch(API+'/api/auth/'+(mode==='in'?'login':'signup'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#nm').value,email:$('#em').value,password:$('#pw').value})});const j=await r.json().catch(()=>({}));
-  if(!r.ok){msg.className='msg';msg.textContent=t.err[j.error]||t.err.net;b.disabled=false;return}
-  try{localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',mode==='up'?'1':'0')}catch(_){}location.href='../app/'}
- catch(_){msg.className='msg';msg.textContent=t.err.net;b.disabled=false}});
+ $('#roles').innerHTML=Object.entries(t.roles).map(([k,v])=>`<button type="button" data-r="${k}" class="${role===k?'on':''}" aria-pressed="${role===k}">${v}</button>`).join('');
+ $('#h').textContent=pane==='main'?(mode==='in'?t.hIn:t.hUp):'CleanConnect USA';$('#sub').textContent=t.sub;$('#go').textContent=mode==='in'?t.in:t.up;$('#upF').style.display=mode==='up'?'':'none';$('#forgotRow').style.display=mode==='in'?'':'none';$('#pw').autocomplete=mode==='in'?'current-password':'new-password';
+ $('#main').hidden=pane!=='main';['forgot','findmail','reset'].forEach(k=>$('#p'+k).hidden=pane!==k)}
+const post=async(path,body)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'net');return j};
+const say=(el,txt,ok)=>{el.className='msg'+(ok?' ok':'');el.textContent=txt};
+const enter=(j,isNew)=>{try{localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',isNew?'1':'0')}catch(_){}location.href='../app/'};
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}
+ const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}
+ const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;render()}
+ const p=e.target.closest('[data-p]');if(p){pane=p.dataset.p;if(pane==='forgot')$('#fem').value=$('#em').value;document.querySelectorAll('.msg').forEach(x=>x.textContent='');$('#eout').innerHTML='';render()}});
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');
+ if(mode==='up'&&!role)return say(msg,t.pickRole);b.disabled=true;say(msg,t.wait,1);
+ try{const j=await post('/api/auth/'+(mode==='in'?'login':'signup'),{name:$('#nm').value,email:$('#em').value,password:$('#pw').value,role,phone:$('#ph').value});enter(j,mode==='up')}
+ catch(x){say(msg,t.err[x.message]||t.err.net);b.disabled=false}});
+$('#pforgot').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#fmsg'),em=$('#fem').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return say(msg,t.err.invalid_email);say(msg,t.wait,1);
+ try{const j=await post('/api/auth/forgot',{email:em,lang:L});say(msg,j.mail?t.fOk:t.fOff,j.mail)}catch(x){say(msg,t.err[x.message]||t.err.net)}});
+$('#pfindmail').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#emsg');say(msg,t.wait,1);$('#eout').innerHTML='';
+ try{const j=await post('/api/auth/find-email',{phone:$('#eph').value});say(msg,'');if(!j.emails.length)return say(msg,t.eNone);
+  $('#eout').innerHTML='<label>'+t.eFound+'</label>'+j.emails.map(x=>'<div class="hint"></div>').join('');[...$('#eout').querySelectorAll('.hint')].forEach((d,i)=>d.textContent=j.emails[i])}
+ catch(x){say(msg,t.err[x.message]||t.err.net)}});
+$('#preset').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#rmsg');const a=$('#rp1').value,b2=$('#rp2').value;if(a.length<8)return say(msg,t.err.weak_password);if(a!==b2)return say(msg,t.mismatch);say(msg,t.wait,1);
+ try{const j=await post('/api/auth/reset',{token:resetTok,password:a});history.replaceState(null,'',location.pathname);enter(j,false)}catch(x){say(msg,t.err[x.message]||t.err.net)}});
+window.addEventListener('hashchange',()=>{if(/^#reset=/.test(location.hash))location.reload()});
 render();
 }
 </script>

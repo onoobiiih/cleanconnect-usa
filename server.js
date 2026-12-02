@@ -100,23 +100,68 @@ function userFrom(req) {
 const authTries = new Map();
 function tooMany(k) { const t = authTries.get(k) || { n: 0, at: 0 }; if (Date.now() - t.at > 15 * 60e3) { authTries.set(k, { n: 0, at: Date.now() }); return false; } return t.n >= 10; }
 function bump(k) { const t = authTries.get(k) || { n: 0, at: Date.now() }; t.n++; authTries.set(k, t); }
+const ROLES = ['client', 'company', 'indep', 'helper', 'employee'];
+const SITE_URL = (process.env.SITE_URL || 'https://cleanconnect-usa.onrender.com').replace(/\/$/, '');
+const sha = x => crypto.createHash('sha256').update(String(x)).digest('hex');
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function phoneKey(v) { const d = String(v || '').replace(/\D/g, ''); return d.length >= 10 && d.length <= 15 ? d.slice(-10) : ''; }
+function maskEmail(e) { const [a, d] = e.split('@'); const [h, ...t] = d.split('.'); return a.slice(0, 2) + '•'.repeat(Math.max(2, a.length - 2)) + '@' + h[0] + '•'.repeat(Math.max(2, h.length - 1)) + '.' + t.join('.'); }
+/* Email: Brevo (BREVO_API_KEY) or Resend (RESEND_API_KEY); MAIL_FROM is the verified sender address */
+const MAIL_FROM = process.env.MAIL_FROM || '';
+const mailReady = () => !!(MAIL_FROM && (process.env.BREVO_API_KEY || process.env.RESEND_API_KEY));
+async function sendMail(to, subject, html) {
+  let r;
+  if (process.env.BREVO_API_KEY) r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ sender: { name: 'CleanConnect USA', email: MAIL_FROM }, to: [{ email: to }], subject, htmlContent: html }) });
+  else r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: 'CleanConnect USA <' + MAIL_FROM + '>', to: [to], subject, html }) });
+  if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 200));
+}
+const RESET_MAIL = {
+  en: { subj: 'Reset your CleanConnect password', hi: 'Hi {n},', body: 'Tap the button below to choose a new password. The link works for 1 hour.', btn: 'Choose new password', foot: "If you didn't ask for this, ignore this email — your password stays the same. Support on WhatsApp: (351) 356-4939" },
+  pt: { subj: 'Recupere sua senha do CleanConnect', hi: 'Olá {n},', body: 'Toque no botão abaixo para criar uma nova senha. O link vale por 1 hora.', btn: 'Criar nova senha', foot: 'Se você não pediu isso, ignore este e-mail — sua senha continua a mesma. Suporte no WhatsApp: (351) 356-4939' },
+  es: { subj: 'Recupera tu contraseña de CleanConnect', hi: 'Hola {n},', body: 'Toca el botón para crear una nueva contraseña. El enlace vale por 1 hora.', btn: 'Crear nueva contraseña', foot: 'Si no lo pediste, ignora este correo — tu contraseña no cambia. Soporte por WhatsApp: (351) 356-4939' } };
 async function userRoutes(req, res, p) {
   if (p === '/api/auth/signup' && req.method === 'POST') {
     const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(), name = str(b.name, 80).trim(), pw = String(b.password || '');
     if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return send(res, 400, { error: 'invalid_email' });
     if (pw.length < 8 || pw.length > 200) return send(res, 400, { error: 'weak_password' });
     if (!name) return send(res, 400, { error: 'name_required' });
+    const role = ROLES.includes(b.role) ? b.role : '', phone = phoneKey(b.phone);
     const k = emailKey(email); if (await store.get(k, null)) return send(res, 409, { error: 'email_exists' });
-    const salt = crypto.randomBytes(16).toString('hex'); const u = { id: crypto.randomUUID(), email, name, salt, hash: await scrypt(pw, salt), created: Date.now() };
-    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, created: u.created }); await store.set('users', idx.slice(0, 50000));
-    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name } });
+    const salt = crypto.randomBytes(16).toString('hex'); const u = { id: crypto.randomUUID(), email, name, role, phone, salt, hash: await scrypt(pw, salt), created: Date.now() };
+    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, role, phone, created: u.created }); await store.set('users', idx.slice(0, 50000));
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name, role } });
   }
   if (p === '/api/auth/login' && req.method === 'POST') {
     const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(); const ip = (req.headers['x-forwarded-for'] || '').split(',')[0];
     if (tooMany(ip + email)) return send(res, 429, { error: 'too_many' });
     const u = await store.get(emailKey(email), null); const h = u ? await scrypt(String(b.password || ''), u.salt) : '';
     if (!u || !crypto.timingSafeEqual(Buffer.from(h.padEnd(128, '0')), Buffer.from(u.hash.padEnd(128, '0')))) { bump(ip + email); return send(res, 401, { error: 'wrong_login' }); }
-    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name } });
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name, role: u.role || '' } });
+  }
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0];
+  if (p === '/api/auth/forgot' && req.method === 'POST') { // email a one-hour reset link; same answer whether or not the account exists
+    const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(); const lang = ['en', 'pt', 'es'].includes(b.lang) ? b.lang : 'en';
+    if (tooMany('f' + ip) || tooMany('f' + email)) return send(res, 429, { error: 'too_many' }); bump('f' + ip); bump('f' + email);
+    if (!mailReady()) return send(res, 200, { ok: true, mail: false });
+    const u = await store.get(emailKey(email), null);
+    if (u) { const tok = crypto.randomBytes(32).toString('base64url'); await store.set('reset:' + sha(tok), { k: emailKey(email), exp: Date.now() + 3600e3 });
+      const link = SITE_URL + '/login/#reset=' + tok; const m = RESET_MAIL[lang];
+      sendMail(u.email, m.subj, `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#253047"><h2 style="color:#D95789">CleanConnect USA</h2><p>${m.hi.replace('{n}', esc(u.name))}</p><p>${m.body}</p><p><a href="${link}" style="display:inline-block;background:#EC78A6;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:bold">${m.btn}</a></p><p style="color:#788296;font-size:13px">${m.foot}</p></div>`).catch(e => console.error('mail failed', e.message)); }
+    return send(res, 200, { ok: true, mail: true });
+  }
+  if (p === '/api/auth/reset' && req.method === 'POST') {
+    const b = await json(req); const key = 'reset:' + sha(String(b.token || '')); const r = await store.get(key, null);
+    if (!r || r.exp < Date.now()) return send(res, 400, { error: 'link_expired' });
+    const pw = String(b.password || ''); if (pw.length < 8 || pw.length > 200) return send(res, 400, { error: 'weak_password' });
+    const u = await store.get(r.k, null); if (!u) return send(res, 400, { error: 'link_expired' });
+    u.salt = crypto.randomBytes(16).toString('hex'); u.hash = await scrypt(pw, u.salt); await store.set(r.k, u); await store.set(key, { exp: 0 });
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name, role: u.role || '' } });
+  }
+  if (p === '/api/auth/find-email' && req.method === 'POST') { // shows a masked hint, never the full address
+    const b = await json(req); const ph = phoneKey(b.phone); if (!ph) return send(res, 400, { error: 'invalid_phone' });
+    if (tooMany('e' + ip)) return send(res, 429, { error: 'too_many' }); bump('e' + ip);
+    const hits = (await store.get('users', [])).filter(x => x.phone && x.phone === ph).slice(0, 3).map(x => maskEmail(x.email));
+    return send(res, 200, { emails: hits });
   }
   if (p === '/api/me' || p === '/api/state') {
     const id = userFrom(req); if (!id) return send(res, 401, { error: 'login_required' });

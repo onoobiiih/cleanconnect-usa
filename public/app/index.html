@@ -594,7 +594,7 @@ function renderOnboard(){lastHtml='';delete root.dataset.k;const st=onb.step;con
  if(st===1){root.innerHTML=`<div class="wel">${blobs}<button class="ib" data-onb="0">${ic('left')}</button>${dots}
  <div style="text-align:center"><svg viewBox="0 0 240 150" width="240" height="150" aria-hidden="true"><ellipse cx="120" cy="132" rx="96" ry="10" fill="#E7F0FF"/><path d="M60 128V74l60-44 60 44v54z" fill="#fff" stroke="#E7F0FF" stroke-width="3"/><path d="M48 80l72-54 72 54" fill="none" stroke="#6598E8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="92" width="32" height="36" rx="6" fill="#FCE4EE"/><rect x="72" y="86" width="22" height="20" rx="5" fill="#E7F0FF"/><rect x="146" y="86" width="22" height="20" rx="5" fill="#E7F0FF"/><path d="M196 34l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#EC78A6"/><path d="M40 46l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#9cc0f5"/></svg></div>
  <h1 style="font-size:26px;text-align:center">${t('welcome')}</h1><p class="mut" style="text-align:center;margin:8px 0 24px">${t('welcomeD')}</p>
- <button class="btn p w" data-onb="2">${t('getStarted')}</button><p class="mut sm" style="text-align:center;margin-top:12px">${ic('shield','i')} ${t('signInNote')}</p></div>`;return}
+ <button class="btn p w" data-onb="2">${t('getStarted')}</button><a class="btn soft w" style="margin-top:10px" href="../login/">${t('acc_have')}</a><a class="btn w" style="margin-top:10px;background:#25D366;color:#fff;box-shadow:none" href="https://wa.me/13513564939" target="_blank" rel="noopener">${t('acc_support')} · (351) 356-4939</a><p class="mut sm" style="text-align:center;margin-top:12px">${ic('shield','i')} ${t('signInNote')}</p></div>`;return}
  if(st===2){const rs=[['client','house','t1'],['company','brief','t2'],['indep','broom','t1'],['helper','users','t3'],['employee','clock','t4']];if(isAdmin)rs.push(['admin','shield','t2']);
  root.innerHTML=`<div class="wel">${blobs}<button class="ib" data-onb="1">${ic('left')}</button>${dots}<h1 style="font-size:24px;margin-bottom:16px">${t('whoAreYou')}</h1>
  ${rs.map(([k,i,c])=>`<button class="rc ${onb.role===k?'on':''}" data-pick="${k}"><span class="ic ${c}">${ic(i)}</span><span><b>${t('r_'+k)}</b><br><span class="mut">${t('r_'+k+'_d')}</span></span></button>`).join('')}
@@ -1930,6 +1930,30 @@ root.addEventListener('click',async e=>{const r=e.target.closest('[data-hm]');if
  if(x==='cliSave'){const c=S.clients.find(y=>y.id===d.id);Object.assign(c,{name:val('ce_n')||c.name,phone:val('ce_p'),email:val('ce_e'),addr:val('ce_a'),zip:val('ce_z'),sqft:num('ce_s')||'',beds:num('ce_b')||'',baths:num('ce_ba')||'',imp:val('ce_i'),notes:val('ce_no')});save();
   S.jobs.filter(j=>j.clientId===c.id&&j.emp&&j.date>=TODAY()).forEach(j=>syncAssign(j).catch(()=>{}));sheet=null;okAnim();render();return}
 });
+
+
+/* ---- CleanConnect account (Render API) ---- */
+const ACC_API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
+const SUPPORT_WA='https://wa.me/13513564939';
+let accTok='';try{accTok=localStorage.getItem('cc_token')||''}catch(e){}
+let accUser=null;try{accUser=JSON.parse(localStorage.getItem('cc_user')||'null')}catch(e){}
+Object.assign(T,{acc_on:"Signed in as {e} — your data is saved to your account.|Conectada como {e} — seus dados ficam salvos na sua conta.|Conectada como {e} — tus datos se guardan en tu cuenta.",acc_login:"Sign in / Create account|Entrar / Criar conta|Entrar / Crear cuenta",acc_have:"I already have an account · Sign in|Já tenho conta · Entrar|Ya tengo cuenta · Entrar",acc_out:"Sign out|Sair da conta|Cerrar sesión",acc_support:"Support on WhatsApp|Suporte no WhatsApp|Soporte por WhatsApp"});
+if(accTok&&accUser)T.localMode=T.acc_on.split('|').map(x=>x.replace('{e}',accUser.email)).join('|');
+let accLast='',accBusy=false;
+async function accPush(force){if(!accTok||accBusy)return;const j=JSON.stringify(S);if(j===accLast&&!force)return;accBusy=true;try{const r=await fetch(ACC_API+'/api/state',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+accTok},body:JSON.stringify({state:S})});if(r.status===401){accExpired();return}if(r.ok)accLast=j}catch(e){}accBusy=false}
+function accExpired(){try{localStorage.removeItem('cc_token')}catch(e){}accTok='';location.href='../login/'}
+async function accPull(){if(!accTok)return;try{const r=await fetch(ACC_API+'/api/state',{headers:{Authorization:'Bearer '+accTok}});if(r.status===401)return accExpired();const j=await r.json();
+ let isNew=false;try{isNew=localStorage.getItem('cc_new')==='1';localStorage.removeItem('cc_new')}catch(e){}
+ if(j.state&&j.state.json){S={...S,...JSON.parse(j.state.json)}}else if(isNew){const lang=S.lang;S={lang,role:null,name:(accUser&&accUser.name)||'',biz:'',clients:[],jobs:[],expenses:[],team:[],homes:[],stock:[],favs:[],tut:{},tour:false,trialEnd:null,ai:{d:'',n:0},props:{m:'',n:0},luna:[],theme:'auto',hide:false,autoTr:true};onb={step:S.lang?2:0}}
+ try{localStorage.setItem('cc2_state',JSON.stringify(S))}catch(e){}accLast=JSON.stringify(S);applyTheme();render()}catch(e){}}
+setTimeout(accPull,0);setInterval(()=>accPush(),4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')accPush()});
+const _meAcc=V.me;V.me=()=>{const h=_meAcc();const it=(i,c,l,a)=>`<button class="lb" ${a}><span class="ic ${c}">${ic(i)}</span><span class="grow">${l}</span>${ic('right')}</button>`;
+ const card=`<div class="card" style="padding:4px 16px">${it('chat','t3',t('acc_support'),'data-x="accWa"')}${accTok?it('out','t1',t('acc_out'),'data-x="accOut"'):it('user','t2',t('acc_login'),'data-x="accIn"')}</div>`;
+ return h.replace('<p class="mut sm" style="text-align:center;margin-top:16px">',card+'<p class="mut sm" style="text-align:center;margin-top:16px">')};
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x==='accWa'){window.open(SUPPORT_WA,'_blank','noopener');return}
+ if(x==='accIn'){location.href='../login/';return}
+ if(x==='accOut'){b.disabled=true;await accPush(true);try{['cc_token','cc_user','cc2_state','cc2_sh','cc2_cfg'].forEach(k=>localStorage.removeItem(k))}catch(_){}location.href='../login/#switch'}});
 
 runSplash();init();
 }

@@ -53,10 +53,10 @@ async function load(){app.innerHTML='<p class="w" style="padding:30px">Carregand
 function render(){if(!tok)return login();
  const n=D.leads.filter(l=>!l.done).length;
  app.innerHTML=`<header><div class="w"><img src="../logo.png" alt=""><b>Admin</b><a href="../" target="_blank" rel="noopener">Ver site ↗</a><a href="#" id="out" style="margin-left:14px">Sair</a></div></header><div class="w">
- <div class="tabs">${[['ads','Publicidades'],['settings','Configurações do site'],['leads','Contatos de vendas'+(n?' · '+n:'')]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="body"></div></div>`;
+ <div class="tabs">${[['ads','Publicidades'],['users','Usuários · '+(D.users||[]).length],['settings','Configurações do site'],['leads','Contatos de vendas'+(n?' · '+n:'')]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="body"></div></div>`;
  $('#out').onclick=e=>{e.preventDefault();tok='';try{sessionStorage.removeItem('cctok')}catch(_){}render()};
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;edit=null;render()});
- ({ads:viewAds,settings:viewSettings,leads:viewLeads})[tab]()}
+ ({ads:viewAds,users:viewUsers,settings:viewSettings,leads:viewLeads})[tab]()}
 const today=()=>new Date().toISOString().slice(0,10);
 const status=a=>!a.active?['off','Pausado']:(a.start&&a.start>today())?['','Agendado']:(a.end&&a.end<today())?['off','Encerrado']:['on','No ar'];
 function prev(a){return a.media?(a.mediaType.startsWith('video')?`<video src="${mediaUrl(a.media)}" muted playsinline preload="metadata"></video>`:`<img src="${mediaUrl(a.media)}" alt="">`):a.youtube?'YouTube':'Sem mídia'}
@@ -104,6 +104,9 @@ function viewSettings(){const s=D.settings||{};$('#body').innerHTML=`<div class=
  $('#ss').onclick=async()=>{const g=id=>$('#'+id).value.trim();try{const r=await api('/api/admin/settings',{method:'PUT',body:JSON.stringify({whatsapp:g('wa'),email:g('em'),instagram:g('ig'),announce:g('an'),announceLink:g('al')})});D.settings=r.settings;toast('Salvo ✓');render()}catch(e){toast('⚠ '+e.message)}}}
 function viewLeads(){const L=D.leads||[];$('#body').innerHTML=`<div class="card"><h2>Contatos recebidos pelo site</h2>${L.length?L.map((l,i)=>`<div class="lead"><div class="row sp"><b>${esc(l.name)}${l.company?' · '+esc(l.company):''}</b><span class="chip ${l.done?'off':'on'}">${l.done?'Respondido':'Novo'}</span></div><div>${esc(l.contact)}</div>${l.msg?`<p class="mut" style="margin:4px 0">${esc(l.msg)}</p>`:''}<div class="row sp"><span class="mut">${new Date(l.ts).toLocaleString('pt-BR')}</span><button class="btn s" data-l="${i}">${l.done?'Marcar como novo':'Marcar respondido'}</button></div></div>`).join(''):'<p class="mut">Nenhum contato ainda.</p>'}</div>`;
  document.querySelectorAll('[data-l]').forEach(x=>x.onclick=async()=>{const l=L[+x.dataset.l];l.done=!l.done;try{await api('/api/admin/leads',{method:'PUT',body:JSON.stringify({leads:L})});render()}catch(e){toast('⚠ '+e.message)}})}
+function viewUsers(){const U=D.users||[];$('#body').innerHTML=`<div class="card"><h2>Trocar senha de uma usuária</h2><p class="mut">Use quando alguém pedir no WhatsApp de suporte. Passe a nova senha para a pessoa.</p><div class="g2"><div class="f"><label for="ue">E-mail da conta</label><input id="ue" type="email"></div><div class="f"><label for="up">Nova senha (8+)</label><input id="up"></div></div><button class="btn p" id="ub">Trocar senha</button></div>
+ <div class="card"><h2>Contas criadas · ${U.length}</h2>${U.length?U.map(u=>`<div class="lead"><div class="row sp"><b>${esc(u.name)}</b><span class="mut">${new Date(u.created).toLocaleDateString('pt-BR')}</span></div><div class="mut">${esc(u.email)}</div></div>`).join(''):'<p class="mut">Nenhuma conta ainda.</p>'}</div>`;
+ $('#ub').onclick=async()=>{try{await api('/api/admin/userpass',{method:'POST',body:JSON.stringify({email:$('#ue').value.trim(),password:$('#up').value})});toast('Senha trocada ✓')}catch(e){toast('⚠ '+(e.message==='user not found'?'E-mail não encontrado':e.message==='weak_password'?'Use 8+ caracteres':e.message))}}}
 if(tok)load().catch(()=>render());else render();
 }
 </script>

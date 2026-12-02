@@ -86,6 +86,47 @@ function cleanSettings(s) {
   return { whatsapp: str(s.whatsapp, 20).replace(/[^\d]/g, ''), email: /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(s.email || '') ? str(s.email, 120) : '',
     announce: str(s.announce, 200), announceLink: httpsUrl(s.announceLink), instagram: str(s.instagram, 40).replace(/[^A-Za-z0-9._]/g, '') };
 }
+
+/* ---------- user accounts ---------- */
+const scrypt = (pw, salt) => new Promise((ok, no) => crypto.scrypt(pw, salt, 64, (e, k) => e ? no(e) : ok(k.toString('hex'))));
+const emailKey = e => 'user:' + crypto.createHash('sha256').update(String(e).trim().toLowerCase()).digest('hex');
+const signU = p => crypto.createHmac('sha256', SECRET + ':u').update(p).digest('base64url');
+function userToken(id) { const p = Buffer.from(JSON.stringify({ id, exp: Date.now() + 30 * 864e5 })).toString('base64url'); return p + '.' + signU(p); }
+function userFrom(req) {
+  const t = (req.headers.authorization || '').replace(/^Bearer /, ''); const [p, s] = t.split('.'); if (!p || !s) return null;
+  const g = signU(p); if (g.length !== s.length || !crypto.timingSafeEqual(Buffer.from(g), Buffer.from(s))) return null;
+  try { const o = JSON.parse(Buffer.from(p, 'base64url').toString()); return o.exp > Date.now() ? o.id : null; } catch (e) { return null; }
+}
+const authTries = new Map();
+function tooMany(k) { const t = authTries.get(k) || { n: 0, at: 0 }; if (Date.now() - t.at > 15 * 60e3) { authTries.set(k, { n: 0, at: Date.now() }); return false; } return t.n >= 10; }
+function bump(k) { const t = authTries.get(k) || { n: 0, at: Date.now() }; t.n++; authTries.set(k, t); }
+async function userRoutes(req, res, p) {
+  if (p === '/api/auth/signup' && req.method === 'POST') {
+    const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(), name = str(b.name, 80).trim(), pw = String(b.password || '');
+    if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return send(res, 400, { error: 'invalid_email' });
+    if (pw.length < 8 || pw.length > 200) return send(res, 400, { error: 'weak_password' });
+    if (!name) return send(res, 400, { error: 'name_required' });
+    const k = emailKey(email); if (await store.get(k, null)) return send(res, 409, { error: 'email_exists' });
+    const salt = crypto.randomBytes(16).toString('hex'); const u = { id: crypto.randomUUID(), email, name, salt, hash: await scrypt(pw, salt), created: Date.now() };
+    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, created: u.created }); await store.set('users', idx.slice(0, 50000));
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name } });
+  }
+  if (p === '/api/auth/login' && req.method === 'POST') {
+    const b = await json(req); const email = str(b.email, 120).trim().toLowerCase(); const ip = (req.headers['x-forwarded-for'] || '').split(',')[0];
+    if (tooMany(ip + email)) return send(res, 429, { error: 'too_many' });
+    const u = await store.get(emailKey(email), null); const h = u ? await scrypt(String(b.password || ''), u.salt) : '';
+    if (!u || !crypto.timingSafeEqual(Buffer.from(h.padEnd(128, '0')), Buffer.from(u.hash.padEnd(128, '0')))) { bump(ip + email); return send(res, 401, { error: 'wrong_login' }); }
+    return send(res, 200, { token: userToken(u.id), user: { id: u.id, email: u.email, name: u.name } });
+  }
+  if (p === '/api/me' || p === '/api/state') {
+    const id = userFrom(req); if (!id) return send(res, 401, { error: 'login_required' });
+    if (p === '/api/me') { const idx = await store.get('users', []); const u = idx.find(x => x.id === id); return u ? send(res, 200, { user: u }) : send(res, 401, { error: 'login_required' }); }
+    if (req.method === 'GET') return send(res, 200, { state: await store.get('state:' + id, null) });
+    if (req.method === 'PUT') { const raw = await readBody(req, 3 * 1024 * 1024); let st; try { st = JSON.parse(raw.toString('utf8')).state; } catch (e) { return send(res, 400, { error: 'bad json' }); }
+      await store.set('state:' + id, { json: JSON.stringify(st || {}).slice(0, 3 * 1024 * 1024), ts: Date.now() }); return send(res, 200, { ok: true }); }
+  }
+  return false;
+}
 const loginTries = new Map();
 
 /* ---------- routes ---------- */
@@ -111,6 +152,7 @@ async function route(req, res) {
     }
     res.writeHead(200, { ...head, 'Content-Length': buf.length }); return res.end(buf);
   }
+  if (p.startsWith('/api/auth/') || p === '/api/me' || p === '/api/state') { const r = await userRoutes(req, res, p); if (r !== false) return; }
   if (p === '/api/lead' && req.method === 'POST') {
     const b = await json(req); const lead = { id: crypto.randomUUID(), name: str(b.name, 80), contact: str(b.contact, 120), company: str(b.company, 120), msg: str(b.msg, 1000), lang: str(b.lang, 5), ts: Date.now(), done: false };
     if (!lead.name || !lead.contact) return send(res, 400, { error: 'name and contact required' });
@@ -125,10 +167,12 @@ async function route(req, res) {
   }
   if (p.startsWith('/api/admin/')) {
     if (!authed(req)) return send(res, 401, { error: 'login required' });
-    if (p === '/api/admin/data' && req.method === 'GET') return send(res, 200, { ads: await store.get('ads', []), settings: await store.get('settings', {}), leads: await store.get('leads', []) });
+    if (p === '/api/admin/data' && req.method === 'GET') return send(res, 200, { ads: await store.get('ads', []), settings: await store.get('settings', {}), leads: await store.get('leads', []), users: await store.get('users', []) });
     if (p === '/api/admin/ads' && req.method === 'PUT') { const b = await json(req); const ads = (Array.isArray(b.ads) ? b.ads : []).slice(0, 100).map(cleanAd); await store.set('ads', ads); return send(res, 200, { ads }); }
     if (p === '/api/admin/settings' && req.method === 'PUT') { const s = cleanSettings(await json(req)); await store.set('settings', s); return send(res, 200, { settings: s }); }
     if (p === '/api/admin/leads' && req.method === 'PUT') { const b = await json(req); await store.set('leads', (b.leads || []).slice(0, 2000)); return send(res, 200, { ok: true }); }
+    if (p === '/api/admin/userpass' && req.method === 'POST') { const b = await json(req); const k = emailKey(b.email); const u = await store.get(k, null); if (!u) return send(res, 404, { error: 'user not found' });
+      const pw = String(b.password || ''); if (pw.length < 8) return send(res, 400, { error: 'weak_password' }); u.salt = crypto.randomBytes(16).toString('hex'); u.hash = await scrypt(pw, u.salt); await store.set(k, u); return send(res, 200, { ok: true }); }
     if (p === '/api/admin/media' && req.method === 'POST') {
       const type = String(req.headers['content-type'] || ''); if (!/^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm|quicktime))$/.test(type)) return send(res, 415, { error: 'use JPG, PNG, WEBP, GIF, MP4, WEBM or MOV' });
       const buf = await readBody(req, MAX_MEDIA); const id = crypto.randomUUID(); await store.putMedia(id, type, buf); return send(res, 200, { id, type, size: buf.length });

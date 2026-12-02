@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanConnect USA — Login</title>
+<link rel="icon" href="../logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Sign in / create account — soft brand blobs, one calm card */
+:root{--pink:#EC78A6;--pink2:#D95789;--blue:#6598E8;--ink:#253047;--mut:#788296;--bg:#FAF9FC;--line:#EEEDF3;--green:#38B98A;--grad:linear-gradient(120deg,#EC78A6,#B68BD6 52%,#6598E8)}
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(600px 400px at 0 0,#FCE4EE,transparent 60%),radial-gradient(600px 500px at 100% 100%,#E7F0FF,transparent 60%),var(--bg);display:grid;place-items:center;padding:24px 16px}
+.box{width:min(440px,100%)}.top{text-align:center;margin-bottom:18px}.top img{width:96px;height:96px;border-radius:50%}.top h1{font-size:26px;margin:10px 0 2px}.top p{color:var(--mut);margin:0}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 40px rgb(37 48 71/.1)}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:18px}.seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font:700 15px inherit;color:var(--mut);cursor:pointer}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:14px;min-height:50px}input:focus{outline:none;border-color:var(--blue)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;border:0;font:800 16px inherit;cursor:pointer;text-decoration:none}
+.p{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(236 120 166/.3)}.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:10px}.wa{background:#25D366;color:#fff;margin-top:10px}
+.msg{min-height:22px;font-size:14px;font-weight:700;color:var(--pink2);margin:-4px 0 10px}.msg.ok{color:var(--green)}
+.links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}.links a{color:var(--mut);font-weight:700}
+.lang{display:flex;justify-content:center;gap:6px;margin-top:16px}.lang button{border:0;background:none;font:700 13px inherit;color:var(--mut);cursor:pointer;padding:6px 10px;border-radius:9px}.lang button.on{background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="box"><div class="top"><img src="../logo.png" alt="CleanConnect USA"><h1 id="h"></h1><p id="sub"></p></div>
+<div class="card"><div class="seg"><button data-m="in"></button><button data-m="up"></button></div>
+<form id="f" novalidate><div id="nameF"><label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80"></div>
+<label for="em" data-t="email"></label><input id="em" type="email" autocomplete="email" maxlength="120" inputmode="email">
+<label for="pw" data-t="pass"></label><input id="pw" type="password" maxlength="200">
+<div class="msg" id="msg" role="status"></div><button class="btn p" id="go"></button></form>
+<a class="btn o" href="../app/" data-t="demo"></a><a class="btn wa" href="https://wa.me/13513564939" target="_blank" rel="noopener" data-t="support"></a>
+<div class="links"><a href="https://wa.me/13513564939?text=Forgot%20my%20password%20-%20CleanConnect" target="_blank" rel="noopener" data-t="forgot"></a><a href="../" data-t="home"></a></div></div>
+<div class="lang"><button data-l="en">English</button><button data-l="pt">Português</button><button data-l="es">Español</button></div></div>
+<script>
+{
+const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
+const T={en:{in:"Sign in",up:"Create account",hIn:"Welcome back",hUp:"Create your account",sub:"Clean smarter. Work better. Grow together.",name:"Your name",email:"Email",pass:"Password (8+ characters)",demo:"Try the demo without an account",support:"Support on WhatsApp · (351) 356-4939",forgot:"Forgot password?",home:"Back to site",wait:"Please wait… (first access can take up to 1 minute)",
+ err:{wrong_login:"Wrong email or password.",email_exists:"This email already has an account. Sign in instead.",invalid_email:"Enter a valid email.",weak_password:"Use at least 8 characters.",name_required:"Enter your name.",too_many:"Too many attempts. Wait 15 minutes.",net:"No connection. Try again."}},
+pt:{in:"Entrar",up:"Criar conta",hIn:"Bem-vinda de volta",hUp:"Crie sua conta",sub:"Clean smarter. Work better. Grow together.",name:"Seu nome",email:"E-mail",pass:"Senha (8 ou mais caracteres)",demo:"Testar a demonstração sem conta",support:"Suporte no WhatsApp · (351) 356-4939",forgot:"Esqueci minha senha",home:"Voltar ao site",wait:"Aguarde… (o primeiro acesso pode levar até 1 minuto)",
+ err:{wrong_login:"E-mail ou senha incorretos.",email_exists:"Este e-mail já tem conta. Use Entrar.",invalid_email:"Digite um e-mail válido.",weak_password:"Use pelo menos 8 caracteres.",name_required:"Digite seu nome.",too_many:"Muitas tentativas. Aguarde 15 minutos.",net:"Sem conexão. Tente novamente."}},
+es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta",sub:"Clean smarter. Work better. Grow together.",name:"Tu nombre",email:"Correo",pass:"Contraseña (8+ caracteres)",demo:"Probar la demo sin cuenta",support:"Soporte por WhatsApp · (351) 356-4939",forgot:"Olvidé mi contraseña",home:"Volver al sitio",wait:"Espera… (el primer acceso puede tardar 1 minuto)",
+ err:{wrong_login:"Correo o contraseña incorrectos.",email_exists:"Este correo ya tiene cuenta. Entra.",invalid_email:"Escribe un correo válido.",weak_password:"Usa al menos 8 caracteres.",name_required:"Escribe tu nombre.",too_many:"Demasiados intentos. Espera 15 minutos.",net:"Sin conexión. Intenta de nuevo."}}};
+const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');let mode=location.hash==='#signup'?'up':'in';
+try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'){location.replace('../app/');}}catch(e){}
+function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;document.querySelectorAll('[data-m]').forEach(b=>{b.textContent=t[b.dataset.m];b.classList.toggle('on',b.dataset.m===mode)});
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ $('#h').textContent=mode==='in'?t.hIn:t.hUp;$('#sub').textContent=t.sub;$('#go').textContent=mode==='in'?t.in:t.up;$('#nameF').style.display=mode==='up'?'':'none';$('#pw').autocomplete=mode==='in'?'current-password':'new-password'}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}});
+$('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');b.disabled=true;msg.className='msg ok';msg.textContent=t.wait;
+ try{const r=await fetch(API+'/api/auth/'+(mode==='in'?'login':'signup'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#nm').value,email:$('#em').value,password:$('#pw').value})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){msg.className='msg';msg.textContent=t.err[j.error]||t.err.net;b.disabled=false;return}
+  try{localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',mode==='up'?'1':'0')}catch(_){}location.href='../app/'}
+ catch(_){msg.className='msg';msg.textContent=t.err.net;b.disabled=false}});
+render();
+}
+</script>
+</body>
+</html>

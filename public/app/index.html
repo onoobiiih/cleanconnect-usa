@@ -2172,6 +2172,24 @@ if(accTok){const _nf=notifs;notifs=function(){const N=_nf();
  if(isPro()){const r=MEMS.filter(m=>['pending','accepted'].includes(m.status));if(r.length)N.unshift({i:'users',t:`${t('tm_req')}: ${r.map(m=>m.name).join(', ')}`,go:'team'})}
  if(['employee','helper'].includes(S.role))(CO.memberships||[]).filter(m=>['offer','info'].includes(m.status)).forEach(m=>N.unshift({i:'brief',t:m.status==='offer'?t('coOffer',{b:m.bizName}):t('coInfo',{b:m.bizName,q:m.note}),go:'myCos'}));
  return N}}
+/* ---------- home: company cover + logo on top; rename for everyone ---------- */
+P.edit=P.edit||'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4';
+Object.assign(T,{chName:"Change name|Alterar nome|Cambiar nombre",chCoName:"Change company name|Alterar nome da companhia|Cambiar nombre de la compañía",nmHint:"This name appears to clients, your team and on your Clean ID.|Esse nome aparece para clientes, equipe e no seu Clean ID.|Este nombre aparece para clientes, tu equipo y en tu Clean ID."});
+function homeBrand(){let lg='',cv='',nm='',go='';
+ if(isPro()){const b=CO.biz||{};lg=myBizLogo();cv=b.cover?mediaURL(b.cover):'';nm=S.biz||S.name;go='bizBrand'}
+ else if(accTok&&['employee','helper'].includes(S.role)){const m=(CO.memberships||[]).find(x=>ACC.includes(x.status));if(m){lg=m.logo?mediaURL(m.logo):'';cv=m.cover?mediaURL(m.cover):'';nm=m.bizName}}
+ if(!lg&&!cv)return '';
+ return `<${go?`button data-go="${go}" aria-label="${esc(t('myCo'))}"`:'div'} style="display:block;width:100%;border:0;padding:0;background:none;text-align:left;position:relative;margin:14px 0 50px;cursor:${go?'pointer':'default'}"><div style="height:clamp(120px,34vw,190px);border-radius:22px;background:${cv?`url('${esc(cv)}') center/cover`:'var(--grad)'};box-shadow:var(--sh)"></div><div style="position:absolute;left:16px;bottom:-42px;width:88px;height:88px;border-radius:24px;background:#fff;box-shadow:var(--sh);border:3px solid var(--card,#fff);overflow:hidden;display:grid;place-items:center">${lg?`<img src="${esc(lg)}" alt="${esc(nm)}" style="width:100%;height:100%;object-fit:cover">`:`<span class="b8" style="font-size:28px;color:var(--ink)">${esc(initials(nm))}</span>`}</div></${go?'button':'div'}>`}
+{const _th=topHdr;topHdr=function(sub){const h=_th(sub);const b=homeBrand();return b?b+h.replace(/<div class="av">[^<]*<\/div>/,''):h}}
+{const _mR=V.me;V.me=()=>{const h=_mR();return h.replace(/(<button class="btn soft s" style="margin-top:6px" data-go="editProfile">)/,`<button class="btn soft s" style="margin-top:6px" data-x="nameSheet">${ic('edit')} ${t('chName')}</button> $1`)}}
+{const _bb=V.bizBrand;V.bizBrand=()=>_bb().replace(/(<h2[^>]*>)/,`<div class="row" style="justify-content:flex-end;margin-bottom:-6px"><button class="btn s" data-x="nameSheet">${ic('edit')} ${t('chCoName')}</button></div>$1`)}
+function nameSheet(){openSheet(`<h2>${t('chName')}</h2><p class="mut sm">${t('nmHint')}</p>${fld('nm_n',t('yourName'),S.name,'text','maxlength="80" autocomplete="name"')}${isPro()?fld('nm_b',t('bizName'),S.biz||'','text','maxlength="80" autocomplete="organization"'):''}<button class="btn p w" style="margin-top:12px" data-x="nameSave">${t('save')}</button>`)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-x="nameSheet"],[data-x="nameSave"]');if(!b)return;e.stopPropagation();
+ if(b.dataset.x==='nameSheet')return nameSheet();
+ const n=val('nm_n').trim(),bz=isPro()?val('nm_b').trim():'';if(!n)return toast(t('yourName')+'?');b.disabled=true;
+ try{S.name=n;if(isPro())S.biz=bz||n;save();
+  if(accTok){await apiJ('/api/me/account',{method:'PUT',body:JSON.stringify({name:n})});if(isPro())await apiJ('/api/biz',{method:'PUT',body:JSON.stringify({name:S.biz})});await pullId();try{await savePub({})}catch(_){}}
+  sheet=null;toast(t('saved'));render()}catch(err){b.disabled=false;toast('⚠ '+(err.message||''))}},true);
 
 /* ==== ALICE IA: identity, AI through the CleanConnect server, ALICE Support, guide ==== */
 P.down='M12 4v11M7 10.5l5 5 5-5M5 20h14';P.image='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5a1 1 0 100-.01';P.search='M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13zM15.5 15.5L20 20';

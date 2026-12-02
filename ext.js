@@ -146,13 +146,13 @@ module.exports = function ext(ctx) {
     // --- my identity ---
     if (p === '/api/id' && req.method === 'GET') {
       const mems = await membershipsOf(me); const out = [];
-      for (const mm of mems) { const b = await bizOf(mm.company, true); out.push({ company: mm.company, bizId: b.bizId, bizName: b.name, logo: b.logo ? '/media/' + b.logo : '', theme: ACCESS.includes(mm.status) ? b.theme || null : null, status: mm.status, role: mm.role, perms: ACCESS.includes(mm.status) ? mm.perms || [] : [], note: mm.note || '', requestedAt: mm.requestedAt }); }
+      for (const mm of mems) { const b = await bizOf(mm.company, true); out.push({ company: mm.company, bizId: b.bizId, bizName: b.name, logo: b.logo ? '/media/' + b.logo : '', cover: ACCESS.includes(mm.status) && b.cover ? '/media/' + b.cover : '', theme: ACCESS.includes(mm.status) ? b.theme || null : null, status: mm.status, role: mm.role, perms: ACCESS.includes(mm.status) ? mm.perms || [] : [], note: mm.note || '', requestedAt: mm.requestedAt }); }
       const own = await bizOf(me, false);
       return send(res, 200, { cleanId: await ensureCleanId(me), biz: own ? { ...own, logo: own.logo ? '/media/' + own.logo : '', cover: own.cover ? '/media/' + own.cover : '' } : null, memberships: out });
     }
     // --- company profile (logo, cover, name) ---
     if (p === '/api/biz' && req.method === 'PUT') {
-      const b = await json(req);
+      const b = await json(req); await bizOf(me, true);
       return lock('biz:' + me, async () => {
         const cur = await bizOf(me, true); const okMedia = v => v === '' || (/^[a-f0-9-]{36}$/.test(v || '') && true);
         const next = { ...cur }; if ('name' in b) next.name = str(b.name, 80);

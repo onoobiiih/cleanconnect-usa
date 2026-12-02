@@ -182,7 +182,7 @@ async function userRoutes(req, res, p) {
   return false;
 }
 const loginTries = new Map();
-let extRoute = null, ext2Route = null;
+let extRoute = null, ext2Route = null, gihRoute = null;
 
 /* ---------- routes ---------- */
 async function route(req, res) {
@@ -208,6 +208,7 @@ async function route(req, res) {
     }
     res.writeHead(200, { ...head, 'Content-Length': buf.length }); return res.end(buf);
   }
+  { const r = await gihRoute(req, res, p); if (r !== false) return; }
   { const r = await ext2Route(req, res, p); if (r !== false) return; }
   { const r = await extRoute(req, res, p); if (r !== false) return; }
   if (p.startsWith('/api/auth/') || p === '/api/me' || p === '/api/state') { const r = await userRoutes(req, res, p); if (r !== false) return; }
@@ -243,6 +244,7 @@ async function route(req, res) {
 store.init().then(() => {
   extRoute = require('./ext')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump });
   ext2Route = require('./ext2')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump, emailKey, userToken });
+  gihRoute = require('./gih')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump, helpers: ext2Route.helpers });
   http.createServer((req, res) => route(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, e.code === 413 ? 413 : e.code === 400 ? 400 : 500, { error: e.message }); }))
     .listen(PORT, () => console.log('CleanConnect API on', PORT, pool ? '(postgres)' : '(files)'));
 }).catch(e => { console.error('startup failed', e); process.exit(1); });

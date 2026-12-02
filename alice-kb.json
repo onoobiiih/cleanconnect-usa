@@ -388,5 +388,20 @@
    "pt": "Negócios → Gerenciar companhia → Perfil empresarial: slogan, “Sobre nossa companhia”, serviços, regiões, idiomas, horários, WhatsApp, Instagram, Facebook, site e até 4 fotos de portfólio (você confirma que tem autorização das casas das clientes; imagens de IA aparecem como ilustrativas). As clientes veem botões para conversar, chamar no WhatsApp com mensagem pronta, abrir seu Instagram, seguir e pedir orçamento.",
    "es": "Negocios → Gestionar compañía → Perfil empresarial: eslogan, “Sobre nuestra compañía”, servicios, zonas, idiomas, horario, redes y hasta 4 fotos de portafolio. Los clientes ven botones para chatear, WhatsApp con mensaje listo, Instagram, seguir y pedir cotización."
   }
+ },
+ {
+  "id": "kb27",
+  "tags": "gih video videos marketing reels stories anuncio publicidade musica narracao",
+  "open": "marketing",
+  "q": {
+   "en": "How do I make a video with GIH AI?",
+   "pt": "Como faço um vídeo com a GIH IA?",
+   "es": "¿Cómo hago un video con GIH IA?"
+  },
+  "a": {
+   "en": "Business → Marketing → Create with GIH AI. Tell GIH what you want (or fill the quick form), add your photos or phone clips, then adjust scenes, style, music and narration (AI voice from Silver, or record your own voice). Tap Generate: the MP4 is made on our server and appears in My content, where you can download, share to Instagram/Facebook/WhatsApp, schedule, edit (3 free new versions) or duplicate. Each plan has a monthly number of videos and a maximum length.",
+   "pt": "Negócios → Marketing → Criar com GIH IA. Conte à GIH o que você quer (ou preencha o formulário rápido), adicione suas fotos ou vídeos do celular e ajuste cenas, estilo, música e narração (voz com IA a partir do Prata, ou grave sua própria voz). Toque em Gerar vídeo: o MP4 é feito no nosso servidor e aparece em Meus conteúdos, onde você baixa, compartilha no Instagram/Facebook/WhatsApp, programa, edita (3 novas versões grátis) ou duplica. Cada pacote tem um número de vídeos por mês e uma duração máxima.",
+   "es": "Negocios → Marketing → Crear con GIH IA. Cuéntale a GIH lo que quieres (o llena el formulario), agrega fotos o clips, ajusta escenas, estilo, música y narración (voz IA desde Plata, o graba tu voz). Toca Generar: el MP4 se crea en nuestro servidor y aparece en Mis contenidos para descargar, compartir, programar, editar (3 versiones gratis) o duplicar."
+  }
  }
 ]

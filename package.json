@@ -2,9 +2,16 @@
   "name": "cleanconnect-usa",
   "version": "1.0.0",
   "private": true,
-  "description": "CleanConnect USA — sales site, app demo and admin API",
+  "description": "CleanConnect USA \u2014 sales site, app demo and admin API",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
-  "dependencies": { "pg": "^8.13.1" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "ffmpeg-static": "^5.2.0"
+  }
 }

@@ -275,6 +275,7 @@ module.exports = function ext(ctx) {
 
   /* ---------- ALICE: knowledge base, AI chat, support tickets ---------- */
   const KB_DEFAULT = require('./alice-kb.json');
+  let aiBad = 0;
   async function kb() { return (await store.get('alice:kb', null)) || KB_DEFAULT; }
   async function aliceCfg() { return { personality: '', voice: 'female', dailyLimit: 100, welcome: { en: '', pt: '', es: '' }, ...(await store.get('alice:cfg', {})) }; }
   async function stat(field, n = 1) { const k = 'alice:stats:' + new Date().toISOString().slice(0, 10); await lock(k, async () => { const s = await store.get(k, {}); s[field] = (s[field] || 0) + n; await store.set(k, s); }); }
@@ -292,7 +293,7 @@ module.exports = function ext(ctx) {
       const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({ model: b.complex ? (process.env.ALICE_MODEL_COMPLEX || 'claude-sonnet-5-5') : (process.env.ALICE_MODEL || 'claude-haiku-5-5'), max_tokens: b.complex ? 6000 : 1500,
           system: 'You are ALICE (ALICE AI), the assistant inside CleanConnect USA. Never ask for passwords, codes or bank details. Never invent facts, reviews or prices.', messages: msgs }) });
-      const j = await r.json().catch(() => ({})); if (!r.ok) { console.error('alice app', r.status, JSON.stringify(j).slice(0, 300)); return send(res, 502, { error: 'ai_error' }); }
+      const j = await r.json().catch(() => ({})); if (!r.ok) { console.error('alice app', r.status, JSON.stringify(j).slice(0, 300)); if (r.status === 401 || r.status === 403) { aiBad = Date.now(); return send(res, 200, { off: true, bad_key: true }); } return send(res, 502, { error: 'ai_error' }); }
       await store.set(dk, used + 1); await stat('appCalls'); await stat('in_tokens', (j.usage && j.usage.input_tokens) || 0); await stat('out_tokens', (j.usage && j.usage.output_tokens) || 0);
       return send(res, 200, { text: (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim(), left: cfg.dailyLimit - used - 1 });
     }
@@ -309,7 +310,7 @@ KNOWLEDGE BASE:\n${facts}\n\nTHE PERSON'S OWN DATA (authorized, may be empty):\n
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({ model: process.env.ALICE_MODEL || 'claude-haiku-5-5', max_tokens: 600, system, messages: msgs }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) { console.error('alice', r.status, JSON.stringify(j).slice(0, 300)); return send(res, 502, { error: 'ai_error' }); }
+    if (!r.ok) { console.error('alice', r.status, JSON.stringify(j).slice(0, 300)); if (r.status === 401 || r.status === 403) { aiBad = Date.now(); return send(res, 200, { off: true, bad_key: true }); } return send(res, 502, { error: 'ai_error' }); }
     await store.set(dk, used + 1); const it = (j.usage && j.usage.input_tokens) || 0, ot = (j.usage && j.usage.output_tokens) || 0;
     await stat('chats'); if (msgs.length === 1) await stat('sessions'); await stat('in_tokens', it); await stat('out_tokens', ot);
     const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
@@ -333,7 +334,7 @@ KNOWLEDGE BASE:\n${facts}\n\nTHE PERSON'S OWN DATA (authorized, may be empty):\n
   async function adminRoutes(req, res, p) {
     if (p === '/api/admin/alice' && req.method === 'GET') {
       const days = []; for (let i = 0; i < 30; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const s = await store.get('alice:stats:' + d, null); if (s) days.push({ d, ...s }); }
-      return send(res, 200, { cfg: await aliceCfg(), kb: await kb(), stats: days, aiOn: !!process.env.ANTHROPIC_API_KEY, tickets: (await store.list('tk:')).sort((a, b) => b.ts - a.ts).slice(0, 500) });
+      return send(res, 200, { cfg: await aliceCfg(), kb: await kb(), stats: days, aiOn: !!process.env.ANTHROPIC_API_KEY, aiBadKey: aiBad > Date.now() - 864e5, tickets: (await store.list('tk:')).sort((a, b) => b.ts - a.ts).slice(0, 500) });
     }
     if (p === '/api/admin/alice' && req.method === 'PUT') {
       const b = await json(req);

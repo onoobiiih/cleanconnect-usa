@@ -2195,7 +2195,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-x="n
 P.down='M12 4v11M7 10.5l5 5 5-5M5 20h14';P.image='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5a1 1 0 100-.01';P.search='M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13zM15.5 15.5L20 20';
 P.ticket='M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM12 7v10';P.wa='M12 3a9 9 0 00-7.8 13.4L3 21l4.7-1.2A9 9 0 1012 3z';
 const rinv2=r=>r==='employee'?t('n_employee'):rinv(r);
-Object.assign(T,{help_c:"ALICE Support|ALICE Support|ALICE Support",help_d:"Help 24h — ALICE answers first|Ajuda 24h — a ALICE atende primeiro|Ayuda 24h — ALICE responde primero",
+Object.assign(T,{aiDown:"AI is unavailable right now. Please try again in a few minutes.|A IA está indisponível agora. Tente de novo em alguns minutos.|La IA no está disponible ahora. Inténtalo de nuevo en unos minutos.",help_c:"ALICE Support|ALICE Support|ALICE Support",help_d:"Help 24h — ALICE answers first|Ajuda 24h — a ALICE atende primeiro|Ayuda 24h — ALICE responde primero",
  talkAlice:"Talk to ALICE|Conversar com ALICE|Hablar con ALICE",howUse:"How to use the app|Como usar o aplicativo|Cómo usar la app",faq:"Frequently asked questions|Perguntas frequentes|Preguntas frecuentes",
  openTk:"Open a support ticket|Abrir chamado de suporte|Abrir ticket de soporte",myTk:"My tickets|Meus chamados|Mis tickets",waSup:"WhatsApp support · (351) 356-4939|Suporte no WhatsApp · (351) 356-4939|Soporte por WhatsApp · (351) 356-4939",
  aliceHi:"Hi{n}! I'm ALICE. How can I help?|Oi{n}! Eu sou a ALICE. Como posso ajudar?|¡Hola{n}! Soy ALICE. ¿Cómo te ayudo?",aliceKB:"From the help center (ALICE AI isn't connected yet):|Da central de ajuda (a ALICE IA ainda não está conectada):|Del centro de ayuda (ALICE IA aún no está conectada):",
@@ -2222,7 +2222,7 @@ let ALICE_ON=false,KB=[],KBW={};
 async function loadKB(){try{const r=await fetch(API_BASE+'/api/kb');const j=await r.json();KB=j.kb||[];ALICE_ON=!!j.aiOn;KBW=j.welcome||{};if(ALICE_ON&&accTok&&!sample)installSample();soft()}catch(e){}}
 function installSample(){
  const call=async(messages,complex)=>{const r=await fetch(API_BASE+'/api/alice',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+accTok},body:JSON.stringify({mode:'app',messages,complex,lang:S.lang,role:S.role})});const j=await r.json().catch(()=>({}));
-  if(r.status===429)throw new Error(t('aliceLimit'));if(!r.ok||j.off)throw new Error(j.error||'ALICE');return j.text||''};
+  if(r.status===429)throw new Error(t('aliceLimit'));if(!r.ok||j.off)throw new Error(t('aiDown'));return j.text||''};
  sample=async(inp,opts={})=>{const msgs=typeof inp==='string'?[{role:'user',content:inp}]:inp;const text=await call(msgs,opts.modelTier==='complex');if(opts.onText)opts.onText({text});return{text}};
  sample.json=async(p,opts={})=>{const txt=await call([{role:'user',content:(typeof p==='string'?p:JSON.stringify(p))+'\n\nReply with ONLY valid JSON, no code fences.'}],opts.modelTier==='complex');const m=txt.match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m?m[0]:txt)}}
 if(!sample)loadKB();

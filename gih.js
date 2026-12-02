@@ -33,7 +33,7 @@ module.exports = function gih(ctx) {
     const key = process.env.ANTHROPIC_API_KEY; if (!key) return null;
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({ model: process.env.GIH_MODEL || process.env.ALICE_MODEL_COMPLEX || 'claude-sonnet-5-5', max_tokens: max, system, messages: [{ role: 'user', content: user }] }) });
-    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('ai_error');
+    const j = await r.json().catch(() => ({})); if (r.status === 401 || r.status === 403) { console.error('gih ai', r.status, 'invalid ANTHROPIC_API_KEY'); return null; } if (!r.ok) throw new Error('ai_error');
     await stat('ai_in', (j.usage || {}).input_tokens || 0); await stat('ai_out', (j.usage || {}).output_tokens || 0);
     return (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
   }
@@ -70,7 +70,7 @@ module.exports = function gih(ctx) {
     return new Promise((ok, no) => { const p = spawn(FFMPEG, args, { stdio: ['ignore', 'ignore', 'pipe'] }); let err = '';
       const to = setTimeout(() => { p.kill('SIGKILL'); no(new Error('timeout')); }, timeoutMs);
       p.stderr.on('data', d => { err = (err + d).slice(-4000); }); p.on('error', e => { clearTimeout(to); no(e); });
-      p.on('close', c => { clearTimeout(to); c === 0 ? ok() : no(new Error('ffmpeg ' + c + ': ' + err.slice(-600))); }); });
+      p.on('close', c => { clearTimeout(to); c === 0 ? ok() : no(new Error('ffmpeg ' + c + ': ' + (err.split('\n').filter(l => /error|invalid|no such|unable|not found|failed|unrecogni/i.test(l)).slice(0, 6).join(' | ') || err.slice(-600)))); }); });
   }
   const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac' };
   async function dump(dir, id, name) { const m = await store.getMedia(id); if (!m) throw new Error('missing media'); const f = path.join(dir, name + '.' + (EXT[m.type] || 'bin')); fs.writeFileSync(f, Buffer.from(m.data)); return f; }
@@ -86,8 +86,8 @@ module.exports = function gih(ctx) {
           fl.push(`[${n}:v]scale=${W * 2}:${H * 2}:force_original_aspect_ratio=increase,crop=${W * 2}:${H * 2},zoompan=z='${zin ? `min(1+0.10*on/${fr},1.10)` : `max(1.10-0.10*on/${fr},1.0)`}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${fr}:s=${W}x${H}:fps=${FPS},setsar=1,trim=0:${D},setpts=PTS-STARTPTS[b${k}]`); }
         n++;
         if (s.ov) { args.push('-loop', '1', '-t', String(D), '-i', await dump(dir, s.ov, 'o' + k));
-          fl.push(`[${n}:v]scale=${W}:${H},format=rgba,fade=in:st=0.15:d=0.45:alpha=1[o${k}]`, `[b${k}][o${k}]overlay=0:0:shortest=1,format=yuv420p[s${k}]`); n++; }
-        else fl.push(`[b${k}]format=yuv420p[s${k}]`);
+          fl.push(`[${n}:v]scale=${W}:${H},format=rgba,fade=in:st=0.15:d=0.45:alpha=1[o${k}]`, `[b${k}][o${k}]overlay=0:0:shortest=1,fps=${FPS},format=yuv420p,settb=AVTB[s${k}]`); n++; }
+        else fl.push(`[b${k}]fps=${FPS},format=yuv420p,settb=AVTB[s${k}]`);
       }
       let last = 's0', off = 0;
       for (let k = 1; k < sc.length; k++) { off += sc[k - 1].dur - FADE; fl.push(`[${last}][s${k}]xfade=transition=fade:duration=${FADE}:offset=${off.toFixed(3)}[x${k}]`); last = 'x' + k; }
@@ -165,7 +165,7 @@ narration must fit the duration (about 2.3 words per second) in the chosen langu
 "photo" is the index of one of the owner's photos (0-based) when a real photo fits, else null; when editing, keep everything the owner did not ask to change.
 BRAND (authorized): ${str(JSON.stringify(b.brand || {}), 3000)}`;
       const user = b.current ? `CURRENT PLAN:\n${str(JSON.stringify(b.current), 12000)}\n\nCHANGE REQUESTED: ${str(b.prompt, 1500)}` : `REQUEST: ${str(b.prompt, 1500)}`;
-      const out = await claude(sys, user, 2000); const m = (out || '').match(/\{[\s\S]*\}/); let plan; try { plan = JSON.parse(m ? m[0] : out); } catch (e) { return send(res, 502, { error: 'ai_error' }); }
+      const out = await claude(sys, user, 2000); if (out === null) return send(res, 200, { off: true }); const m = (out || '').match(/\{[\s\S]*\}/); let plan; try { plan = JSON.parse(m ? m[0] : out); } catch (e) { return send(res, 502, { error: 'ai_error' }); }
       await stat('plans'); return send(res, 200, { plan });
     }
     if (p === '/api/gih/videos' && req.method === 'GET') {
@@ -215,6 +215,7 @@ BRAND (authorized): ${str(JSON.stringify(b.brand || {}), 3000)}`;
       const b = await json(req);
       const out = await claude('You are GIH, the marketing planner of CleanConnect USA. Plan honest social content for a cleaning business. Never invent discounts, prices or reviews. Return ONLY JSON {"items":[{"when":"YYYY-MM-DDTHH:MM","kind":"post"|"video"|"story"|"reel","platform":"instagram"|"facebook"|"whatsapp","lang":"en"|"pt"|"es","topic":string,"caption":string}]}',
         `Today is ${new Date().toISOString().slice(0, 10)}. Rules from the owner: ${str(JSON.stringify(b.rules || {}), 2000)}. Brand: ${str(JSON.stringify(b.brand || {}), 2000)}. Max 60 items.`, 6000);
+      if (out === null) return send(res, 200, { off: true });
       const mm = (out || '').match(/\{[\s\S]*\}/); try { return send(res, 200, JSON.parse(mm ? mm[0] : out)); } catch (e) { return send(res, 502, { error: 'ai_error' }); }
     }
     return false;

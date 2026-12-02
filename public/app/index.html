@@ -2425,6 +2425,8 @@ function lum([r,g,b]){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.0
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 function readable(h,min=4.5){let c=rgbOf(h);for(let i=0;i<20&&contrast(c,[255,255,255])<min;i++)c=c.map(v=>v*.88);return hex(...c)}
 function tint(h,k=.88){return hex(...rgbOf(h).map(v=>v+(255-v)*k))}
+function readableDk(h,min=4.5){let c=rgbOf(h);const bg=[23,26,38];for(let i=0;i<20&&contrast(c,bg)<min;i++)c=c.map(v=>v+(255-v)*.15);return hex(...c)}
+function shade(h,k=.74){const bg=[38,42,60];return hex(...rgbOf(h).map((v,i)=>v*(1-k)+bg[i]*k))}
 async function logoColors(url){const img=await new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=url});const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(img,0,0,64,64);
  const d=x.getImageData(0,0,64,64).data;const B={};for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2];const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx>235&&mn>225)continue;if(mx<25)continue;
   const k=(r>>5)+'_'+(g>>5)+'_'+(b>>5);const o=B[k]||(B[k]={n:0,r:0,g:0,b:0,s:0});o.n++;o.r+=r;o.g+=g;o.b+=b;o.s+=(mx-mn)}
@@ -2432,7 +2434,8 @@ async function logoColors(url){const img=await new Promise((ok,no)=>{const i=new
  if(!L2.length)return null;const c1=L2[0].c;const c2=(L2.find(o=>Math.hypot(...o.c.map((v,i)=>v-c1[i]))>90)||{c:c1.map(v=>v*.55)}).c;return{c1:hex(...c1),c2:hex(...c2)}}
 let THX=null;
 function brandVars(th){if(!th||th.mode==='default'||!th.c1)return null;const c1=readable(th.c1,3),c2=readable(th.c2||th.c1,3);
- return {'--pink':c1,'--pink2':readable(c1,4.5),'--pinks':tint(c1),'--blue':c2,'--blue2':readable(c2,4.5),'--blues':tint(c2),'--grad':`linear-gradient(120deg,${c1},${c2})`}}
+ const ld=(a,b)=>`light-dark(${a},${b})`;
+ return {'--pink':c1,'--pink2':ld(readable(c1,4.5),readableDk(c1,4.5)),'--pinks':ld(tint(c1),shade(c1)),'--blue':c2,'--blue2':ld(readable(c2,4.5),readableDk(c2,4.5)),'--blues':ld(tint(c2),shade(c2)),'--grad':`linear-gradient(120deg,${c1},${c2})`}}
 function activeTheme(){if(!accTok)return null;if(isPro())return CO.biz&&CO.biz.theme;if(S.role==='employee'){const m=(CO.memberships||[]).find(x=>['active','temporary'].includes(x.status)&&(!S.empCo||x.company===S.empCo));return m&&m.theme}return null}
 let lastTh='';function applyBrand(){const v=THX?brandVars(THX):brandVars(activeTheme());const k=JSON.stringify(v);if(k===lastTh)return;lastTh=k;const r=document.documentElement.style;['--pink','--pink2','--pinks','--blue','--blue2','--blues','--grad'].forEach(p=>r.removeProperty(p));if(v)Object.entries(v).forEach(([p,c])=>r.setProperty(p,c))}
 {const _r=render;render=function(){_r();try{applyBrand()}catch(e){}}}

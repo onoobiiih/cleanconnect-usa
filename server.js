@@ -26,11 +26,11 @@ const store = {
   },
   async get(key, def) {
     if (pool) { const r = await pool.query('select val from kv where key=$1', [key]); return r.rows[0] ? r.rows[0].val : def; }
-    try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, key + '.json'), 'utf8')); } catch (e) { return def; }
+    try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, encodeURIComponent(key) + '.json'), 'utf8')); } catch (e) { return def; }
   },
   async set(key, val) {
     if (pool) return pool.query('insert into kv(key,val) values($1,$2) on conflict(key) do update set val=excluded.val', [key, JSON.stringify(val)]);
-    fs.writeFileSync(path.join(DATA_DIR, key + '.json'), JSON.stringify(val));
+    fs.writeFileSync(path.join(DATA_DIR, encodeURIComponent(key) + '.json'), JSON.stringify(val));
   },
   async putMedia(id, type, buf) {
     if (pool) return pool.query('insert into media(id,type,data) values($1,$2,$3)', [id, type, buf]);
@@ -39,6 +39,14 @@ const store = {
   async getMedia(id) {
     if (pool) { const r = await pool.query('select type,data from media where id=$1', [id]); return r.rows[0] || null; }
     try { return { type: fs.readFileSync(path.join(DATA_DIR, 'media', id + '.type'), 'utf8'), data: fs.readFileSync(path.join(DATA_DIR, 'media', id)) }; } catch (e) { return null; }
+  },
+  async list(prefix) {
+    if (pool) { const r = await pool.query("select val from kv where key like $1 escape '\\'", [prefix.replace(/[\\%_]/g, c => '\\' + c) + '%']); return r.rows.map(x => x.val); }
+    const enc = encodeURIComponent; return fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json') && decodeURIComponent(f.slice(0, -5)).startsWith(prefix)).map(f => { try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), 'utf8')); } catch (e) { return null; } }).filter(Boolean);
+  },
+  async del(key) {
+    if (pool) return pool.query('delete from kv where key=$1', [key]);
+    try { fs.unlinkSync(path.join(DATA_DIR, encodeURIComponent(key) + '.json')); } catch (e) {}
   },
   async delMedia(id) {
     if (pool) return pool.query('delete from media where id=$1', [id]);
@@ -173,6 +181,7 @@ async function userRoutes(req, res, p) {
   return false;
 }
 const loginTries = new Map();
+let extRoute = null;
 
 /* ---------- routes ---------- */
 async function route(req, res) {
@@ -197,6 +206,7 @@ async function route(req, res) {
     }
     res.writeHead(200, { ...head, 'Content-Length': buf.length }); return res.end(buf);
   }
+  { const r = await extRoute(req, res, p); if (r !== false) return; }
   if (p.startsWith('/api/auth/') || p === '/api/me' || p === '/api/state') { const r = await userRoutes(req, res, p); if (r !== false) return; }
   if (p === '/api/lead' && req.method === 'POST') {
     const b = await json(req); const lead = { id: crypto.randomUUID(), name: str(b.name, 80), contact: str(b.contact, 120), company: str(b.company, 120), msg: str(b.msg, 1000), lang: str(b.lang, 5), ts: Date.now(), done: false };
@@ -228,6 +238,7 @@ async function route(req, res) {
 }
 
 store.init().then(() => {
+  extRoute = require('./ext')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump });
   http.createServer((req, res) => route(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, e.code === 413 ? 413 : e.code === 400 ? 400 : 500, { error: e.message }); }))
     .listen(PORT, () => console.log('CleanConnect API on', PORT, pool ? '(postgres)' : '(files)'));
 }).catch(e => { console.error('startup failed', e); process.exit(1); });

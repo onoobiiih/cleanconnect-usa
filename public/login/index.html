@@ -66,7 +66,8 @@ es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta"
 const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');
 let mode=location.hash==='#signup'?'up':'in',role=new URLSearchParams(location.search).get('role')||'',pane='main';
 const resetTok=(location.hash.match(/^#reset=([\w-]{20,})/)||[])[1];if(resetTok)pane='reset';
-try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'&&!resetTok){location.replace('../app/');}}catch(e){}
+const INVITE=(new URLSearchParams(location.search).get('invite')||'').toUpperCase().match(/^CC-INV-\d{6}$/)?.[0]||'';if(INVITE&&!role)role='employee';
+try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'&&!resetTok){location.replace(INVITE?'../join/?c='+INVITE:'../app/');}}catch(e){}
 function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;document.querySelectorAll('[data-m]').forEach(b=>{b.textContent=t[b.dataset.m];b.classList.toggle('on',b.dataset.m===mode)});
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
  $('#roles').innerHTML=Object.entries(t.roles).map(([k,v])=>`<button type="button" data-r="${k}" class="${role===k?'on':''}" aria-pressed="${role===k}">${v}</button>`).join('');
@@ -74,14 +75,16 @@ function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;
  $('#main').hidden=pane!=='main';['forgot','findmail','reset'].forEach(k=>$('#p'+k).hidden=pane!==k)}
 const post=async(path,body)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'net');return j};
 const say=(el,txt,ok)=>{el.className='msg'+(ok?' ok':'');el.textContent=txt};
-const enter=(j,isNew)=>{try{localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',isNew?'1':'0')}catch(_){}location.href='../app/'};
+const enter=async(j,isNew)=>{try{localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',isNew?'1':'0')}catch(_){}
+ if(INVITE&&isNew){try{await fetch(API+'/api/invite/'+INVITE+'/join',{method:'POST',headers:{Authorization:'Bearer '+j.token}})}catch(_){}location.href='../join/?c='+INVITE+'&sent=1';return}
+ location.href=INVITE?'../join/?c='+INVITE:'../app/'};
 document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}
  const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}
  const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;render()}
  const p=e.target.closest('[data-p]');if(p){pane=p.dataset.p;if(pane==='forgot')$('#fem').value=$('#em').value;document.querySelectorAll('.msg').forEach(x=>x.textContent='');$('#eout').innerHTML='';render()}});
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');
  if(mode==='up'&&!role)return say(msg,t.pickRole);b.disabled=true;say(msg,t.wait,1);
- try{const j=await post('/api/auth/'+(mode==='in'?'login':'signup'),{name:$('#nm').value,email:$('#em').value,password:$('#pw').value,role,phone:$('#ph').value});enter(j,mode==='up')}
+ try{const j=await post('/api/auth/'+(mode==='in'?'login':'signup'),{name:$('#nm').value,email:$('#em').value,password:$('#pw').value,role,phone:$('#ph').value});await enter(j,mode==='up')}
  catch(x){say(msg,t.err[x.message]||t.err.net);b.disabled=false}});
 $('#pforgot').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#fmsg'),em=$('#fem').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return say(msg,t.err.invalid_email);say(msg,t.wait,1);
  try{const j=await post('/api/auth/forgot',{email:em,lang:L});say(msg,j.mail?t.fOk:t.fOff,j.mail)}catch(x){say(msg,t.err[x.message]||t.err.net)}});

@@ -1,0 +1,332 @@
+[
+ {
+  "id": "kb01",
+  "tags": "employee funcionaria add adicionar invite convite hire contratar team equipe",
+  "open": "invites",
+  "q": {
+   "en": "How do I add an employee?",
+   "pt": "Como adiciono uma funcionária?",
+   "es": "¿Cómo agrego una empleada?"
+  },
+  "a": {
+   "en": "Every employee needs her own CleanConnect account. Go to Business → Team → Invites and tap “Invite employee” to create a link or code, then share it by WhatsApp, SMS, email, QR code or copy the link. When she opens it, she creates or signs in to her account and a join request reaches you in Team → Requests. She only joins after you approve. You can also search her Clean ID in Team → “Search by Clean ID”.",
+   "pt": "Cada funcionária precisa ter a própria conta no CleanConnect. Vá em Negócios → Equipe → Convites e toque em “Convidar funcionária” para criar um link ou código. Compartilhe por WhatsApp, SMS, e-mail, QR Code ou copiando o link. Quando ela abrir, cria a conta ou entra na dela, e a solicitação chega para você em Equipe → Solicitações. Ela só entra na equipe depois que você aprovar. Você também pode buscar pelo Clean ID dela em Equipe → “Buscar por Clean ID”.",
+   "es": "Cada empleada necesita su propia cuenta en CleanConnect. Ve a Negocios → Equipo → Invitaciones y toca “Invitar empleada” para crear un enlace o código, y compártelo por WhatsApp, SMS, correo, código QR o copiando el enlace. Al abrirlo, ella crea su cuenta o entra, y la solicitud te llega en Equipo → Solicitudes. Solo entra después de que apruebes. También puedes buscar su Clean ID en Equipo → “Buscar por Clean ID”."
+  }
+ },
+ {
+  "id": "kb02",
+  "tags": "clean id cleanid id identificação identificacion",
+  "open": "myId",
+  "q": {
+   "en": "Where do I find my Clean ID?",
+   "pt": "Onde encontro meu Clean ID?",
+   "es": "¿Dónde encuentro mi Clean ID?"
+  },
+  "a": {
+   "en": "Open Profile: your Clean ID (like CC-USER-582741) is on the card at the top, with a copy button. It is permanent and does not change if you change name, company or account type. Companies also have a separate business ID (CC-BIZ-…).",
+   "pt": "Abra o Perfil: seu Clean ID (por exemplo CC-USER-582741) aparece no cartão do topo, com botão de copiar. Ele é permanente e não muda se você trocar de nome, de companhia ou de tipo de conta. As companhias também têm um ID empresarial separado (CC-BIZ-…).",
+   "es": "Abre el Perfil: tu Clean ID (como CC-USER-582741) está en la tarjeta de arriba, con botón para copiar. Es permanente y no cambia si cambias de nombre, compañía o tipo de cuenta. Las compañías también tienen un ID empresarial aparte (CC-BIZ-…)."
+  }
+ },
+ {
+  "id": "kb03",
+  "tags": "send invite enviar convite link qr whatsapp sms codigo code",
+  "open": "invites",
+  "q": {
+   "en": "How do I send an invite?",
+   "pt": "Como envio um convite?",
+   "es": "¿Cómo envío una invitación?"
+  },
+  "a": {
+   "en": "Business → Team → Invites → “Invite employee”. Choose the role (employee, temporary helper, supervisor, driver or manager), single or multiple use, expiry date and initial permissions, then tap Create. Share it with the WhatsApp, SMS, Email or Copy buttons, or show the QR code. You can deactivate an invite at any time. The invite code is not a password: nobody gets access without your approval.",
+   "pt": "Negócios → Equipe → Convites → “Convidar funcionária”. Escolha o cargo (funcionária, helper temporária, supervisora, motorista ou gerente), uso único ou múltiplo, data de vencimento e permissões iniciais e toque em Criar. Compartilhe pelos botões WhatsApp, SMS, E-mail ou Copiar, ou mostre o QR Code. Você pode desativar um convite quando quiser. O código do convite não é senha: ninguém ganha acesso sem a sua aprovação.",
+   "es": "Negocios → Equipo → Invitaciones → “Invitar empleada”. Elige el cargo (empleada, helper temporal, supervisora, chofer o gerente), uso único o múltiple, fecha de vencimiento y permisos iniciales, y toca Crear. Compártela con los botones WhatsApp, SMS, Correo o Copiar, o muestra el código QR. Puedes desactivarla cuando quieras. El código no es una contraseña: nadie entra sin tu aprobación."
+  }
+ },
+ {
+  "id": "kb04",
+  "tags": "accept approve aceitar aprovar solicitacao request",
+  "open": "teamReq",
+  "q": {
+   "en": "How do I accept an employee?",
+   "pt": "Como aceito uma funcionária?",
+   "es": "¿Cómo acepto a una empleada?"
+  },
+  "a": {
+   "en": "Go to Business → Team → Requests. Each request shows the photo, name, Clean ID, sign-up date, verification, experience, date of the request and the invite code used. Choose Accept, Refuse or Ask for more info. Only after you accept does she see your schedule. You can change her role, team, pay, days and permissions, or unlink her, at any time.",
+   "pt": "Vá em Negócios → Equipe → Solicitações. Cada pedido mostra foto, nome, Clean ID, data de cadastro, verificação, experiência, data do pedido e o código de convite usado. Escolha Aceitar, Recusar ou Pedir mais informações. Só depois de aceitar ela vê a sua agenda. Você pode mudar cargo, equipe, pagamento, dias e permissões, ou desvincular, a qualquer momento.",
+   "es": "Ve a Negocios → Equipo → Solicitudes. Cada pedido muestra foto, nombre, Clean ID, fecha de registro, verificación, experiencia, fecha del pedido y el código usado. Elige Aceptar, Rechazar o Pedir más información. Solo después de aceptar ve tu agenda. Puedes cambiar cargo, equipo, pago, días y permisos, o desvincularla, cuando quieras."
+  }
+ },
+ {
+  "id": "kb05",
+  "tags": "logo logomarca marca cover capa brand trocar alterar mudar change",
+  "open": "bizBrand",
+  "q": {
+   "en": "How do I change my company logo?",
+   "pt": "Como altero a logomarca da minha companhia?",
+   "es": "¿Cómo cambio el logo de mi compañía?"
+  },
+  "a": {
+   "en": "Profile → “My company”. Tap “Change logo”, pick a PNG, JPG or WebP from your gallery or computer (transparent PNG works), adjust the crop and zoom, check the preview and tap Save. You can also add a cover image or remove the logo. Your logo then shows on your profile, the employee panel, schedule, quotes, invoices, receipts, ads and invites.",
+   "pt": "Perfil → “Minha companhia”. Toque em “Trocar logomarca”, escolha um PNG, JPG ou WebP da galeria ou do computador (PNG transparente funciona), ajuste o recorte e o zoom, confira a prévia e toque em Salvar. Você também pode colocar uma imagem de capa ou remover a logomarca. A logomarca aparece no seu perfil, no painel das funcionárias, na agenda, orçamentos, invoices, recibos, anúncios e convites.",
+   "es": "Perfil → “Mi compañía”. Toca “Cambiar logo”, elige un PNG, JPG o WebP de la galería o computadora (PNG transparente funciona), ajusta el recorte y zoom, revisa la vista previa y toca Guardar. También puedes agregar una portada o quitar el logo. Tu logo aparece en tu perfil, el panel de empleadas, la agenda, cotizaciones, facturas, recibos, anuncios e invitaciones."
+  }
+ },
+ {
+  "id": "kb06",
+  "tags": "ponto clock punch bater hours horas intervalo break",
+  "open": "clock",
+  "q": {
+   "en": "How do I clock in?",
+   "pt": "Como faço para bater o ponto?",
+   "es": "¿Cómo marco mi entrada?"
+  },
+  "a": {
+   "en": "Open “My Time” (bottom tab). Tap the big button to start your shift, use Start break / End break for pauses and End shift when you finish. On each house, tap Start service when you begin and finish it when you're done. Your hours for the day and month are on the same screen. Your company sees only your punches for that company.",
+   "pt": "Abra “Meu Ponto” (aba de baixo). Toque no botão grande para iniciar o expediente, use Iniciar intervalo / Finalizar intervalo nas pausas e Encerrar expediente no fim. Em cada casa, toque em Iniciar serviço ao começar e finalize quando terminar. Suas horas do dia e do mês ficam na mesma tela. A companhia vê apenas os seus registros daquela companhia.",
+   "es": "Abre “Mi Horario” (pestaña de abajo). Toca el botón grande para iniciar tu turno, usa Iniciar descanso / Terminar descanso en las pausas y Terminar turno al final. En cada casa toca Iniciar servicio al empezar y termínalo al acabar. Tus horas del día y del mes están en la misma pantalla. La compañía solo ve tus registros de esa compañía."
+  }
+ },
+ {
+  "id": "kb07",
+  "tags": "cancel cancelar assinatura subscription plan plano",
+  "open": "plans",
+  "q": {
+   "en": "How do I cancel my subscription?",
+   "pt": "Como cancelo minha assinatura?",
+   "es": "¿Cómo cancelo mi suscripción?"
+  },
+  "a": {
+   "en": "Plans are paid month by month and are not charged automatically: if you don't pay the next month, the plan simply ends at the end of the paid period. To stop earlier or ask about a refund, open a support ticket here or talk to support on WhatsApp (351) 356-4939.",
+   "pt": "Os planos são pagos mês a mês e não são cobrados automaticamente: se você não pagar o próximo mês, o plano termina no fim do período pago. Para encerrar antes ou pedir reembolso, abra um chamado aqui ou fale com o suporte no WhatsApp (351) 356-4939.",
+   "es": "Los planes se pagan mes a mes y no se cobran automáticamente: si no pagas el próximo mes, el plan termina al final del período pagado. Para terminar antes o pedir reembolso, abre un ticket aquí o habla con soporte por WhatsApp (351) 356-4939."
+  }
+ },
+ {
+  "id": "kb08",
+  "tags": "buy publicidade advertising ads anuncio comprar",
+  "open": "adsHub",
+  "q": {
+   "en": "How do I buy advertising?",
+   "pt": "Como compro publicidade?",
+   "es": "¿Cómo compro publicidad?"
+  },
+  "a": {
+   "en": "Business → Advertising. Choose the type (ad on clients' screens in your region, Mail, Spotlight or Boost), create the ad and go to payment. The ad goes live only after the payment is confirmed by the administrator and the ad is approved.",
+   "pt": "Negócios → Publicidade. Escolha o tipo (anúncio na tela dos clientes da sua região, Mail, Destaque ou Boost), crie o anúncio e siga para o pagamento. O anúncio só entra no ar depois que o administrador confirmar o pagamento e aprovar o anúncio.",
+   "es": "Negocios → Publicidad. Elige el tipo (anuncio en pantallas de clientes de tu región, Mail, Destacado o Boost), crea el anuncio y ve al pago. El anuncio sale al aire solo después de que el administrador confirme el pago y lo apruebe."
+  }
+ },
+ {
+  "id": "kb09",
+  "tags": "receipt recibo invoice comprovante",
+  "open": "plans",
+  "q": {
+   "en": "Where do I find my receipt?",
+   "pt": "Onde encontro meu recibo?",
+   "es": "¿Dónde encuentro mi recibo?"
+  },
+  "a": {
+   "en": "Profile → History shows your purchases and their status. When a payment is confirmed, open it to see the receipt. Invoices and receipts for your own clients are in each job, under Business → Finance.",
+   "pt": "Perfil → Histórico mostra suas compras e o status de cada uma. Quando o pagamento é confirmado, abra a compra para ver o recibo. Invoices e recibos dos seus clientes ficam em cada serviço, em Negócios → Financeiro.",
+   "es": "Perfil → Historial muestra tus compras y su estado. Cuando el pago se confirma, ábrela para ver el recibo. Facturas y recibos de tus clientes están en cada servicio, en Negocios → Finanzas."
+  }
+ },
+ {
+  "id": "kb10",
+  "tags": "instagram conectar connect social",
+  "open": "social",
+  "q": {
+   "en": "How do I connect my Instagram?",
+   "pt": "Como conecto meu Instagram?",
+   "es": "¿Cómo conecto mi Instagram?"
+  },
+  "a": {
+   "en": "In Clean Social AI you add your Instagram @username so ALICE can prepare posts. CleanConnect never asks for your Instagram, Facebook or WhatsApp password. You publish the posts yourself from your phone.",
+   "pt": "No Clean Social AI você informa o seu @ do Instagram para a ALICE preparar os posts. O CleanConnect nunca pede a senha do Instagram, Facebook ou WhatsApp. Você mesma publica os posts pelo celular.",
+   "es": "En Clean Social AI agregas tu @ de Instagram para que ALICE prepare las publicaciones. CleanConnect nunca pide la contraseña de Instagram, Facebook o WhatsApp. Tú publicas desde tu celular."
+  }
+ },
+ {
+  "id": "kb11",
+  "tags": "pending pendente pagamento payment status",
+  "open": "plans",
+  "q": {
+   "en": "Why is my payment still pending?",
+   "pt": "Por que meu pagamento ainda está pendente?",
+   "es": "¿Por qué mi pago sigue pendiente?"
+  },
+  "a": {
+   "en": "A purchase is only marked paid after the administrator confirms the money was received — pressing the button is not enough. Statuses: Awaiting payment → In review → Payment confirmed (or Declined / Info requested). If it has been more than 1 business day, open a ticket with the payment date and method.",
+   "pt": "Uma compra só fica paga depois que o administrador confirma que o dinheiro chegou — apertar o botão não basta. Status: Aguardando pagamento → Em análise → Pagamento confirmado (ou Recusado / Informações solicitadas). Se já passou mais de 1 dia útil, abra um chamado com a data e a forma de pagamento.",
+   "es": "Una compra solo queda pagada cuando el administrador confirma que recibió el dinero — presionar el botón no basta. Estados: Esperando pago → En revisión → Pago confirmado (o Rechazado / Información solicitada). Si pasó más de 1 día hábil, abre un ticket con la fecha y el método de pago."
+  }
+ },
+ {
+  "id": "kb12",
+  "tags": "idioma language lingua change trocar",
+  "open": "settings",
+  "q": {
+   "en": "How do I change the app language?",
+   "pt": "Como altero o idioma do aplicativo?",
+   "es": "¿Cómo cambio el idioma?"
+  },
+  "a": {
+   "en": "Profile → Settings → Language: English, Português or Español. Messages from other people can be translated automatically.",
+   "pt": "Perfil → Configurações → Idioma: English, Português ou Español. As mensagens de outras pessoas podem ser traduzidas automaticamente.",
+   "es": "Perfil → Configuración → Idioma: English, Português o Español. Los mensajes de otras personas se pueden traducir automáticamente."
+  }
+ },
+ {
+  "id": "kb13",
+  "tags": "ouro diamante gold diamond diferenca difference planos plans prata silver bronze price preco",
+  "open": "plans",
+  "q": {
+   "en": "What's the difference between Gold and Diamond?",
+   "pt": "Qual a diferença entre o pacote Ouro e Diamante?",
+   "es": "¿Diferencia entre Oro y Diamante?"
+  },
+  "a": {
+   "en": "Bronze $19.99/month: up to 30 clients, 1 team member, 15 proposals, 20 ALICE uses/day. Silver $39.99: unlimited clients, 3 team members, 60 proposals, 60 ALICE/day, invoices, expenses, photo quotes. Gold $79.99: up to 15 team members, unlimited proposals, 200 ALICE/day, plus Helper SOS, AI marketing, growth advisor, receipt reading, stock and accountant reports. Diamond $149.99: everything in Gold plus unlimited team, 1,000 ALICE/day and multi-branch. New accounts get a 14-day free trial.",
+   "pt": "Bronze US$ 19,99/mês: até 30 clientes, 1 pessoa na equipe, 15 propostas, 20 usos da ALICE por dia. Prata US$ 39,99: clientes ilimitados, 3 pessoas, 60 propostas, 60 ALICE/dia, invoices, despesas e orçamento por fotos. Ouro US$ 79,99: até 15 pessoas, propostas ilimitadas, 200 ALICE/dia, Helper SOS, marketing com IA, consultor de crescimento, leitura de recibos, estoque e relatórios para contador. Diamante US$ 149,99: tudo do Ouro, mais equipe ilimitada, 1.000 ALICE/dia e múltiplas filiais. Contas novas têm 14 dias grátis.",
+   "es": "Bronce US$19.99/mes: hasta 30 clientes, 1 persona, 15 propuestas, 20 usos de ALICE al día. Plata US$39.99: clientes ilimitados, 3 personas, 60 propuestas, 60 ALICE/día, facturas, gastos y cotización por fotos. Oro US$79.99: hasta 15 personas, propuestas ilimitadas, 200 ALICE/día, Helper SOS, marketing con IA, asesor de crecimiento, lectura de recibos, inventario e informes. Diamante US$149.99: todo lo de Oro más equipo ilimitado, 1,000 ALICE/día y múltiples sucursales. Cuentas nuevas tienen 14 días gratis."
+  }
+ },
+ {
+  "id": "kb14",
+  "tags": "join entrar companhia company invite link convite recebi received",
+  "open": "myId",
+  "q": {
+   "en": "I received an invite link. What now?",
+   "pt": "Recebi um link de convite. E agora?",
+   "es": "Recibí un enlace de invitación. ¿Y ahora?"
+  },
+  "a": {
+   "en": "Open the link. If you don't have an account, create one (you don't need to type the code again). If you do, sign in. You'll see the company's name and logo — tap “Ask to join”. You enter the team only after the owner approves; until then you can't see clients, addresses or schedules. You can follow the status in Profile → My companies.",
+   "pt": "Abra o link. Se ainda não tem conta, crie uma (não precisa digitar o código de novo). Se já tem, entre. Você verá o nome e a logomarca da companhia — toque em “Pedir para entrar”. Você só entra na equipe depois que a proprietária aprovar; até lá não vê clientes, endereços ou agendas. Acompanhe em Perfil → Minhas companhias.",
+   "es": "Abre el enlace. Si no tienes cuenta, crea una (no necesitas escribir el código otra vez). Si ya tienes, entra. Verás el nombre y logo de la compañía — toca “Pedir unirme”. Entras al equipo solo después de que la dueña apruebe; mientras tanto no ves clientes, direcciones ni agendas. Sigue el estado en Perfil → Mis compañías."
+  }
+ },
+ {
+  "id": "kb15",
+  "tags": "next house proxima casa hoje today schedule agenda",
+  "open": "home",
+  "q": {
+   "en": "Where do I see today's houses?",
+   "pt": "Onde vejo as casas de hoje?",
+   "es": "¿Dónde veo las casas de hoy?"
+  },
+  "a": {
+   "en": "In the employee panel, Today shows the company logo, the day's notes, team notes and the houses in order with times and status. Tap a house to see the authorized photo, address, important instructions, checklist and the Start / Finish buttons.",
+   "pt": "No painel da funcionária, Hoje mostra a logomarca da companhia, as notas do dia, as notas da equipe e as casas em ordem com horário e status. Toque numa casa para ver a foto autorizada, endereço, instruções importantes, checklist e os botões Iniciar / Finalizar.",
+   "es": "En el panel de la empleada, Hoy muestra el logo de la compañía, las notas del día, notas del equipo y las casas en orden con horario y estado. Toca una casa para ver la foto autorizada, dirección, instrucciones, checklist y los botones Iniciar / Terminar."
+  }
+ },
+ {
+  "id": "kb16",
+  "tags": "client cliente find encontrar companhia company hire contratar booking agendar",
+  "open": "home",
+  "q": {
+   "en": "How do I find a cleaning company?",
+   "pt": "Como encontro uma companhia de limpeza?",
+   "es": "¿Cómo encuentro una compañía de limpieza?"
+  },
+  "a": {
+   "en": "On the client home, search companies near your ZIP code, open a profile to see services, languages and real reviews, then request a quote or book. You can chat with the company in your language — messages are translated.",
+   "pt": "Na tela inicial da cliente, busque companhias perto do seu ZIP code, abra o perfil para ver serviços, idiomas e avaliações reais e peça um orçamento ou agende. Você conversa com a companhia no seu idioma — as mensagens são traduzidas.",
+   "es": "En el inicio de la clienta, busca compañías cerca de tu ZIP, abre el perfil para ver servicios, idiomas y reseñas reales, y pide una cotización o agenda. Chateas en tu idioma — los mensajes se traducen."
+  }
+ },
+ {
+  "id": "kb17",
+  "tags": "review avaliacao avaliar rating estrela star",
+  "open": "home",
+  "q": {
+   "en": "How do reviews work?",
+   "pt": "Como funcionam as avaliações?",
+   "es": "¿Cómo funcionan las reseñas?"
+  },
+  "a": {
+   "en": "Only clients who had a service can leave a review, after the job. Reviews and badges can't be bought or edited by the company.",
+   "pt": "Só clientes que tiveram um serviço podem avaliar, depois do trabalho. Avaliações e selos não podem ser comprados nem editados pela companhia.",
+   "es": "Solo clientes que recibieron un servicio pueden reseñar, después del trabajo. Reseñas e insignias no se pueden comprar ni editar."
+  }
+ },
+ {
+  "id": "kb18",
+  "tags": "clean deals desconto produto supply ofertas points pontos",
+  "open": "deals",
+  "q": {
+   "en": "What are Clean Deals and Clean Points?",
+   "pt": "O que são Clean Deals e Clean Points?",
+   "es": "¿Qué son Clean Deals y Clean Points?"
+  },
+  "a": {
+   "en": "Clean Deals shows discounts on cleaning supplies from partner suppliers; higher plans unlock bigger discounts. Clean Points are earned by using the app and can be used on benefits shown in Clean Deals.",
+   "pt": "Clean Deals mostra descontos em produtos de limpeza de fornecedores parceiros; planos maiores liberam descontos maiores. Clean Points são ganhos usando o app e podem ser usados nos benefícios mostrados em Clean Deals.",
+   "es": "Clean Deals muestra descuentos en productos de limpieza de proveedores aliados; planes mayores dan más descuento. Los Clean Points se ganan usando la app y se usan en los beneficios de Clean Deals."
+  }
+ },
+ {
+  "id": "kb19",
+  "tags": "password senha esqueci forgot reset login entrar email",
+  "open": "settings",
+  "q": {
+   "en": "I forgot my password or email",
+   "pt": "Esqueci minha senha ou e-mail",
+   "es": "Olvidé mi contraseña o correo"
+  },
+  "a": {
+   "en": "On the sign-in screen tap “Forgot password” to get a reset link by email, or “Forgot email” to see a hint of your email using the phone of your account. ALICE never asks for your password.",
+   "pt": "Na tela de entrar toque em “Esqueci minha senha” para receber um link por e-mail, ou em “Esqueci meu e-mail” para ver uma dica do seu e-mail usando o celular da conta. A ALICE nunca pede sua senha.",
+   "es": "En la pantalla de entrar toca “Olvidé mi contraseña” para recibir un enlace por correo, u “Olvidé mi correo” para ver una pista con el celular de tu cuenta. ALICE nunca pide tu contraseña."
+  }
+ },
+ {
+  "id": "kb20",
+  "tags": "remove desvincular unlink demitir fire revoke revogar acesso access",
+  "open": "team",
+  "q": {
+   "en": "How do I remove an employee's access?",
+   "pt": "Como removo o acesso de uma funcionária?",
+   "es": "¿Cómo quito el acceso de una empleada?"
+  },
+  "a": {
+   "en": "Business → Team → tap the employee → Status → Unlinked (or Inactive / On leave). Access to your clients, addresses and schedule stops immediately. Her personal account, Clean ID and her own work records stay hers.",
+   "pt": "Negócios → Equipe → toque na funcionária → Status → Desvinculada (ou Inativa / Afastada). O acesso aos seus clientes, endereços e agenda termina na hora. A conta pessoal, o Clean ID e os registros de trabalho dela continuam dela.",
+   "es": "Negocios → Equipo → toca a la empleada → Estado → Desvinculada (o Inactiva / Ausente). El acceso a tus clientes, direcciones y agenda termina al instante. Su cuenta, Clean ID y registros siguen siendo de ella."
+  }
+ },
+ {
+  "id": "kb21",
+  "tags": "ticket chamado suporte support human humano whatsapp",
+  "open": "help",
+  "q": {
+   "en": "How do I talk to a person?",
+   "pt": "Como falo com uma pessoa?",
+   "es": "¿Cómo hablo con una persona?"
+  },
+  "a": {
+   "en": "In ALICE Support tap “Open a ticket” (you can attach screenshots) and follow it in “My tickets”, or tap WhatsApp support: (351) 356-4939.",
+   "pt": "No ALICE Support toque em “Abrir chamado” (pode anexar capturas de tela) e acompanhe em “Meus chamados”, ou toque em Suporte no WhatsApp: (351) 356-4939.",
+   "es": "En ALICE Support toca “Abrir ticket” (puedes adjuntar capturas) y síguelo en “Mis tickets”, o toca Soporte por WhatsApp: (351) 356-4939."
+  }
+ },
+ {
+  "id": "kb22",
+  "tags": "multiple companies varias companhias duas two empresas trabalhar",
+  "open": "myId",
+  "q": {
+   "en": "Can I work for more than one company?",
+   "pt": "Posso trabalhar para mais de uma companhia?",
+   "es": "¿Puedo trabajar para más de una compañía?"
+  },
+  "a": {
+   "en": "Yes. Each company must approve you separately. Schedules, permissions and time punches stay separate for each company. See them in Profile → My companies.",
+   "pt": "Sim. Cada companhia precisa aprovar você separadamente. Agendas, permissões e registros de ponto ficam separados por companhia. Veja em Perfil → Minhas companhias.",
+   "es": "Sí. Cada compañía debe aprobarte por separado. Agendas, permisos y registros quedan separados por compañía. Míralos en Perfil → Mis compañías."
+  }
+ }
+]

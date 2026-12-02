@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanConnect USA — Team invite</title>
+<link rel="icon" href="../logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Team invite — company identity first, CleanConnect quietly underneath */
+:root{--pink:#EC78A6;--pink2:#D95789;--blue:#6598E8;--ink:#253047;--mut:#788296;--bg:#FAF9FC;--line:#EEEDF3;--green:#38B98A;--grad:linear-gradient(120deg,#EC78A6,#B68BD6 52%,#6598E8)}
+*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(600px 400px at 0 0,#FCE4EE,transparent 60%),radial-gradient(600px 500px at 100% 100%,#E7F0FF,transparent 60%),var(--bg);display:grid;place-items:center;padding:24px 16px}
+.box{width:min(440px,100%)}.card{background:#fff;border-radius:24px;padding:24px 22px;box-shadow:0 14px 40px rgb(37 48 71/.1);text-align:center}
+.logo{width:104px;height:104px;border-radius:26px;object-fit:contain;background:#fff;box-shadow:0 6px 20px rgb(37 48 71/.12);display:grid;place-items:center;margin:0 auto 14px;font:800 34px inherit;color:var(--pink2);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}h1{font-size:24px;margin:0 0 4px}.mut{color:var(--mut)}.code{display:inline-block;margin-top:10px;background:var(--bg);border-radius:10px;padding:4px 10px;font-weight:800;letter-spacing:.5px;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:16px;border:0;font:800 16px inherit;cursor:pointer;text-decoration:none;margin-top:12px}
+.p{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(236 120 166/.3)}.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.note{background:#F1F7FF;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:14px;text-align:left}.ok{background:#EAF8F2;color:#1f7a56;font-weight:700}
+.foot{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;color:var(--mut);font-size:13px}.foot img{width:22px;height:22px;border-radius:50%}
+.lang{display:flex;justify-content:center;gap:6px;margin-top:10px}.lang button{border:0;background:none;font:700 13px inherit;color:var(--mut);cursor:pointer;padding:6px 10px;border-radius:9px}.lang button.on{background:#fff;color:var(--ink)}
+.sup{position:fixed;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px 7px 8px;font:700 13px inherit;text-decoration:none;box-shadow:0 6px 18px rgb(37 48 71/.16)}.sup i{width:22px;height:22px;border-radius:50%;background:#25D366}
+</style>
+</head>
+<body>
+<div class="box"><div class="card" id="c"><p class="mut">…</p></div>
+<div class="foot"><img src="../logo.png" alt=""> CleanConnect USA · Powered by ALICE AI</div>
+<div class="lang"><button data-l="en">English</button><button data-l="pt">Português</button><button data-l="es">Español</button></div></div>
+<a class="sup" href="https://wa.me/13513564939" target="_blank" rel="noopener"><i></i><span id="sup">Support</span></a>
+<script>
+{
+const API=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com';
+const T={en:{inv:"{p} invited you to join",role:{employee:"Employee",helper:"Temporary helper",supervisor:"Supervisor",driver:"Driver",manager:"Authorized manager"},ask:"Ask to join the team",create:"Create my account",have:"I already have an account",
+ newD:"You'll create your own account and Clean ID. You join the team only after the owner approves.",sent:"Request sent! {b} needs to approve you. Until then, schedules and client info stay hidden.",open:"Open the app",
+ st:{pending:"Your request is waiting for approval.",info:"The company asked for more information — answer it in the app (Profile → My companies).",offer:"You have a pending request from this company in the app.",accepted:"Waiting for the owner's final confirmation.",active:"You're already on this team.",temporary:"You're already on this team."},
+ bad:{invalid_invite:"This invite doesn't exist. Check the link with the company.",invite_expired:"This invite has expired. Ask the company for a new one.",invite_used:"This invite was already used. Ask the company for a new one.",invite_inactive:"This invite was deactivated. Ask the company for a new one.",own_company:"This is your own company's invite.",net:"No connection. Try again."},sup:"Support",wait:"Please wait…"},
+pt:{inv:"{p} convidou você para entrar na equipe",role:{employee:"Funcionária",helper:"Helper temporária",supervisor:"Supervisora",driver:"Motorista",manager:"Gerente autorizada"},ask:"Pedir para entrar na equipe",create:"Criar minha conta",have:"Já tenho conta",
+ newD:"Você cria sua própria conta e seu Clean ID. Só entra na equipe depois que a proprietária aprovar.",sent:"Solicitação enviada! {b} precisa aprovar você. Até lá, agendas e dados de clientes ficam ocultos.",open:"Abrir o aplicativo",
+ st:{pending:"Sua solicitação está aguardando aprovação.",info:"A companhia pediu mais informações — responda no app (Perfil → Minhas companhias).",offer:"Você tem uma solicitação desta companhia esperando no app.",accepted:"Aguardando a confirmação final da proprietária.",active:"Você já faz parte desta equipe.",temporary:"Você já faz parte desta equipe."},
+ bad:{invalid_invite:"Este convite não existe. Confira o link com a companhia.",invite_expired:"Este convite venceu. Peça um novo à companhia.",invite_used:"Este convite já foi usado. Peça um novo à companhia.",invite_inactive:"Este convite foi desativado. Peça um novo à companhia.",own_company:"Este é o convite da sua própria companhia.",net:"Sem conexão. Tente novamente."},sup:"Suporte",wait:"Aguarde…"},
+es:{inv:"{p} te invitó a unirte al equipo",role:{employee:"Empleada",helper:"Helper temporal",supervisor:"Supervisora",driver:"Chofer",manager:"Gerente autorizada"},ask:"Pedir unirme al equipo",create:"Crear mi cuenta",have:"Ya tengo cuenta",
+ newD:"Creas tu propia cuenta y tu Clean ID. Entras al equipo solo cuando la dueña apruebe.",sent:"¡Solicitud enviada! {b} debe aprobarte. Mientras tanto, agendas y clientes quedan ocultos.",open:"Abrir la app",
+ st:{pending:"Tu solicitud espera aprobación.",info:"La compañía pidió más información — respóndela en la app (Perfil → Mis compañías).",offer:"Tienes una solicitud de esta compañía en la app.",accepted:"Esperando la confirmación final de la dueña.",active:"Ya eres parte de este equipo.",temporary:"Ya eres parte de este equipo."},
+ bad:{invalid_invite:"Esta invitación no existe. Revisa el enlace con la compañía.",invite_expired:"Esta invitación venció. Pide una nueva.",invite_used:"Esta invitación ya se usó. Pide una nueva.",invite_inactive:"Esta invitación fue desactivada. Pide una nueva.",own_company:"Es la invitación de tu propia compañía.",net:"Sin conexión. Intenta de nuevo."},sup:"Soporte",wait:"Espera…"}};
+const $=s=>document.querySelector(s);const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');
+const q=new URLSearchParams(location.search);const code=(q.get('c')||'').toUpperCase();let tok='';try{tok=localStorage.getItem('cc_token')||''}catch(e){}
+let INV=null,ERR='',STATE=q.get('sent')?'pending':'',busy=false;
+function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;$('#sup').textContent=t.sup;document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ if(ERR&&!INV){$('#c').innerHTML=`<p>${esc(t.bad[ERR]||t.bad.net)}</p><a class="btn o" href="../">CleanConnect USA</a>`;return}
+ if(!INV){$('#c').innerHTML=`<p class="mut">${t.wait}</p>`;return}
+ const lg=INV.logo?`<img src="${esc(API+INV.logo)}" alt="">`:esc((INV.bizName||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase());
+ let act='';
+ if(STATE){act=`<div class="note ok">${esc(STATE==='pending'&&q.get('sent')?t.sent.replace('{b}',INV.bizName):t.st[STATE]||t.st.pending)}</div><a class="btn p" href="../app/">${t.open}</a>`}
+ else if(ERR){act=`<div class="note">${esc(t.bad[ERR]||t.bad.net)}</div>`}
+ else if(tok){act=`<button class="btn p" id="ask" ${busy?'disabled':''}>${busy?t.wait:t.ask}</button>`}
+ else{act=`<div class="note">${t.newD}</div><a class="btn p" href="../login/?invite=${encodeURIComponent(code)}#signup">${t.create}</a><a class="btn o" href="../login/?invite=${encodeURIComponent(code)}">${t.have}</a>`}
+ $('#c').innerHTML=`<div class="logo">${lg}</div><h1>${esc(INV.bizName)}</h1><p class="mut" style="margin:0">${esc(t.inv.replace('{p}',INV.inviter||INV.bizName))}</p><p style="margin:6px 0 0;font-weight:700">${esc(t.role[INV.role]||INV.role)}${INV.team?' · '+esc(INV.team):''}</p><span class="code">${esc(INV.code)}</span>${act}`;
+ const a=$('#ask');if(a)a.onclick=join}
+async function join(){busy=true;render();try{const r=await fetch(API+'/api/invite/'+code+'/join',{method:'POST',headers:{Authorization:'Bearer '+tok}});const j=await r.json().catch(()=>({}));
+ if(r.status===401){try{localStorage.removeItem('cc_token')}catch(_){}tok='';busy=false;render();return}
+ if(!r.ok){ERR=j.error||'net'}else{STATE=j.status;if(!j.duplicate&&j.status==='pending')q.set('sent','1')}}catch(e){ERR='net'}busy=false;render()}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}});
+(async()=>{if(!/^CC-INV-\d{6}$/.test(code)){ERR='invalid_invite';return render()}
+ try{const r=await fetch(API+'/api/invite/'+code);const j=await r.json();if(!r.ok){ERR=j.error||'net';return render()}INV=j.invite;if(!INV.valid&&!STATE&&!tok)ERR='invite_'+INV.reason}catch(e){ERR='net'}
+ render()})();
+render();
+}
+</script>
+</body>
+</html>

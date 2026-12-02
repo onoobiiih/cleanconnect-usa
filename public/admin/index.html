@@ -39,7 +39,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
 <div id="app"></div>
 <script>
 {
-const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api.onrender.com');
+const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tok=(()=>{try{return sessionStorage.getItem('cctok')||''}catch(e){return ''}})(),D={ads:[],settings:{},leads:[]},tab='ads',edit=null,busy=false;

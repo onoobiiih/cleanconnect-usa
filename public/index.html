@@ -143,7 +143,7 @@ function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;
  $('#faqL').innerHTML=t.Q.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 document.addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;render()}renderPub()});
 render();
-const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api.onrender.com');
+const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
 let PUB=null;
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
 function media(a){if(a.media){const src=API+'/media/'+encodeURIComponent(a.media);return a.mediaType.startsWith('video')?`<video src="${src}" muted autoplay loop playsinline controls preload="metadata"></video>`:`<img src="${src}" alt="" loading="lazy">`}

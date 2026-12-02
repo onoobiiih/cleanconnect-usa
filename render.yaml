@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: cleanconnect-usa
+    buildCommand: echo "static"
+    staticPublishPath: ./public

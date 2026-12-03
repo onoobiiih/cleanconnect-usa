@@ -589,8 +589,9 @@ function runSplash(){const sp=document.getElementById('splash');const reduce=mat
  const dur=reduce?500:2700;setTimeout(()=>{sp.classList.add('out');splashDone=true;render();setTimeout(()=>sp.remove(),500)},dur)}
 /* ================= onboarding ================= */
 function renderOnboard(){lastHtml='';delete root.dataset.k;
+ if(!(typeof accTok!=='undefined'&&accTok)&&!isAdmin){location.replace('../login/');return}
  if(typeof accTok!=='undefined'&&accTok){if(!accReady){root.innerHTML=`<div class="wel" style="display:grid;place-items:center;min-height:80vh;text-align:center"><div>${LOGO(110)}<p class="mut" style="margin-top:18px">${t('loadingAcc')}</p><span class="athink"><i></i><i></i><i></i></span></div></div>`;return}
-  if(S.lang&&onb.step<2)onb.step=2}
+  if(S.lang&&onb.step<2)onb.step=onb.role&&!S.role?3:2}
  const st=onb.step;const blobs=`<div class="blob" style="width:260px;height:260px;background:#FCE4EE;left:-80px;top:-60px"></div><div class="blob" style="width:300px;height:300px;background:#E7F0FF;right:-120px;bottom:40px"></div>`;
  if(!S.lang||st===0){root.innerHTML=`<div class="wel">${blobs}<div style="text-align:center;margin-top:4vh">${LOGO(150)}<h1 style="font-size:30px;margin-top:16px">Clean<span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Connect</span> USA</h1><p class="mut" style="margin:6px 0 28px">Clean smarter. Work better. Grow together.</p></div>
  <div class="card"><h2 style="font-size:17px;margin-bottom:12px">Choose your language · Escolha seu idioma · Elige tu idioma</h2>${[['en','English','United States'],['pt','Português','Brasil'],['es','Español','Estados Unidos']].map(([k,n,d])=>`<button class="rc ${S.lang===k?'on':''}" data-lang="${k}"><span class="ic t2">${ic('globe')}</span><span><b>${n}</b><br><span class="mut">${d}</span></span></button>`).join('')}</div></div>`;return}

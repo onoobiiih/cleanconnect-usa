@@ -2,45 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CleanConnect USA — Login</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E17">
+<title>CleanConnect USA</title>
 <link rel="icon" href="../logo-v2.png">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="../logo-v2.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Sign in / create account — soft brand blobs, one calm card */
-:root{--pink:#EC78A6;--pink2:#D95789;--blue:#6598E8;--ink:#253047;--mut:#788296;--bg:#FAF9FC;--line:#EEEDF3;--green:#38B98A;--grad:linear-gradient(120deg,#EC78A6,#B68BD6 52%,#6598E8)}
-*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:radial-gradient(600px 400px at 0 0,#FCE4EE,transparent 60%),radial-gradient(600px 500px at 100% 100%,#E7F0FF,transparent 60%),var(--bg);display:grid;place-items:center;padding:24px 16px}
-.box{width:min(440px,100%)}.top{text-align:center;margin-bottom:18px}.top img{width:96px;height:96px;border-radius:50%}.top h1{font-size:26px;margin:10px 0 2px}.top p{color:var(--mut);margin:0}
-.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 40px rgb(37 48 71/.1)}
-.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:18px}.seg button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font:700 15px inherit;color:var(--mut);cursor:pointer}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
-label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px}input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:14px;min-height:50px}input:focus{outline:none;border-color:var(--blue)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;border:0;font:800 16px inherit;cursor:pointer;text-decoration:none}
-.p{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(236 120 166/.3)}.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-top:10px}.wa{background:#25D366;color:#fff;margin-top:10px}
-.msg{min-height:22px;font-size:14px;font-weight:700;color:var(--pink2);margin:-4px 0 10px}.msg.ok{color:var(--green)}
-.links{display:flex;justify-content:center;gap:18px;margin-top:16px;font-size:13px}.links a{color:var(--mut);font-weight:700}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.roles button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:700 14px inherit;color:var(--ink);cursor:pointer;min-height:40px}.roles button.on{border-color:var(--pink);background:#FDEEF4;color:var(--pink2)}
-.small{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:13px}.small button,.small a{border:0;background:none;padding:4px;font:600 13px inherit;color:var(--mut);text-decoration:underline;cursor:pointer}
-.pane h2{font-size:20px;margin:0 0 6px}.pane p{color:var(--mut);font-size:14px;margin:0 0 14px}.hint{background:#F1F7FF;border-radius:14px;padding:12px 14px;font-weight:700;margin-bottom:12px;word-break:break-all}
-.sup{position:fixed;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px 7px 8px;font:700 13px inherit;text-decoration:none;box-shadow:0 6px 18px rgb(37 48 71/.16);z-index:9}.sup i{width:22px;height:22px;border-radius:50%;background:#25D366;display:grid;place-items:center}
-.lang{display:flex;justify-content:center;gap:6px;margin-top:16px}.lang button{border:0;background:none;font:700 13px inherit;color:var(--mut);cursor:pointer;padding:6px 10px;border-radius:9px}.lang button.on{background:#fff;color:var(--ink)}
+/* Entry: dark, quiet, premium. One choice per screen. */
+:root{color-scheme:dark;--bg:#0B0E17;--ink:#F3F1F6;--mut:#8E95A6;--dim:#5E6577;--line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.14);--pink:#E9A0BF;--blue:#9BB8EE;--field:rgb(255 255 255/.035);--err:#F0A3B9;--ok:#8FD3B6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;font:300 16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+ background:radial-gradient(520px 340px at 50% -80px,rgb(233 160 191/.10),transparent 70%),radial-gradient(520px 420px at 110% 110%,rgb(155 184 238/.07),transparent 70%),var(--bg);
+ display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom))}
+.box{width:min(420px,100%);display:flex;flex-direction:column}
+.v{display:flex;flex-direction:column;flex:1;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v{animation:none}}
+[hidden]{display:none!important}
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:1vh 0 0}
+.brand img{width:76px;height:76px;border-radius:50%;display:block}
+.pw{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.pw b{font-weight:500;color:var(--mut)}
+h1{font-weight:300;font-size:clamp(28px,8vw,34px);line-height:1.18;letter-spacing:-.02em;margin:0}
+h1 em{font-style:normal;font-weight:500;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:15.5px;margin:12px 0 0}
+.hero{margin:4.5vh 0 4vh;text-align:center}
+.q{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500;margin:0 0 6px}
+.list{border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,padding .25s}
+.opt:hover,.opt:focus-visible{background:rgb(255 255 255/.025);padding-left:10px;outline:none}
+.opt:active{background:rgb(255 255 255/.05)}
+.opt .tx{flex:1}
+.opt b{display:block;font-weight:500;font-size:16.5px;letter-spacing:-.005em}
+.opt span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.opt i{flex:none;width:18px;height:18px;color:var(--dim);transition:transform .25s,color .25s}
+.opt:hover i,.opt:focus-visible i{transform:translateX(3px);color:var(--pink)}
+.foot{margin-top:auto;padding-top:28px;text-align:center;font-size:14px;color:var(--mut)}
+.link{border:0;background:none;padding:6px 4px;font:500 14px inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.link:hover{text-decoration-color:var(--pink)}
+.lang{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:14px;font-size:12.5px;color:var(--dim)}
+.lang button{border:0;background:none;font:400 12.5px inherit;color:var(--dim);cursor:pointer;padding:6px 6px;letter-spacing:.02em}
+.lang button.on{color:var(--ink);font-weight:500}
+.lang em{font-style:normal;opacity:.5}
+.back{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);font:400 14px inherit;cursor:pointer;padding:8px 0;margin-left:-2px}
+.back svg{width:18px;height:18px}
+.back:hover{color:var(--ink)}
+.eye{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:500;margin:0 0 14px}
+.rhero{margin:9vh 0 0}
+.rhero .lead{max-width:340px}
+.line{height:1px;background:linear-gradient(90deg,var(--pink),var(--blue) 60%,transparent);opacity:.5;width:64px;margin:26px 0 0}
+.acts{margin-top:auto;padding-top:6vh;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;font:500 16px inherit;letter-spacing:.005em;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .15s,background .2s}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:default}
+.p{background:var(--ink);color:#0B0E17}
+.p:hover{background:#fff}
+.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.o:hover{box-shadow:inset 0 0 0 1px rgb(255 255 255/.28)}
+.fhead{margin:4vh 0 26px}
+.fhead h1{font-size:28px}
+.seg{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.seg button{border:0;background:none;padding:0 0 12px;font:400 15px inherit;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.seg button.on{color:var(--ink);font-weight:500;border-bottom-color:var(--pink)}
+label{display:block;font-size:12.5px;font-weight:400;letter-spacing:.02em;color:var(--mut);margin:0 0 7px}
+input{width:100%;font:400 16px inherit;color:var(--ink);padding:13px 14px;background:var(--field);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;min-height:50px;transition:border-color .2s,background .2s}
+input:focus{outline:none;border-color:rgb(155 184 238/.55);background:rgb(255 255 255/.05)}
+input::placeholder{color:var(--dim)}
+input[type=file]{padding:12px;font-size:14px;color:var(--mut)}
+input[type=file]::file-selector-button{font:500 13px inherit;color:var(--ink);background:rgb(255 255 255/.06);border:0;border-radius:8px;padding:7px 12px;margin-right:10px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.roles button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font:400 14px inherit;color:var(--mut);cursor:pointer;min-height:38px}
+.roles button.on{border-color:rgb(233 160 191/.6);color:var(--ink)}
+.msg{min-height:22px;font-size:14px;font-weight:400;color:var(--err);margin:-4px 0 12px}.msg.ok{color:var(--ok)}
+.small{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:16px}
+.small button,.small a{border:0;background:none;padding:6px 2px;font:400 13.5px inherit;color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;cursor:pointer}
+.small button:hover{color:var(--ink)}
+.pane h2{font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 8px}.pane p{color:var(--mut);font-size:14.5px;margin:0 0 20px}
+.hint{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:500;margin-bottom:12px;word-break:break-all}
+.sup{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:7px;background:rgb(20 24 36/.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 7px;font:400 12.5px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;z-index:9}
+.sup:hover{color:var(--ink)}
+.sup i{width:20px;height:20px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+:focus-visible{outline:2px solid rgb(155 184 238/.7);outline-offset:3px;border-radius:6px}
 </style>
 </head>
 <body>
-<div class="box"><div class="top"><img src="../logo-v2.png" alt="CleanConnect USA"><h1 id="h"></h1><p id="sub"></p></div>
-<div class="card"><div id="main"><div class="seg"><button data-m="in"></button><button data-m="up"></button></div>
-<form id="f" novalidate><div id="upF"><label data-t="langP"></label><div class="roles" id="langs"></div>
-<label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80">
-<label for="ph" data-t="phone"></label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"></div>
-<label for="em" data-t="email"></label><input id="em" type="email" autocomplete="email" maxlength="120" inputmode="email">
-<label for="pw" data-t="pass"></label><input id="pw" type="password" maxlength="200"><div id="upF2"><label for="pw2" data-t="pass2"></label><input id="pw2" type="password" maxlength="200" autocomplete="new-password"><label for="ph0" data-t="photo"></label><input id="ph0" type="file" accept="image/png,image/jpeg,image/webp" style="padding:10px"></div>
-<div class="msg" id="msg" role="status"></div><button class="btn p" id="go"></button></form>
-<div class="small" id="forgotRow"><button data-p="forgot" data-t="forgot"></button><button data-p="findmail" data-t="forgotMail"></button></div></div>
-<form class="pane" id="pforgot" hidden novalidate><h2 data-t="fTitle"></h2><p data-t="fSub"></p><label for="fem" data-t="email"></label><input id="fem" type="email" autocomplete="email" inputmode="email" maxlength="120"><div class="msg" id="fmsg" role="status"></div><button class="btn p" data-t="fBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
-<form class="pane" id="pfindmail" hidden novalidate><h2 data-t="eTitle"></h2><p data-t="eSub"></p><label for="eph" data-t="phone"></label><input id="eph" type="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"><div id="eout"></div><div class="msg" id="emsg" role="status"></div><button class="btn p" data-t="eBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
-<form class="pane" id="preset" hidden novalidate><h2 data-t="rTitle"></h2><p data-t="rSub"></p><label for="rp1" data-t="newPass"></label><input id="rp1" type="password" autocomplete="new-password" maxlength="200"><label for="rp2" data-t="newPass2"></label><input id="rp2" type="password" autocomplete="new-password" maxlength="200"><div class="msg" id="rmsg" role="status"></div><button class="btn p" data-t="rBtn"></button></form>
-</div>
-<div class="links"><a href="../app/" data-t="demo"></a><a href="../" data-t="home"></a></div>
-<div class="lang"><button data-l="en">English</button><button data-l="pt">Português</button><button data-l="es">Español</button></div></div>
+<main class="box">
+
+<section class="v" id="vStart">
+ <div class="brand"><img src="../logo-dark.png" alt="CleanConnect USA" width="76" height="76"><div class="pw">Powered by <b>Alice IA</b> &amp; <b>Gih IA</b></div></div>
+ <div class="hero"><h1 id="sH"></h1><p class="lead" id="sL"></p></div>
+ <p class="q" id="sQ"></p>
+ <div class="list" id="opts"></div>
+ <div class="foot"><span id="hasAcc"></span> <button class="link" data-go="in" id="sIn"></button>
+  <div class="lang"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div></div>
+</section>
+
+<section class="v" id="vRole" hidden>
+ <button class="back" data-back="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="bk"></span></button>
+ <div class="rhero"><p class="eye" id="rE"></p><h1 id="rH"></h1><p class="lead" id="rL"></p><div class="line"></div></div>
+ <div class="acts"><button class="btn p" data-go="up" id="rUp"></button><button class="btn o" data-go="in" id="rIn"></button></div>
+</section>
+
+<section class="v" id="vForm" hidden>
+ <button class="back" data-back="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="bk"></span></button>
+ <div class="fhead"><p class="eye" id="fE"></p><h1 id="h"></h1></div>
+ <div id="main"><div class="seg"><button data-m="in"></button><button data-m="up"></button></div>
+ <form id="f" novalidate><div id="upF"><label data-t="langP"></label><div class="roles" id="langs"></div>
+ <label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80">
+ <label for="ph" data-t="phone"></label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"></div>
+ <label for="em" data-t="email"></label><input id="em" type="email" autocomplete="email" maxlength="120" inputmode="email">
+ <label for="pw" data-t="pass"></label><input id="pw" type="password" maxlength="200"><div id="upF2"><label for="pw2" data-t="pass2"></label><input id="pw2" type="password" maxlength="200" autocomplete="new-password"><label for="ph0" data-t="photo"></label><input id="ph0" type="file" accept="image/png,image/jpeg,image/webp"></div>
+ <div class="msg" id="msg" role="status"></div><button class="btn p" id="go"></button></form>
+ <div class="small" id="forgotRow"><button data-p="forgot" data-t="forgot"></button><button data-p="findmail" data-t="forgotMail"></button></div></div>
+ <form class="pane" id="pforgot" hidden novalidate><h2 data-t="fTitle"></h2><p data-t="fSub"></p><label for="fem" data-t="email"></label><input id="fem" type="email" autocomplete="email" inputmode="email" maxlength="120"><div class="msg" id="fmsg" role="status"></div><button class="btn p" data-t="fBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
+ <form class="pane" id="pfindmail" hidden novalidate><h2 data-t="eTitle"></h2><p data-t="eSub"></p><label for="eph" data-t="phone"></label><input id="eph" type="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"><div id="eout"></div><div class="msg" id="emsg" role="status"></div><button class="btn p" data-t="eBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
+ <form class="pane" id="preset" hidden novalidate><h2 data-t="rTitle"></h2><p data-t="rSub"></p><label for="rp1" data-t="newPass"></label><input id="rp1" type="password" autocomplete="new-password" maxlength="200"><label for="rp2" data-t="newPass2"></label><input id="rp2" type="password" autocomplete="new-password" maxlength="200"><div class="msg" id="rmsg" role="status"></div><button class="btn p" data-t="rBtn"></button></form>
+ <div class="lang" style="margin-top:28px"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div>
+</section>
+
+</main>
 <a class="sup" href="https://wa.me/13513564939" target="_blank" rel="noopener" aria-label="WhatsApp (351) 356-4939"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.2.8-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg></i><span data-t="sup"></span></a>
 <script>
 {
@@ -63,16 +145,47 @@ es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta"
  rTitle:"Crear nueva contraseña",rSub:"Elige una contraseña de 8+ caracteres.",newPass:"Nueva contraseña",newPass2:"Repite la contraseña",rBtn:"Guardar y entrar",mismatch:"Las contraseñas no coinciden.",
  roles:{client:"Cliente",company:"Empresa",indep:"Independiente",helper:"Ayudante",employee:"Empleada"},pickRole:"Elige quién eres.",wait:"Espera… (el primer acceso puede tardar 1 minuto)",
  err:{wrong_login:"Correo o contraseña incorrectos.",email_exists:"Este correo ya tiene cuenta. Entra.",invalid_email:"Escribe un correo válido.",weak_password:"Usa al menos 8 caracteres.",name_required:"Escribe tu nombre.",too_many:"Demasiados intentos. Espera 15 minutos.",suspended:"Esta cuenta está suspendida. Habla con Soporte.",invalid_phone:"Escribe el celular completo.",link_expired:"Este enlace venció. Pide uno nuevo.",net:"Sin conexión. Intenta de nuevo."}}};
+
+const X={
+en:{sH:"We connect people and <em>simplify cleaning.</em>",sL:"A smart platform for companies, professionals and clients.",sQ:"How would you like to start?",hasAcc:"Already have an account?",sIn:"Sign in",bk:"Back",rUp:"Create account",rIn:"I already have an account",
+ R:{company:["I own a company","Organize, manage and grow your business.","Your company. Your next level.","Manage your team, schedule, communication and growth in one place."],
+  client:["I'm a client","Find professionals and services more easily.","Your home in good hands.","Find services, book cleanings and talk to professionals with ease."],
+  employee:["I'm an employee","Keep your work routine organized.","Your work, without the hassle.","Follow your schedule, clock in and talk to your company."],
+  helper:["I'm a Helper","Connect with new opportunities.","New opportunities for your talent.","Show your experience and connect with people who need your work."]},eyeIn:"Welcome back",eyeUp:"New account"},
+pt:{sH:"Conectamos pessoas e <em>simplificamos a limpeza.</em>",sL:"Uma plataforma inteligente para empresas, profissionais e clientes.",sQ:"Como você deseja começar?",hasAcc:"Já possui uma conta?",sIn:"Entrar",bk:"Voltar",rUp:"Criar conta",rIn:"Já tenho conta",
+ R:{company:["Sou dona de empresa","Organize, gerencie e expanda seu negócio.","Sua empresa. Seu próximo nível.","Gerencie equipe, agenda, comunicação e crescimento em um só lugar."],
+  client:["Sou cliente","Encontre profissionais e serviços com mais praticidade.","Sua casa em boas mãos.","Encontre serviços, agende limpezas e fale com profissionais com facilidade."],
+  employee:["Sou funcionária","Tenha sua rotina de trabalho mais organizada.","Seu trabalho, sem complicações.","Acompanhe agenda, registre ponto e fale com sua empresa."],
+  helper:["Sou Helper","Conecte-se a novas oportunidades.","Novas oportunidades para o seu talento.","Mostre sua experiência e conecte-se com quem precisa do seu trabalho."]},eyeIn:"Bem-vinda de volta",eyeUp:"Nova conta"},
+es:{sH:"Conectamos personas y <em>simplificamos la limpieza.</em>",sL:"Una plataforma inteligente para empresas, profesionales y clientes.",sQ:"¿Cómo deseas empezar?",hasAcc:"¿Ya tienes una cuenta?",sIn:"Entrar",bk:"Volver",rUp:"Crear cuenta",rIn:"Ya tengo cuenta",
+ R:{company:["Soy dueña de empresa","Organiza, gestiona y haz crecer tu negocio.","Tu empresa. Tu próximo nivel.","Gestiona equipo, agenda, comunicación y crecimiento en un solo lugar."],
+  client:["Soy cliente","Encuentra profesionales y servicios con más facilidad.","Tu casa en buenas manos.","Encuentra servicios, agenda limpiezas y habla con profesionales fácilmente."],
+  employee:["Soy empleada","Ten tu rutina de trabajo más organizada.","Tu trabajo, sin complicaciones.","Sigue tu agenda, registra tu horario y habla con tu empresa."],
+  helper:["Soy Helper","Conéctate con nuevas oportunidades.","Nuevas oportunidades para tu talento.","Muestra tu experiencia y conéctate con quien necesita tu trabajo."]},eyeIn:"Bienvenida de nuevo",eyeUp:"Nueva cuenta"}};
+const ORDER=['company','client','employee','helper'];
+const ARROW='<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i>';
 const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');
-let mode=location.hash==='#signup'?'up':'in',role=new URLSearchParams(location.search).get('role')||'',pane='main';
-const resetTok=(location.hash.match(/^#reset=([\w-]{20,})/)||[])[1];if(resetTok)pane='reset';
-const INVITE=(new URLSearchParams(location.search).get('invite')||'').toUpperCase().match(/^CC-INV-\d{6}$/)?.[0]||'';if(INVITE&&!role)role='employee';
+const qs=new URLSearchParams(location.search);
+let role=ORDER.concat('indep').includes(qs.get('role'))?qs.get('role'):'',mode=location.hash==='#signup'?'up':'in',pane='main',view='start',from='start';
+const resetTok=(location.hash.match(/^#reset=([\w-]{20,})/)||[])[1];if(resetTok){pane='reset';view='form'}
+const INVITE=(qs.get('invite')||'').toUpperCase().match(/^CC-INV-\d{6}$/)?.[0]||'';if(INVITE&&!role)role='employee';
+if(!resetTok){if(INVITE){view='form';from='start'}else if(location.hash==='#signup'||location.hash==='#signin'||location.hash==='#switch'){view='form'}else if(role&&X.en.R[role])view='role'}
 try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'&&!resetTok){location.replace(INVITE?'../join/?c='+INVITE:'../app/');}}catch(e){}
-function render(){const t=T[L];document.documentElement.lang=L==='pt'?'pt-BR':L;document.querySelectorAll('[data-m]').forEach(b=>{b.textContent=t[b.dataset.m];b.classList.toggle('on',b.dataset.m===mode)});
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
- $('#langs').innerHTML=[['en','English'],['pt','Português'],['es','Español']].map(([k,v])=>`<button type="button" data-l="${k}" class="${L===k?'on':''}" aria-pressed="${L===k}">${v}</button>`).join('');$('#upF2').style.display=mode==='up'?'':'none';
- $('#h').textContent=pane==='main'?(mode==='in'?t.hIn:t.hUp):'CleanConnect USA';$('#sub').textContent=t.sub;$('#go').textContent=mode==='in'?t.in:t.up;$('#upF').style.display=mode==='up'?'':'none';$('#forgotRow').style.display=mode==='in'?'':'none';$('#pw').autocomplete=mode==='in'?'current-password':'new-password';
- $('#main').hidden=pane!=='main';['forgot','findmail','reset'].forEach(k=>$('#p'+k).hidden=pane!==k)}
+function render(){const t=T[L],x=X[L];document.documentElement.lang=L==='pt'?'pt-BR':L;
+ $('#vStart').hidden=view!=='start';$('#vRole').hidden=view!=='role';$('#vForm').hidden=view!=='form';
+ $('#sH').innerHTML=x.sH;$('#sL').textContent=x.sL;$('#sQ').textContent=x.sQ;$('#hasAcc').textContent=x.hasAcc;$('#sIn').textContent=x.sIn;
+ document.querySelectorAll('.bk').forEach(e=>e.textContent=x.bk);
+ $('#opts').innerHTML=ORDER.map(k=>`<button class="opt" data-role="${k}"><span class="tx"><b>${x.R[k][0]}</b><span>${x.R[k][1]}</span></span>${ARROW}</button>`).join('');
+ const R=x.R[role]||null;if(R){$('#rE').textContent=R[0];$('#rH').textContent=R[2];$('#rL').textContent=R[3]}$('#rUp').textContent=x.rUp;$('#rIn').textContent=x.rIn;
+ $('#fE').textContent=R&&mode==='up'?R[0]:(mode==='in'?x.eyeIn:x.eyeUp);
+ document.querySelectorAll('[data-m]').forEach(b=>{b.textContent=t[b.dataset.m];b.classList.toggle('on',b.dataset.m===mode)});
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>{b.classList.toggle('on',b.dataset.l===L);b.setAttribute('aria-pressed',b.dataset.l===L)});
+ $('#langs').innerHTML=[['en','English'],['pt','Português'],['es','Español']].map(([k,v])=>`<button type="button" data-l="${k}" class="${L===k?'on':''}" aria-pressed="${L===k}">${v}</button>`).join('');
+ $('#upF2').style.display=mode==='up'?'':'none';
+ $('#h').textContent=pane==='main'?(mode==='in'?t.hIn:t.hUp):'CleanConnect USA';$('#go').textContent=mode==='in'?t.in:t.up;$('#upF').style.display=mode==='up'?'':'none';$('#forgotRow').style.display=mode==='in'?'':'none';$('#pw').autocomplete=mode==='in'?'current-password':'new-password';
+ $('#main').hidden=pane!=='main';['forgot','findmail','reset'].forEach(k=>$('#p'+k).hidden=pane!==k);
+ document.querySelector('#vForm .back').hidden=pane==='reset'||!!INVITE}
+const show=v=>{view=v;render();window.scrollTo(0,0)};
 const post=async(path,body)=>{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'net');return j};
 const say=(el,txt,ok)=>{el.className='msg'+(ok?' ok':'');el.textContent=txt};
 const enter=async(j,isNew)=>{
@@ -80,9 +193,12 @@ const enter=async(j,isNew)=>{
  if(j.user&&j.user.lang){L=j.user.lang;try{localStorage.setItem('ccl',L)}catch(_){}}try{localStorage.setItem('cc_tok_ts',String(Date.now()));localStorage.setItem('cc_token',j.token);localStorage.setItem('cc_user',JSON.stringify(j.user));localStorage.setItem('cc_new',isNew?'1':'0')}catch(_){}
  if(INVITE&&isNew){try{await fetch(API+'/api/invite/'+INVITE+'/join',{method:'POST',headers:{Authorization:'Bearer '+j.token}})}catch(_){}location.href='../join/?c='+INVITE+'&sent=1';return}
  location.href=INVITE?'../join/?c='+INVITE:'../app/'};
-document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-role]');if(o){role=o.dataset.role;show('role');return}
+ const g=e.target.closest('[data-go]');if(g){mode=g.dataset.go;from=view;pane='main';$('#msg').textContent='';show('form');setTimeout(()=>{const i=mode==='up'?$('#nm'):$('#em');try{i&&i.focus({preventScroll:true})}catch(_){}},60);return}
+ const bk=e.target.closest('[data-back]');if(bk){if(view==='form'&&pane!=='main'){pane='main';render();return}show(bk.dataset.back==='prev'?(from==='role'&&role?'role':'start'):'start');return}
+ const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;$('#msg').textContent='';render()}
  const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;try{localStorage.setItem('ccl',L)}catch(_){}render()}
- const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;render()}
  const p=e.target.closest('[data-p]');if(p){pane=p.dataset.p;if(pane==='forgot')$('#fem').value=$('#em').value;document.querySelectorAll('.msg').forEach(x=>x.textContent='');$('#eout').innerHTML='';render()}});
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');
  if(mode==='up'){if(!$('#nm').value.trim())return say(msg,t.err.name_required);if($('#pw').value!==$('#pw2').value)return say(msg,t.mismatch);if(!$('#ph').value.replace(/\D/g,''))return say(msg,t.err.invalid_phone)}b.disabled=true;say(msg,t.wait,1);

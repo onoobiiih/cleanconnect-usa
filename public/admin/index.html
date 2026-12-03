@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>CleanConnect USA — Admin</title>
-<link rel="icon" href="../logo.png">
+<link rel="icon" href="../logo-v2.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Admin console: calm, functional, brand pink/blue accents on white */
@@ -46,13 +46,13 @@ let AL=null,kbEdit=null,ACC2=null,ACCD=null;let tok=(()=>{try{return sessionStor
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(r.status===401&&path!=='/api/login'){tok='';try{sessionStorage.removeItem('cctok')}catch(e){}render();throw new Error('Sessão expirada')}if(!r.ok)throw new Error(j.error||('Erro '+r.status));return j}
 const mediaUrl=id=>API+'/media/'+id;
-function login(){app.innerHTML=`<div class="login w"><img src="../logo.png" alt=""><h1 style="margin-top:14px">Painel Admin</h1><p class="mut">CleanConnect USA</p><div class="card" style="text-align:left"><div class="f"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn p" style="width:100%" id="go">Entrar</button><p class="mut" id="msg" style="margin:10px 0 0"></p></div><p class="mut">A primeira entrada pode levar até 1 minuto (o servidor acorda).</p></div>`;
+function login(){app.innerHTML=`<div class="login w"><img src="../logo-v2.png" alt=""><h1 style="margin-top:14px">Painel Admin</h1><p class="mut">CleanConnect USA</p><div class="card" style="text-align:left"><div class="f"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn p" style="width:100%" id="go">Entrar</button><p class="mut" id="msg" style="margin:10px 0 0"></p></div><p class="mut">A primeira entrada pode levar até 1 minuto (o servidor acorda).</p></div>`;
  const go=async()=>{const b=$('#go');b.disabled=true;$('#msg').textContent='Entrando…';try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});tok=r.token;try{sessionStorage.setItem('cctok',tok)}catch(e){}await load()}catch(e){$('#msg').textContent=e.message==='wrong password'?'Senha incorreta.':e.message}b.disabled=false};
  $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()}}
 async function load(){app.innerHTML='<p class="w" style="padding:30px">Carregando…</p>';D=await api('/api/admin/data');try{AL=await api('/api/admin/alice')}catch(e){}try{ACC2=await api('/api/admin/accounts')}catch(e){}render()}
 function render(){if(!tok)return login();
  const n=D.leads.filter(l=>!l.done).length;
- app.innerHTML=`<header><div class="w"><img src="../logo.png" alt=""><b>Admin</b><a href="../" target="_blank" rel="noopener">Ver site ↗</a><a href="#" id="out" style="margin-left:14px">Sair</a></div></header><div class="w">
+ app.innerHTML=`<header><div class="w"><img src="../logo-v2.png" alt=""><b>Admin</b><a href="../" target="_blank" rel="noopener">Ver site ↗</a><a href="#" id="out" style="margin-left:14px">Sair</a></div></header><div class="w">
  <div class="tabs">${[['ads','Publicidades'],['appr','Aprovações'+(ACC2&&ACC2.accounts.filter(a=>a.status==='pending_approval').length?' · '+ACC2.accounts.filter(a=>a.status==='pending_approval').length:'')],['users','Usuários · '+(D.users||[]).length],['gih','Planos e GIH IA'],['alice','ALICE IA'],['tickets','Chamados'+(AL&&AL.tickets.filter(x=>x.status==='open').length?' · '+AL.tickets.filter(x=>x.status==='open').length:'')],['settings','Configurações do site'],['leads','Contatos de vendas'+(n?' · '+n:'')]].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="body"></div></div>`;
  $('#out').onclick=e=>{e.preventDefault();tok='';try{sessionStorage.removeItem('cctok')}catch(_){}render()};
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;edit=null;render()});

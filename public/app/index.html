@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF9FC">
 <title>CleanConnect USA</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -455,7 +455,7 @@ check:'M5 12.5l4.5 4.5L19 7.5',broom:'M14.5 3.5l-3 7M7 11h9.5l2 9.5h-13zM9.5 15.
 house:'M4 10.5L12 4l8 6.5V20H4zM9.5 20v-5.5h5V20',car:'M5 16.5h14v-4l-2-5H7l-2 5zM5 16.5V19M19 16.5V19M7.5 13.5h.01M16.5 13.5h.01',mega:'M4 10v4l3 .5L17 19V5L7 9.5zM7 14.5l1 5h3l-1-4.5',box:'M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5L12 12l8.5-4.5M12 12v9',spark:'M12 3l1.8 5.7L19.5 10.5l-5.7 1.8L12 18l-1.8-5.7L4.5 10.5l5.7-1.8zM19 3v3M17.5 4.5h3',
 crown:'M3.5 8l4.5 4 4-7 4 7 4.5-4-2 11h-13zM5.5 21h13',lang:'M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13.5 21l4-9 4 9M15 18h5',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',lock:'M6 11h12v9.5H6zM8.5 11V7.5a3.5 3.5 0 017 0V11',moon:'M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z',refresh:'M20 11a8 8 0 00-14.7-4.3M4 4v3.5h3.5M4 13a8 8 0 0014.7 4.3M20 20v-3.5h-3.5',coffee:'M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10h1.5a2.5 2.5 0 010 5H16M8 3.5v2.5M11 3.5v2.5'};
 const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]||P.spark}"/></svg>`;
-const LOGO=(s=36)=>`<img src="logo.png" width="${s}" height="${s}" alt="CleanConnect USA" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;flex:none;display:inline-block">`;
+const LOGO=(s=36)=>`<img src="logo-v2.png" width="${s}" height="${s}" alt="CleanConnect USA" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;flex:none;display:inline-block">`;
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
 /* ================= storage ================= */
 let saveT=null,noKeep=false;
@@ -1259,7 +1259,7 @@ function receiptHTML(o){const r=receiptData(o);return `<div class="doc"><div cla
  <table style="margin-top:14px">${receiptLines(o).map(([k,v])=>`<tr><td class="mut sm">${esc(k)}</td><td style="text-align:right"><b class="sm">${esc(v)}</b></td></tr>`).join('')}</table><div data-qr="${esc(r.qr)}" style="display:grid;place-items:center;margin-top:12px"></div></div>
  <div class="row" style="margin-top:14px"><button class="btn p w" data-x="pdf" data-id="${o.id}">${ic('file')} ${t('dlPdf')}</button><button class="btn soft w" data-x="copyRc" data-id="${o.id}">${t('copy')}</button></div>`}
 async function receiptPDF(o){try{if(!dlc&&window.claude)dlc=await claude.use('downloads');if(!dlc)return toast(t('dlOff'));await loadJS(PDFJS,'jspdf');const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'letter'});
- d.setFillColor(236,120,166);d.rect(0,0,612,8,'F');d.setFillColor(101,152,232);d.rect(306,0,306,8,'F');try{const im=await new Promise((r,j)=>{const x=new Image();x.onload=()=>r(x);x.onerror=j;x.src='logo.png'});const cv=document.createElement('canvas');cv.width=cv.height=192;cv.getContext('2d').drawImage(im,0,0,192,192);d.addImage(cv.toDataURL('image/png'),'PNG',500,24,64,64)}catch(_){}d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(37,48,71);d.text(CFG.ad.legal||'CleanConnect USA',48,60);
+ d.setFillColor(236,120,166);d.rect(0,0,612,8,'F');d.setFillColor(101,152,232);d.rect(306,0,306,8,'F');try{const im=await new Promise((r,j)=>{const x=new Image();x.onload=()=>r(x);x.onerror=j;x.src='logo-v2.png'});const cv=document.createElement('canvas');cv.width=cv.height=192;cv.getContext('2d').drawImage(im,0,0,192,192);d.addImage(cv.toDataURL('image/png'),'PNG',500,24,64,64)}catch(_){}d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(37,48,71);d.text(CFG.ad.legal||'CleanConnect USA',48,60);
  d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(120,130,150);d.text('Clean smarter. Work better. Grow together.',48,76);if(CFG.ad.support)d.text(String(CFG.ad.support),48,90);
  let y=126;d.setFontSize(11);const asc=s=>String(s).normalize('NFKD').replace(/[^\x20-\x7E]/g,'');receiptLines(o).forEach(([k,v],i)=>{d.setTextColor(120,130,150);d.text(asc(k),48,y);d.setTextColor(37,48,71);d.text(asc(v),564,y,{align:'right'});y+=22;if(i===9){d.setDrawColor(238,237,243);d.line(48,y-12,564,y-12)}});
  const q=await qrMake(receiptData(o).qr);const n=q.getModuleCount(),cs=3,x0=48,y0=y+10;d.setFillColor(37,48,71);for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d.rect(x0+c*cs,y0+r*cs,cs,cs,'F');

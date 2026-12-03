@@ -135,8 +135,8 @@ async function userRoutes(req, res, p) {
     if (!name) return send(res, 400, { error: 'name_required' });
     const role = ROLES.includes(b.role) ? b.role : '', phone = phoneKey(b.phone);
     const k = emailKey(email); if (await store.get(k, null)) return send(res, 409, { error: 'email_exists' });
-    const salt = crypto.randomBytes(16).toString('hex'); const lang = ['en', 'pt', 'es'].includes(b.lang) ? b.lang : ''; const u = { id: crypto.randomUUID(), email, name, role, roles: role ? [role] : [], phone, lang, status: 'incomplete', salt, hash: await scrypt(pw, salt), created: Date.now() };
-    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, role, phone, created: u.created, status: 'incomplete' }); await store.set('users', idx.slice(0, 50000));
+    const salt = crypto.randomBytes(16).toString('hex'); const lang = ['en', 'pt', 'es'].includes(b.lang) ? b.lang : ''; const ref = /^mkt-[a-f0-9]{8}$/.test(b.ref || '') ? b.ref : ''; const u = { id: crypto.randomUUID(), email, name, role, roles: role ? [role] : [], phone, lang, ref, status: 'incomplete', salt, hash: await scrypt(pw, salt), created: Date.now() };
+    await store.set(k, u); const idx = await store.get('users', []); idx.unshift({ id: u.id, email, name, role, phone, created: u.created, status: 'incomplete', ref }); await store.set('users', idx.slice(0, 50000));
     return send(res, 200, { token: userToken(u.id), user: { id: u.id, email, name, role, lang } });
   }
   if (p === '/api/auth/login' && req.method === 'POST') {
@@ -182,7 +182,7 @@ async function userRoutes(req, res, p) {
   return false;
 }
 const loginTries = new Map();
-let extRoute = null, ext2Route = null, gihRoute = null;
+let extRoute = null, ext2Route = null, gihRoute = null, mktRoute = null;
 
 /* ---------- routes ---------- */
 async function route(req, res) {
@@ -208,6 +208,7 @@ async function route(req, res) {
     }
     res.writeHead(200, { ...head, 'Content-Length': buf.length }); return res.end(buf);
   }
+  { const r = await mktRoute(req, res, p); if (r !== false) return; }
   { const r = await gihRoute(req, res, p); if (r !== false) return; }
   { const r = await ext2Route(req, res, p); if (r !== false) return; }
   { const r = await extRoute(req, res, p); if (r !== false) return; }
@@ -244,6 +245,7 @@ async function route(req, res) {
 store.init().then(() => {
   extRoute = require('./ext')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump });
   ext2Route = require('./ext2')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump, emailKey, userToken });
+  mktRoute = require('./mkt')({ store, send, json, readBody, authed, str });
   gihRoute = require('./gih')({ store, send, json, readBody, userFrom, authed, str, tooMany, bump, helpers: ext2Route.helpers });
   http.createServer((req, res) => route(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, e.code === 413 ? 413 : e.code === 400 ? 400 : 500, { error: e.message }); }))
     .listen(PORT, () => console.log('CleanConnect API on', PORT, pool ? '(postgres)' : '(files)'));

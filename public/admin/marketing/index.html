@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0E17">
+<title>Marketing Studio IA — Clean Connect USA</title>
+<link rel="icon" href="../../logo-v2.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Marketing Studio IA — dark, quiet, functional. Hairlines instead of heavy boxes. */
+:root{color-scheme:dark;--bg:#0B0E17;--bg2:#10141F;--ink:#F3F1F6;--mut:#8E95A6;--dim:#5E6577;--line:rgb(255 255 255/.08);--line2:rgb(255 255 255/.14);--pink:#E9A0BF;--blue:#9BB8EE;--green:#8FD3B6;--amber:#E8C48A;--red:#F0A3B9;--field:rgb(255 255 255/.04)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--bg)}
+body{font:400 15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}button{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 8px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand b{display:block;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.brand span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.brand span i{font-style:normal;color:#C9CDD6}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:1px}
+nav a:hover{color:var(--ink);background:rgb(255 255 255/.03)}
+nav a.on{color:var(--ink);background:rgb(255 255 255/.05)}
+nav a.on::before{content:"";width:3px;height:16px;border-radius:2px;background:linear-gradient(var(--pink),var(--blue));margin-left:-6px}
+nav .back{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+main{padding:28px 34px 80px;max-width:1180px;width:100%}
+h1{font-weight:400;font-size:26px;letter-spacing:-.015em;margin:0 0 4px}
+h2{font-weight:500;font-size:16px;margin:0 0 12px;letter-spacing:-.005em}
+h3{font-weight:500;font-size:14px;margin:0 0 8px;color:var(--mut)}
+.sub{color:var(--mut);margin:0 0 24px;font-size:14px}
+.sec{border-top:1px solid var(--line);padding:20px 0}
+.sec:first-of-type{border-top:0;padding-top:4px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgb(255 255 255/.015);margin-bottom:14px}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.sm{font-size:13px}.xs{font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.grow{flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat b{display:block;font-weight:300;font-size:28px;letter-spacing:-.02em}.stat span{font-size:12.5px;color:var(--mut)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:14px}
+input,select,textarea{width:100%;font:400 15px inherit;color:var(--ink);padding:10px 12px;background:var(--field);border:1px solid var(--line);border-radius:10px;min-height:42px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgb(155 184 238/.55)}
+select option{background:#151a27}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;padding:0;accent-color:#E9A0BF;flex:none}
+.ck{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);margin:0 14px 8px 0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 14px;border-radius:10px;border:0;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font:500 14px inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{box-shadow:inset 0 0 0 1px rgb(255 255 255/.28)}
+.btn.p{background:var(--ink);color:#0B0E17;box-shadow:none}.btn.p:hover{background:#fff}
+.btn.d{color:var(--red)}.btn.s{min-height:32px;padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-draft{color:#9AA0AE}.s-pending{color:var(--amber)}.s-scheduled{color:var(--blue)}.s-publishing{color:var(--blue)}.s-published{color:var(--green)}.s-canceled{color:#6B7180}.s-failed{color:var(--red)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.list .it{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.th{width:54px;height:54px;border-radius:9px;background:var(--field);flex:none;overflow:hidden;display:grid;place-items:center;color:var(--dim);font-size:11px}
+.th img,.th video{width:100%;height:100%;object-fit:cover}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:0 0 10px;color:var(--mut);cursor:pointer;border-bottom:1.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--pink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .hd{padding:8px;font-size:12px;color:var(--dim);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .d{min-height:104px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer}
+.cal .d:hover{background:rgb(255 255 255/.02)}
+.cal .d.o{opacity:.35}.cal .d.t .n{color:#0B0E17;background:var(--pink);border-radius:99px;padding:0 6px}
+.cal .n{font-size:12px;color:var(--mut);display:inline-block;margin-bottom:4px}
+.ev{display:block;width:100%;text-align:left;border:0;background:rgb(255 255 255/.05);border-radius:6px;padding:3px 6px;margin-bottom:3px;font-size:11.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid currentColor}
+.week .d{min-height:300px}
+.media{display:flex;gap:8px;flex-wrap:wrap}
+.media .m{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;background:var(--field)}
+.media .m img,.media .m video{width:100%;height:100%;object-fit:cover}
+.media .m button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lib .c{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:none;padding:0;text-align:left}
+.lib .c.on{border-color:var(--pink)}
+.lib .c .im{aspect-ratio:1;background:var(--field)}.lib .c img,.lib .c video{width:100%;height:100%;object-fit:cover;display:block}
+.lib .c div.t{padding:7px 9px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov{position:fixed;inset:0;background:rgb(4 6 12/.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:20;display:flex;justify-content:flex-end}
+.sheet{width:min(720px,100%);height:100%;overflow:auto;background:var(--bg2);border-left:1px solid var(--line);padding:24px 26px 60px;animation:sl .25s ease}
+@keyframes sl{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.chat{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;min-height:70vh}
+.chat .hist a{display:block;padding:8px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .hist a.on,.chat .hist a:hover{background:rgb(255 255 255/.04);color:var(--ink)}
+.msgs{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
+.msg{max-width:88%;white-space:pre-wrap;line-height:1.6}
+.msg.u{align-self:flex-end;background:rgb(255 255 255/.06);padding:10px 14px;border-radius:14px 14px 4px 14px}
+.msg.a{align-self:flex-start;padding:2px 0}
+.msg.a .acts{margin-top:8px}
+.composer{position:sticky;bottom:0;background:var(--bg);padding:12px 0 6px;border-top:1px solid var(--line)}
+.composer textarea{min-height:64px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.quick button{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 12px;font-size:12.5px;color:var(--mut);cursor:pointer}
+.quick button:hover{color:var(--ink);border-color:var(--line2)}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar .tr{flex:1;height:6px;border-radius:3px;background:var(--field);overflow:hidden}.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--blue))}
+.need{border-left:2px solid var(--amber);padding:6px 0 6px 12px;margin:10px 0;color:var(--mut);font-size:14px}
+.need b{color:var(--ink);font-weight:500}
+code{font-size:12.5px;background:var(--field);padding:2px 6px;border-radius:6px;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#0B0E17;padding:10px 16px;border-radius:12px;font-weight:500;z-index:40;max-width:90vw}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--pink);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.login{max-width:360px;margin:16vh auto;text-align:center;padding:0 20px}.login img{width:72px;height:72px;border-radius:50%}
+.foot{margin-top:40px;font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+@media(max-width:860px){.shell{grid-template-columns:1fr}nav{position:sticky;top:0;height:auto;z-index:10;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
+ nav .brand,nav .back{display:none}nav a{flex:none;white-space:nowrap}nav a.on::before{display:none}main{padding:20px 18px 80px}.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.chat{grid-template-columns:1fr}.chat .hist{display:none}.cal .d{min-height:70px}.ev{font-size:10.5px}.sheet{padding:20px 18px 60px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const API=window.CC_API||(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'?'http://localhost:10000':'https://cleanconnect-api-qx6a.onrender.com');
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tok=(()=>{try{return sessionStorage.getItem('cctok')||''}catch(e){return ''}})();
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)};
+const ERR={no_openai:'Falta configurar OPENAI_API_KEY no Render.',openai_key_invalid:'A OpenAI recusou a chave OPENAI_API_KEY.',limit_reached:'O limite de gastos com IA deste mês foi atingido (ajuste em Configurações).',openai_error:'A OpenAI retornou um erro.',
+ meta_app_missing:'Falta configurar META_APP_ID e META_APP_SECRET no Render.',meta_not_connected:'Conecte o Facebook/Instagram em Redes sociais.',empty_post:'Escreva uma legenda ou adicione uma mídia.',choose_network:'Escolha pelo menos uma rede.',choose_time:'Escolha data e horário.',
+ instagram_needs_media:'O Instagram exige imagem ou vídeo.',reel_needs_one_video:'Reel precisa de exatamente 1 vídeo.',carousel_needs_2:'Carrossel precisa de 2 a 10 mídias.',story_needs_one_media:'Story precisa de exatamente 1 imagem ou vídeo.',use_carousel_for_many:'Para várias mídias, escolha o tipo Carrossel.',
+ time_in_past:'O horário já passou. Escolha um horário futuro.',already_published:'Esta publicação já foi publicada.',in_use:'Esta mídia está em uma publicação ainda não publicada.',no_data:'Ainda não há publicações com dados de desempenho.',empty_command:'Escreva o comando para a IA.',automation_supports_post_story:'A automação cria publicações de imagem e Stories. Reels e carrosséis são criados manualmente.',publishing_now:'Está publicando agora, aguarde.'};
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{...(opt.raw?{}:{'Content-Type':'application/json'}),...(tok?{Authorization:'Bearer '+tok}:{}),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));
+ if(r.status===401&&path!=='/api/login'){tok='';try{sessionStorage.removeItem('cctok')}catch(e){}render();throw new Error('Sessão expirada')}
+ if(!r.ok){const m=(ERR[j.error]||j.error||('Erro '+r.status))+(j.detail?' — '+j.detail:'');throw new Error(m)}return j}
+const murl=id=>API+'/media/'+id;
+const fmt=ms=>ms?new Date(ms).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'sem horário';
+const ST={draft:'Rascunho',pending:'Aguardando aprovação',scheduled:'Programada',publishing:'Publicando',published:'Publicada',canceled:'Cancelada',failed:'Falha na publicação'};
+const chip=s=>`<span class="chip s-${s}">${ST[s]||s}</span>`;
+const AUD={general:'Geral',company:'Donas de empresa',client:'Clientes',employee:'Funcionárias',helper:'Helpers'};
+const TYP={post:'Publicação',carousel:'Carrossel',reel:'Reel',story:'Story'};
+const NET={facebook:'Facebook',instagram:'Instagram'};
+const thumb=p=>{const m=(p.media||[])[0];return `<div class="th">${m?m.type.startsWith('video/')?`<video src="${murl(m.id)}#t=0.5" muted playsinline preload="metadata"></video>`:`<img src="${murl(m.id)}" alt="" loading="lazy">`:p.imagePending?'<span class="spin"></span>':'texto'}</div>`};
+const toLocalInput=ms=>{if(!ms)return '';const d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const MENU=[['overview','Visão geral'],['create','Criar publicação'],['scheduled','Publicações programadas'],['calendar','Calendário de marketing'],['campaigns','Campanhas publicitárias'],['ads','Publicidades internas'],['library','Biblioteca de imagens e vídeos'],['social','Redes sociais conectadas'],['assistant','Assistente de marketing IA'],['reports','Relatórios de desempenho'],['settings','Configurações']];
+let page=(location.hash.slice(1)||'overview');if(!MENU.some(m=>m[0]===page))page='overview';
+let OV=null,SET=null,BR=null,LIB=null,META=null,POSTS=null,CAMPS=null,CHATS=null,CHAT={id:'',messages:[]},REP=null,calMode='month',calRef=new Date(),schedFilter='',sheet=null,setTab='int',busy=false;
+
+function login(){app.innerHTML=`<div class="login"><img src="../../logo-dark.png" alt=""><h1 style="margin-top:16px">Marketing Studio IA</h1><p class="sub">Acesso do administrador</p><div class="f" style="text-align:left"><label for="pw">Senha do admin</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn p" style="width:100%" id="go">Entrar</button><p class="mut sm" id="msg"></p></div>`;
+ const go=async()=>{$('#go').disabled=true;$('#msg').textContent='Entrando… (pode levar até 1 minuto se o servidor estiver acordando)';try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});tok=r.token;try{sessionStorage.setItem('cctok',tok)}catch(e){}render()}catch(e){const m=$('#msg');if(m)m.textContent=e.message==='wrong password'?'Senha incorreta.':e.message}const g=$('#go');if(g)g.disabled=false};
+ $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()}}
+
+function render(){if(!tok)return login();
+ app.innerHTML=`<div class="shell"><nav><div class="brand"><b>Marketing Studio IA</b><span>by <i>ONOOBI Technologies</i></span></div>${MENU.map(([k,l])=>`<a href="#${k}" class="${page===k?'on':''}">${l}</a>`).join('')}<a class="back" href="../">← Voltar ao painel admin</a></nav><main id="main"><p class="mut"><span class="spin"></span></p></main></div>${sheet?`<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>`:''}`;
+ if(sheet){drawSheet();$('#ov').onclick=e=>{if(e.target.id==='ov')closeSheet()}}
+ const f={overview:pOverview,create:pCreate,scheduled:pScheduled,calendar:pCalendar,campaigns:pCampaigns,ads:pAds,library:pLibrary,social:pSocial,assistant:pAssistant,reports:pReports,settings:pSettings}[page];
+ Promise.resolve(f()).catch(e=>{$('#main').innerHTML=`<h1>Erro</h1><p class="bad">${esc(e.message)}</p>`})}
+window.addEventListener('hashchange',()=>{page=location.hash.slice(1)||'overview';sheet=null;render();window.scrollTo(0,0)});
+const M=html=>{$('#main').innerHTML=html+`<p class="foot">Marketing Studio IA · Developed by ONOOBI Technologies · © 2026 ONOOBI Technologies. All rights reserved.</p>`};
+
+/* ---------- overview ---------- */
+async function pOverview(){OV=await api('/api/admin/mkt/overview');const o=OV,b=o.by;
+ const needs=[];if(!o.openai)needs.push('<b>OPENAI_API_KEY</b> — sem ela, o assistente, as legendas e as imagens com IA não funcionam.');if(!o.metaApp)needs.push('<b>META_APP_ID</b> e <b>META_APP_SECRET</b> — sem elas, não é possível conectar Facebook e Instagram.');else if(!o.meta)needs.push('Facebook/Instagram ainda não conectados. <a href="#social">Conectar agora</a>.');else if(o.meta.broken)needs.push('A conexão com a Meta precisa ser refeita. <a href="#social">Reconectar</a>.');
+ M(`<h1>Visão geral</h1><p class="sub">Tudo o que está sendo criado, programado e publicado.</p>
+ ${o.notes.length?`<div class="panel"><div class="row sp"><h2 style="margin:0">Avisos</h2><button class="btn s" id="rd">Marcar como lidos</button></div>${o.notes.map(n=>`<p class="bad sm" style="margin:10px 0 0">${esc(n.msg)} <span class="dim">· ${fmt(n.ts)}</span></p>`).join('')}</div>`:''}
+ ${needs.length?`<div class="sec"><h2>O que falta configurar</h2>${needs.map(n=>`<div class="need">${n}</div>`).join('')}</div>`:''}
+ <div class="sec"><div class="g4">${[['scheduled','Programadas'],['pending','Aguardando aprovação'],['published','Publicadas'],['failed','Com falha']].map(([k,l])=>`<a class="stat" href="#scheduled" data-f="${k}" style="text-decoration:none;color:inherit"><b>${b[k]||0}</b><span>${l}</span></a>`).join('')}</div></div>
+ <div class="sec g2"><div><h2>Próximas publicações</h2><div class="list">${o.next.map(x=>`<div class="it"><div class="grow"><div class="clamp">${esc(x.title)}</div><div class="xs mut">${fmt(x.at)} · ${(x.networks||[]).map(n=>NET[n]).join(', ')}</div></div><button class="btn s" data-open="${x.id}">Abrir</button></div>`).join('')||'<p class="mut sm">Nada programado.</p>'}</div></div>
+ <div><h2>Integrações e gastos</h2><div class="list">
+ <div class="it"><div class="grow">OpenAI</div><span class="${o.openai?'ok':'warn'} sm">${o.openai?'Chave configurada':'Falta OPENAI_API_KEY'}</span></div>
+ <div class="it"><div class="grow">Meta (Facebook e Instagram)</div><span class="${o.meta&&!o.meta.broken?'ok':'warn'} sm">${o.meta&&!o.meta.broken?`${o.meta.pages} página(s) · ${o.meta.ig} Instagram`:o.metaApp?'Não conectado':'Falta META_APP_ID/SECRET'}</span></div>
+ <div class="it"><div class="grow">Gasto com IA este mês</div><span class="sm">US$ ${o.spend.usd.toFixed(2)} de US$ ${(+o.settings.monthlyLimit).toFixed(2)}</span></div>
+ <div class="it"><div class="grow">Imagens criadas este mês</div><span class="sm">${o.spend.images}</span></div></div></div></div>
+ ${o.failed.length?`<div class="sec"><h2>Falhas recentes</h2><div class="list">${o.failed.map(x=>`<div class="it"><div class="grow"><div>${esc(x.title)}</div><div class="xs bad">${esc(x.error||'')}</div></div><button class="btn s" data-open="${x.id}">Ver</button></div>`).join('')}</div></div>`:''}`);
+ const rd=$('#rd');if(rd)rd.onclick=async()=>{await api('/api/admin/mkt/notes/read',{method:'POST'});render()};
+ document.querySelectorAll('[data-f]').forEach(a=>a.onclick=()=>{schedFilter=a.dataset.f});bindOpen()}
+function bindOpen(){document.querySelectorAll('[data-open]').forEach(b=>b.onclick=async e=>{e.preventDefault();const r=await api('/api/admin/mkt/posts/'+b.dataset.open);openSheet(r.post)})}
+
+/* ---------- post editor (sheet) ---------- */
+function blank(at){return {id:'',title:'',caption:'',hashtags:'',type:'post',networks:['instagram','facebook'],audience:'general',lang:'en',media:[],at:at||null,status:'draft',link:false}}
+function openSheet(p){sheet={p:JSON.parse(JSON.stringify(p))};render()}
+function closeSheet(){sheet=null;render()}
+function readForm(){const p=sheet.p;p.title=$('#e_title').value;p.caption=$('#e_cap').value;p.hashtags=$('#e_tags').value;p.type=$('#e_type').value;p.audience=$('#e_aud').value;p.lang=$('#e_lang').value;p.link=$('#e_link').checked;
+ p.networks=[...document.querySelectorAll('[data-net]:checked')].map(x=>x.dataset.net);const v=$('#e_at').value;p.at=v?new Date(v).getTime():null;return p}
+function drawSheet(){const p=sheet.p,ro=['published','publishing'].includes(p.status);const el=$('#sheet');
+ el.innerHTML=`<div class="row sp" style="margin-bottom:18px"><div><h1 style="font-size:22px">${p.id?'Editar publicação':'Nova publicação'}</h1>${p.id?chip(p.status):''}</div><button class="btn s" id="x">Fechar</button></div>
+ ${p.error?`<div class="need bad">${esc(p.error)}</div>`:''}
+ <div class="g2"><div class="f"><label for="e_title">Título interno</label><input id="e_title" value="${esc(p.title)}" maxlength="120" ${ro?'disabled':''}></div>
+ <div class="f"><label for="e_type">Tipo</label><select id="e_type" ${ro?'disabled':''}>${Object.entries(TYP).map(([k,l])=>`<option value="${k}" ${p.type===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ <div class="f"><label>Redes</label>${Object.entries(NET).map(([k,l])=>`<label class="ck"><input type="checkbox" data-net="${k}" ${p.networks.includes(k)?'checked':''} ${ro?'disabled':''}> ${l}</label>`).join('')}</div>
+ <div class="g2"><div class="f"><label for="e_aud">Público-alvo</label><select id="e_aud" ${ro?'disabled':''}>${Object.entries(AUD).map(([k,l])=>`<option value="${k}" ${p.audience===k?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="f"><label for="e_lang">Idioma</label><select id="e_lang" ${ro?'disabled':''}>${[['en','Inglês'],['pt','Português'],['es','Espanhol'],['en+pt','Inglês + Português'],['en+es','Inglês + Espanhol'],['en+pt+es','Os três']].map(([k,l])=>`<option value="${k}" ${p.lang===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ ${ro?'':`<div class="panel"><div class="row"><div class="grow"><label for="e_brief">Escrever com IA</label><input id="e_brief" placeholder="Ex.: promoção de 14 dias grátis para donas de empresa"></div><button class="btn" id="e_ai" style="margin-top:20px">Gerar legenda</button></div><p class="xs dim" style="margin:8px 0 0">Usa a OpenAI e conta no limite de gastos.</p></div>`}
+ <div class="f"><label for="e_cap">Legenda</label><textarea id="e_cap" maxlength="2200" style="min-height:170px" ${ro?'disabled':''}>${esc(p.caption)}</textarea></div>
+ <div class="f"><label for="e_tags">Hashtags</label><input id="e_tags" value="${esc(p.hashtags)}" ${ro?'disabled':''}></div>
+ <label class="ck"><input type="checkbox" id="e_link" ${p.link?'checked':''} ${ro?'disabled':''}> Incluir link de cadastro rastreável (conta novos cadastros vindos desta publicação)</label>
+ <div class="f" style="margin-top:10px"><label>Mídia</label><div class="media">${(p.media||[]).map((m,i)=>`<div class="m">${m.type.startsWith('video/')?`<video src="${murl(m.id)}" muted playsinline></video>`:`<img src="${murl(m.id)}" alt="">`}${ro?'':`<button data-rm="${i}" aria-label="Remover">×</button>`}</div>`).join('')||(p.imagePending?'<p class="mut sm"><span class="spin"></span> A IA está criando a imagem…</p>':'<p class="dim sm">Nenhuma mídia.</p>')}</div>
+ ${ro?'':`<div class="row" style="margin-top:10px"><button class="btn s" id="e_pick">Da biblioteca</button><label class="btn s" style="margin:0">Enviar arquivo<input type="file" id="e_up" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" hidden multiple></label></div>
+ <div class="row" style="margin-top:10px"><input id="e_iprompt" class="grow" placeholder="Descreva a imagem para a IA criar" value="${esc(p.imagePrompt||'')}"><select id="e_shape" style="width:auto">${[['square','Quadrada'],['vertical','Vertical'],['horizontal','Horizontal']].map(([k,l])=>`<option value="${k}" ${(p.shape||'square')===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn s" id="e_img">Criar imagem com IA</button></div>
+ <p class="xs dim">Instagram: imagens de feed entre 4:5 e 1,91:1 (vertical 9:16 só em Story/Reel). Vídeos em MP4.</p>`}</div>
+ <div class="f"><label for="e_at">Data e horário (seu fuso)</label><input id="e_at" type="datetime-local" value="${toLocalInput(p.at)}" ${ro?'disabled':''}></div>
+ ${ro?'':`<div class="row" style="margin:18px 0">
+  <button class="btn" data-sv="draft">Salvar rascunho</button><button class="btn" data-sv="pending">Enviar para aprovação</button><button class="btn p" data-sv="scheduled">Programar</button>${p.id?`<button class="btn" id="e_now">Publicar agora</button>`:''}</div>
+  <div class="row">${p.id&&p.status!=='canceled'?`<button class="btn s d" id="e_cancel">Cancelar publicação</button>`:''}${p.id?`<button class="btn s d" id="e_del">Excluir</button>`:''}${p.status==='failed'?`<button class="btn s" id="e_retry">Tentar de novo</button>`:''}</div>`}
+ ${p.results&&Object.keys(p.results).length?`<div class="sec"><h2>Publicado em</h2>${Object.values(p.results).map(r=>`<p class="sm"><span class="ok">●</span> ${NET[r.net]} · ${esc(r.account||'')} · ${fmt(r.at)} ${r.url?`· <a href="${esc(r.url)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</p>`).join('')}
+  ${p.status==='published'?`<button class="btn s" id="e_ins">Atualizar desempenho</button>${p.insights?Object.entries(p.insights).map(([k,m])=>`<p class="xs mut">${esc(k.split(':')[0])}: ${Object.entries(m).map(([a,b])=>a+' '+b).join(' · ')}</p>`).join(''):''}`:''}</div>`:''}
+ ${(p.history||[]).length?`<div class="sec"><h2>Histórico</h2>${p.history.map(h=>`<p class="xs mut" style="margin:4px 0">${fmt(h.ts)} — ${esc(h.msg)}</p>`).join('')}</div>`:''}`;
+ $('#x').onclick=closeSheet;if(ro){const ib=$('#e_ins');if(ib)ib.onclick=()=>act('insights');return}
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{readForm();p.media.splice(+b.dataset.rm,1);drawSheet()});
+ $('#e_ai').onclick=async()=>{readForm();const b=$('#e_ai');b.disabled=true;b.innerHTML='<span class="spin"></span>';try{const r=await api('/api/admin/mkt/ai/write',{method:'POST',body:JSON.stringify({brief:$('#e_brief').value||p.caption,type:p.type,networks:p.networks,audience:p.audience,langs:p.lang.split('+')})});
+  p.caption=r.caption||p.caption;p.hashtags=r.hashtags||p.hashtags;p.title=p.title||r.title||'';p.imagePrompt=r.imagePrompt||p.imagePrompt;drawSheet();if(r.bestTimes&&r.bestTimes.length)toast('Horários sugeridos: '+r.bestTimes.slice(0,3).join(' · '))}catch(e){toast(e.message);b.disabled=false;b.textContent='Gerar legenda'}};
+ $('#e_img').onclick=async()=>{readForm();const b=$('#e_img');const pr=$('#e_iprompt').value.trim()||p.caption.slice(0,300);if(!pr)return toast('Descreva a imagem.');b.disabled=true;b.innerHTML='<span class="spin"></span> Criando…';
+  try{const r=await api('/api/admin/mkt/ai/image',{method:'POST',body:JSON.stringify({prompt:pr,shape:$('#e_shape').value})});p.media.push({id:r.id,type:r.type});p.imagePrompt=pr;p.shape=$('#e_shape').value;LIB=null;drawSheet()}catch(e){toast(e.message);b.disabled=false;b.textContent='Criar imagem com IA'}};
+ $('#e_up').onchange=async e=>{readForm();for(const f of e.target.files){toast('Enviando '+f.name+'…');try{const m=await upload(f);p.media.push(m)}catch(x){toast(x.message)}}drawSheet()};
+ $('#e_pick').onclick=async()=>{readForm();if(!LIB)LIB=(await api('/api/admin/mkt/library')).items;pickFromLib(sel=>{p.media.push(...sel);drawSheet()})};
+ document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>savePost(b.dataset.sv));
+ const now=$('#e_now');if(now)now.onclick=async()=>{if(!confirm('Publicar agora nas redes selecionadas?'))return;await savePost(null,true)};
+ const c=$('#e_cancel');if(c)c.onclick=()=>act('cancel');const d=$('#e_del');if(d)d.onclick=async()=>{if(!confirm('Excluir esta publicação?'))return;await api('/api/admin/mkt/posts/'+p.id,{method:'DELETE'});toast('Excluída');POSTS=null;closeSheet()};
+ const rt=$('#e_retry');if(rt)rt.onclick=()=>act('retry');
+ async function act(a){try{const r=await api('/api/admin/mkt/posts/'+p.id+'/'+a,{method:'POST'});sheet.p=r.post;POSTS=null;drawSheet();toast('Feito')}catch(e){toast(e.message)}}}
+async function savePost(status,now){const p=readForm();if(busy)return;busy=true;
+ try{let r;
+  if(!p.id){r=await api('/api/admin/mkt/posts',{method:'POST',body:JSON.stringify({...p,status:'draft'})});p.id=r.post.id}
+  else r=await api('/api/admin/mkt/posts/'+p.id,{method:'PUT',body:JSON.stringify(p)});
+  if(status==='draft'&&r.post.status!=='draft')r=await api('/api/admin/mkt/posts/'+p.id+'/draft',{method:'POST'});
+  if(status==='pending')r=await api('/api/admin/mkt/posts/'+p.id+'/pending',{method:'POST'});
+  if(status==='scheduled')r=await api('/api/admin/mkt/posts/'+p.id+'/schedule',{method:'POST'});
+  if(now)r=await api('/api/admin/mkt/posts/'+p.id+'/publish',{method:'POST'});
+  sheet.p=r.post;POSTS=null;toast(now?(r.post.status==='published'?'Publicada!':'Veja o resultado abaixo'):status==='scheduled'?'Programada':status==='pending'?'Enviada para aprovação':'Salvo');drawSheet()}
+ catch(e){toast(e.message);if(p.id&&sheet){try{sheet.p=(await api('/api/admin/mkt/posts/'+p.id)).post;drawSheet()}catch(_){}}}busy=false}
+async function upload(f){if(f.size>60*1024*1024)throw new Error('Arquivo maior que 60 MB');const r=await fetch(API+'/api/admin/media',{method:'POST',headers:{'Content-Type':f.type,Authorization:'Bearer '+tok},body:f});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Falha no envio');
+ await api('/api/admin/mkt/library',{method:'POST',body:JSON.stringify({id:j.id,type:j.type,name:f.name})});LIB=null;return {id:j.id,type:j.type}}
+function pickFromLib(done){const sel=[];const d=document.createElement('div');d.className='ov';d.style.zIndex=30;d.innerHTML=`<div class="sheet"><div class="row sp"><h1 style="font-size:20px">Biblioteca</h1><div class="row"><button class="btn s" id="pk_x">Fechar</button><button class="btn p s" id="pk_ok">Adicionar</button></div></div><p class="sub">Toque para selecionar.</p><div class="lib">${LIB.map((m,i)=>`<button class="c" data-i="${i}"><div class="im">${m.type.startsWith('video/')?`<video src="${murl(m.id)}#t=0.5" muted preload="metadata"></video>`:`<img src="${murl(m.id)}" alt="" loading="lazy">`}</div><div class="t">${esc(m.name||'')}</div></button>`).join('')||'<p class="mut">Biblioteca vazia.</p>'}</div></div>`;
+ document.body.appendChild(d);d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const m=LIB[+b.dataset.i];const k=sel.findIndex(x=>x.id===m.id);if(k>=0){sel.splice(k,1);b.classList.remove('on')}else{sel.push({id:m.id,type:m.type});b.classList.add('on')}});
+ d.querySelector('#pk_x').onclick=()=>d.remove();d.querySelector('#pk_ok').onclick=()=>{d.remove();done(sel)}}
+
+/* ---------- create ---------- */
+function pCreate(){M(`<h1>Criar publicação</h1><p class="sub">Escreva, gere com IA, escolha as redes e programe.</p><div class="panel"><p class="mut">O editor abre ao lado.</p><button class="btn p" id="nw">Nova publicação</button></div>
+ <div class="sec"><h2>Modelos da identidade visual</h2><div id="tpl" class="list"><p class="dim sm">Carregando…</p></div></div>`);
+ $('#nw').onclick=()=>openSheet(blank());if(!sheet)openSheet(blank());
+ api('/api/admin/mkt/brand').then(r=>{BR=r.brand;const t=BR.templates||[];$('#tpl').innerHTML=t.map((x,i)=>`<div class="it"><div class="grow"><b style="font-weight:500">${esc(x.name)}</b><div class="xs mut clamp">${esc(x.text)}</div></div><button class="btn s" data-tp="${i}">Usar</button></div>`).join('')||'<p class="dim sm">Nenhum modelo. Cadastre em Configurações → Identidade visual.</p>';
+  document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>openSheet({...blank(),caption:t[+b.dataset.tp].text,title:t[+b.dataset.tp].name}))}).catch(()=>{})}
+
+/* ---------- scheduled ---------- */
+async function pScheduled(){POSTS=POSTS||(await api('/api/admin/mkt/posts')).posts;const l=schedFilter?POSTS.filter(p=>p.status===schedFilter):POSTS.filter(p=>p.status!=='canceled');
+ M(`<div class="row sp"><div><h1>Publicações programadas</h1><p class="sub">Todas as publicações, por data.</p></div><button class="btn p" id="nw">Nova publicação</button></div>
+ <div class="tabs">${[['','Todas'],...Object.entries(ST)].map(([k,l])=>`<button class="${schedFilter===k?'on':''}" data-sf="${k}">${l} <span class="dim">${k?POSTS.filter(p=>p.status===k).length:POSTS.filter(p=>p.status!=='canceled').length}</span></button>`).join('')}</div>
+ <div class="list">${l.map(p=>`<div class="it">${thumb(p)}<div class="grow"><div class="clamp">${esc(p.title||p.caption||'(sem texto)')}</div><div class="xs mut" style="margin-top:3px">${fmt(p.at)} · ${TYP[p.type]} · ${(p.networks||[]).map(n=>NET[n]).join(', ')||'sem rede'} · ${AUD[p.audience]||''}</div>${p.error?`<div class="xs bad clamp">${esc(p.error)}</div>`:''}</div>${chip(p.status)}${p.status==='pending'?`<button class="btn s" data-ap="${p.id}">Aprovar</button>`:''}<button class="btn s" data-open="${p.id}">Abrir</button></div>`).join('')||'<p class="mut">Nenhuma publicação aqui.</p>'}</div>`);
+ $('#nw').onclick=()=>openSheet(blank());document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{schedFilter=b.dataset.sf;pScheduled()});bindOpen();
+ document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/mkt/posts/'+b.dataset.ap+'/approve',{method:'POST'});POSTS=null;toast('Aprovada e programada');pScheduled()}catch(e){toast(e.message)}})}
+
+/* ---------- calendar ---------- */
+async function pCalendar(){let from,to;const r=new Date(calRef);
+ if(calMode==='month'){const f=new Date(r.getFullYear(),r.getMonth(),1);from=new Date(f);from.setDate(1-f.getDay());to=new Date(from);to.setDate(from.getDate()+42)}
+ else if(calMode==='week'){from=new Date(r.getFullYear(),r.getMonth(),r.getDate()-r.getDay());to=new Date(from);to.setDate(from.getDate()+7)}
+ else{from=new Date(r.getFullYear(),r.getMonth(),r.getDate());to=new Date(from);to.setDate(from.getDate()+1)}
+ const posts=(await api(`/api/admin/mkt/posts?from=${from.getTime()}&to=${to.getTime()}`)).posts;const key=d=>d.toDateString();const by={};posts.forEach(p=>{const k=key(new Date(p.at));(by[k]=by[k]||[]).push(p)});
+ const title=calMode==='month'?r.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):calMode==='week'?`Semana de ${from.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}`:r.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+ const ev=p=>`<button class="ev s-${p.status}" data-open="${p.id}" title="${esc(ST[p.status])}">${new Date(p.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})} ${esc(p.title||p.caption||'')}</button>`;
+ let grid='';
+ if(calMode==='day'){const l=by[key(from)]||[];grid=`<div class="list">${l.map(p=>`<div class="it">${thumb(p)}<div class="grow"><div class="clamp">${esc(p.title||p.caption)}</div><div class="xs mut">${fmt(p.at)} · ${(p.networks||[]).map(n=>NET[n]).join(', ')}</div></div>${chip(p.status)}<button class="btn s" data-open="${p.id}">Abrir</button></div>`).join('')||'<p class="mut">Nada neste dia.</p>'}</div>`}
+ else{const n=calMode==='month'?42:7;grid=`<div class="cal ${calMode==='week'?'week':''}">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="hd">${d}</div>`).join('')}${Array.from({length:n},(_,i)=>{const d=new Date(from);d.setDate(from.getDate()+i);const l=by[key(d)]||[];
+  return `<div class="d ${calMode==='month'&&d.getMonth()!==r.getMonth()?'o':''} ${key(d)===key(new Date())?'t':''}" data-day="${d.getTime()}"><span class="n">${d.getDate()}</span>${l.slice(0,calMode==='week'?20:4).map(ev).join('')}${l.length>(calMode==='week'?20:4)?`<span class="xs dim">+${l.length-4}</span>`:''}</div>`}).join('')}</div>`}
+ M(`<div class="row sp"><div><h1>Calendário de marketing</h1><p class="sub" style="text-transform:capitalize">${title}</p></div><div class="row"><button class="btn s" data-nav="-1">‹</button><button class="btn s" data-nav="0">Hoje</button><button class="btn s" data-nav="1">›</button></div></div>
+ <div class="tabs">${[['day','Dia'],['week','Semana'],['month','Mês']].map(([k,l])=>`<button class="${calMode===k?'on':''}" data-cm="${k}">${l}</button>`).join('')}</div>${grid}
+ <p class="xs dim" style="margin-top:12px">${Object.entries(ST).map(([k,l])=>`<span class="chip s-${k}" style="margin:0 6px 6px 0">${l}</span>`).join('')}</p><p class="xs dim">Toque em um dia vazio para criar uma publicação nele.</p>`);
+ document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{calMode=b.dataset.cm;pCalendar()});
+ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const v=+b.dataset.nav;if(!v)calRef=new Date();else if(calMode==='month')calRef=new Date(calRef.getFullYear(),calRef.getMonth()+v,1);else calRef=new Date(calRef.getTime()+v*(calMode==='week'?7:1)*864e5);pCalendar()});
+ document.querySelectorAll('[data-day]').forEach(c=>c.onclick=e=>{if(e.target.closest('[data-open]'))return;const d=new Date(+c.dataset.day);d.setHours(10,0,0,0);if(d<new Date())return;openSheet(blank(d.getTime()))});bindOpen()}
+
+/* ---------- campaigns / automation ---------- */
+async function pCampaigns(){CAMPS=(await api('/api/admin/mkt/campaigns')).campaigns;
+ M(`<div class="row sp"><div><h1>Campanhas publicitárias</h1><p class="sub">Automação: a IA cria as publicações e organiza o calendário seguindo as suas regras.</p></div><button class="btn p" id="nc">Nova automação</button></div>
+ <div class="list">${CAMPS.map(c=>`<div class="it" style="align-items:flex-start"><div class="grow"><div class="row"><b style="font-weight:500">${esc(c.name)}</b><span class="chip">${{manual:'Manual',semi:'Semiautomático',auto:'Automático'}[c.mode]}</span>${c.paused?'<span class="chip s-pending">Pausada</span>':''}${c.status==='generating'?'<span class="chip s-scheduled">A IA está criando…</span>':''}${c.status==='canceled'?'<span class="chip s-canceled">Cancelada</span>':''}${c.status==='failed'?'<span class="chip s-failed">Falhou</span>':''}</div>
+  <div class="xs mut" style="margin:4px 0">${c.total} publicações · ${Object.entries(c.by||{}).map(([k,v])=>ST[k]+' '+v).join(' · ')||'—'} · ${(c.rules.networks||[]).map(n=>NET[n]).join(', ')} · ${(c.rules.langs||[]).join('+').toUpperCase()}</div>
+  ${c.error?`<div class="xs bad">${esc(c.error)}</div>`:''}${c.note?`<div class="xs warn">${esc(c.note)}</div>`:''}<div class="xs dim clamp">${esc(c.command)}</div></div>
+  <div class="row" style="justify-content:flex-end;max-width:360px">${c.status==='active'?`${(c.by||{}).pending?`<button class="btn s" data-ca="approve" data-id="${c.id}">Aprovar todas</button>`:''}${c.paused?`<button class="btn s" data-ca="resume" data-id="${c.id}">Retomar</button>`:`<button class="btn s" data-ca="pause" data-id="${c.id}">Pausar</button>`}<button class="btn s" data-ca="shift" data-id="${c.id}">Reprogramar</button><button class="btn s" data-cv="${c.id}">Ver publicações</button><button class="btn s d" data-ca="cancel" data-id="${c.id}">Cancelar</button>`:''}</div></div>`).join('')||'<p class="mut">Nenhuma campanha ainda.</p>'}</div>
+ <div class="sec"><h2>Campanhas patrocinadas (anúncios pagos na Meta)</h2><p class="mut sm">Etapa 2 — ainda não disponível. Vai usar a Meta Marketing API, com orçamento, região, duração e objetivo, e nunca vai gerar cobrança sem a sua autorização expressa. Vai precisar também da permissão <code>ads_management</code> e de uma conta de anúncios.</p></div>`);
+ $('#nc').onclick=campForm;
+ document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=async()=>{const l=(await api('/api/admin/mkt/posts?campaign='+b.dataset.cv)).posts;const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="sheet"><div class="row sp"><h1 style="font-size:20px">Publicações da campanha</h1><button class="btn s" id="cv_x">Fechar</button></div><div class="list">${l.map(p=>`<div class="it">${thumb(p)}<div class="grow"><div class="clamp">${esc(p.title||p.caption)}</div><div class="xs mut">${fmt(p.at)} · ${AUD[p.audience]||''}</div></div>${chip(p.status)}<button class="btn s" data-open="${p.id}">Abrir</button></div>`).join('')}</div></div>`;document.body.appendChild(d);d.querySelector('#cv_x').onclick=()=>d.remove();
+  d.querySelectorAll('[data-open]').forEach(x=>x.onclick=async()=>{d.remove();const r=await api('/api/admin/mkt/posts/'+x.dataset.open);openSheet(r.post)})});
+ document.querySelectorAll('[data-ca]').forEach(b=>b.onclick=async()=>{const a=b.dataset.ca;let body={};
+  if(a==='cancel'&&!confirm('Cancelar a campanha? As publicações ainda não publicadas serão canceladas.'))return;
+  if(a==='shift'){const v=prompt('Mover as publicações não publicadas quantos dias? (ex.: 3 ou -2)','1');if(v===null)return;body={days:+v}}
+  try{const r=await api(`/api/admin/mkt/campaigns/${b.dataset.id}/${a}`,{method:'POST',body:JSON.stringify(body)});toast(a==='approve'?`${r.campaign.lastApproved||0} aprovadas`:'Feito');pCampaigns()}catch(e){toast(e.message)}});
+ if(CAMPS.some(c=>c.status==='generating'))setTimeout(()=>{if(page==='campaigns'&&!document.querySelector('.ov'))pCampaigns()},8000)}
+function campForm(){const d=document.createElement('div');d.className='ov';const today=new Date().toISOString().slice(0,10);
+ d.innerHTML=`<div class="sheet"><div class="row sp"><h1 style="font-size:22px">Nova automação</h1><button class="btn s" id="c_x">Fechar</button></div>
+ <div class="f"><label for="c_name">Nome da campanha</label><input id="c_name" placeholder="Ex.: Lançamento dezembro"></div>
+ <div class="f"><label for="c_cmd">Comando para a IA</label><textarea id="c_cmd" placeholder="Ex.: Crie 30 publicações para o Clean Connect USA, sendo 10 destinadas às donas de empresas, 10 aos clientes, 5 às funcionárias e 5 às Helpers…"></textarea></div>
+ <div class="f"><label>Modo</label>${[['manual','Manual — a IA cria rascunhos, você publica'],['semi','Semiautomático — a IA cria e programa, você aprova'],['auto','Automático — a IA cria e publica sozinha nas regras abaixo']].map(([k,l],i)=>`<label class="ck" style="display:flex"><input type="radio" name="c_mode" value="${k}" ${i===1?'checked':''}> ${l}</label>`).join('')}</div>
+ <div class="g4"><div class="f"><label for="c_n">Total</label><input id="c_n" type="number" min="1" max="60" value="30"></div>${['company','client','employee','helper'].map(k=>`<div class="f"><label for="c_m_${k}">${AUD[k]}</label><input id="c_m_${k}" type="number" min="0" max="60" value="${{company:10,client:10,employee:5,helper:5}[k]}"></div>`).join('')}</div>
+ <div class="f"><label>Idiomas</label>${[['en','Inglês'],['pt','Português'],['es','Espanhol']].map(([k,l])=>`<label class="ck"><input type="checkbox" data-cl="${k}" ${k!=='es'?'checked':''}> ${l}</label>`).join('')}</div>
+ <div class="f"><label>Redes</label>${Object.entries(NET).map(([k,l])=>`<label class="ck"><input type="checkbox" data-cn="${k}" checked> ${l}</label>`).join('')}</div>
+ <div class="g2"><div class="f"><label for="c_type">Tipo de conteúdo</label><select id="c_type"><option value="post">Publicação com imagem</option><option value="story">Story</option></select></div><div class="f"><label for="c_shape">Formato da arte</label><select id="c_shape"><option value="square">Quadrado</option><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></div></div>
+ <div class="f"><label>Dias da semana</label>${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((l,i)=>`<label class="ck"><input type="checkbox" data-cd="${i}" checked> ${l}</label>`).join('')}</div>
+ <div class="g2"><div class="f"><label for="c_times">Horários (Nova York), separados por vírgula</label><input id="c_times" value="10:00, 18:30"></div><div class="f"><label for="c_gap">Intervalo mínimo entre publicações (horas)</label><input id="c_gap" type="number" min="0" value="4"></div></div>
+ <div class="g3"><div class="f"><label for="c_pd">Máx. por dia</label><input id="c_pd" type="number" min="1" max="10" value="1"></div><div class="f"><label for="c_pw">Máx. por semana</label><input id="c_pw" type="number" min="0" placeholder="sem limite"></div><div class="f"><label for="c_pm">Máx. por mês</label><input id="c_pm" type="number" min="0" placeholder="sem limite"></div></div>
+ <div class="g2"><div class="f"><label for="c_start">Início</label><input id="c_start" type="date" value="${today}"></div><div class="f"><label for="c_end">Encerramento</label><input id="c_end" type="date"></div></div>
+ <label class="ck"><input type="checkbox" id="c_img" checked> Criar uma imagem profissional com IA para cada publicação</label><p class="xs dim" id="c_cost"></p>
+ <label class="ck"><input type="checkbox" id="c_link"> Incluir link de cadastro rastreável</label>
+ <div class="row" style="margin-top:16px"><button class="btn p" id="c_go">Criar campanha</button></div><p class="xs dim">A IA usa a sua identidade visual (Configurações). Tudo fica no calendário e pode ser editado, pausado, reprogramado ou cancelado.</p></div>`;
+ document.body.appendChild(d);const cost=()=>{const n=+d.querySelector('#c_n').value||0;d.querySelector('#c_cost').textContent=d.querySelector('#c_img').checked?`Estimativa: cerca de US$ ${(n*0.015).toFixed(2)} a US$ ${(n*0.05).toFixed(2)} em imagens (depende do modelo e da qualidade). O limite mensal de gastos é respeitado.`:''};cost();d.querySelector('#c_n').oninput=cost;d.querySelector('#c_img').onchange=cost;
+ d.querySelector('#c_x').onclick=()=>d.remove();
+ d.querySelector('#c_go').onclick=async()=>{const g=id=>d.querySelector(id).value;const b=d.querySelector('#c_go');
+  const body={name:g('#c_name'),command:g('#c_cmd'),mode:d.querySelector('[name=c_mode]:checked').value,rules:{count:+g('#c_n'),mix:Object.fromEntries(['company','client','employee','helper'].map(k=>[k,+g('#c_m_'+k)||0])),langs:[...d.querySelectorAll('[data-cl]:checked')].map(x=>x.dataset.cl),networks:[...d.querySelectorAll('[data-cn]:checked')].map(x=>x.dataset.cn),
+   type:g('#c_type'),shape:g('#c_shape'),days:[...d.querySelectorAll('[data-cd]:checked')].map(x=>+x.dataset.cd),times:g('#c_times').split(',').map(s=>s.trim()).filter(Boolean).map(s=>s.length===4?'0'+s:s),intervalHours:+g('#c_gap'),perDay:+g('#c_pd'),perWeek:+g('#c_pw')||0,perMonth:+g('#c_pm')||0,start:g('#c_start'),end:g('#c_end'),images:d.querySelector('#c_img').checked,link:d.querySelector('#c_link').checked}};
+  if(body.mode==='auto'&&!confirm('Modo automático: a IA vai publicar sozinha nos horários definidos, sem pedir aprovação. Confirmar?'))return;
+  b.disabled=true;b.innerHTML='<span class="spin"></span> Enviando…';try{await api('/api/admin/mkt/campaigns',{method:'POST',body:JSON.stringify(body)});d.remove();toast('A IA está criando as publicações. Isso pode levar alguns minutos.');pCampaigns()}catch(e){toast(e.message);b.disabled=false;b.textContent='Criar campanha'}}}
+
+/* ---------- internal ads ---------- */
+function pAds(){M(`<h1>Publicidades internas</h1><p class="sub">Anúncios que aparecem dentro do aplicativo e do site.</p>
+ <div class="panel"><p>Hoje os anúncios internos são cadastrados no painel admin, na aba <b style="font-weight:500">Publicidades</b> (imagens e vídeos, link, datas de início e fim, ativar/desativar).</p><a class="btn" href="../">Abrir Publicidades no painel admin</a></div>
+ <div class="sec"><h2>Etapa 2 — ainda não disponível</h2><p class="mut sm">Cadastro de vários anúncios de uma vez; PDFs e áudios; botões de acesso rápido; tempo e frequência de exibição; limite de visualizações por usuário; público (donas de empresa, clientes, funcionárias, Helpers, planos e regiões) e fila automática sem repetição excessiva.</p></div>`)}
+
+/* ---------- library ---------- */
+async function pLibrary(){LIB=LIB||(await api('/api/admin/mkt/library')).items;
+ M(`<div class="row sp"><div><h1>Biblioteca de imagens e vídeos</h1><p class="sub">${LIB.length} arquivo(s). Enviados por você e criados pela IA.</p></div><div class="row"><label class="btn" style="margin:0">Enviar arquivos<input type="file" id="l_up" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden></label></div></div>
+ <div class="panel"><div class="row"><input id="l_pr" class="grow" placeholder="Descreva uma imagem para a IA criar (ex.: cozinha impecável com luz natural, estilo premium)"><select id="l_sh" style="width:auto"><option value="square">Quadrada</option><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select><button class="btn p" id="l_ai">Criar com IA</button></div></div>
+ <div class="lib">${LIB.map(m=>`<div class="c" style="cursor:default"><div class="im">${m.type.startsWith('video/')?`<video src="${murl(m.id)}" controls preload="metadata" playsinline></video>`:`<a href="${murl(m.id)}" target="_blank" rel="noopener"><img src="${murl(m.id)}" alt="" loading="lazy"></a>`}</div><div class="t row sp"><span class="grow" style="overflow:hidden;text-overflow:ellipsis">${m.source==='ai'?'IA · ':''}${esc(m.name||'')}</span><button class="btn s d" style="min-height:24px;padding:2px 8px" data-ld="${m.id}">Excluir</button></div></div>`).join('')||'<p class="mut">Vazia.</p>'}</div>`);
+ $('#l_up').onchange=async e=>{for(const f of e.target.files){toast('Enviando '+f.name+'…');try{await upload(f)}catch(x){toast(x.message)}}LIB=null;pLibrary()};
+ $('#l_ai').onclick=async()=>{const pr=$('#l_pr').value.trim();if(!pr)return toast('Descreva a imagem.');const b=$('#l_ai');b.disabled=true;b.innerHTML='<span class="spin"></span> Criando…';try{await api('/api/admin/mkt/ai/image',{method:'POST',body:JSON.stringify({prompt:pr,shape:$('#l_sh').value})});LIB=null;pLibrary()}catch(e){toast(e.message);b.disabled=false;b.textContent='Criar com IA'}};
+ document.querySelectorAll('[data-ld]').forEach(b=>b.onclick=async()=>{if(!confirm('Excluir este arquivo?'))return;try{await api('/api/admin/mkt/library/'+b.dataset.ld,{method:'DELETE'});LIB=null;pLibrary()}catch(e){toast(e.message)}})}
+
+/* ---------- social ---------- */
+async function pSocial(){META=await api('/api/admin/mkt/meta');const m=META;const q=new URLSearchParams(location.search);const flash=q.get('meta');if(flash){history.replaceState(null,'',location.pathname+'#social')}
+ M(`<h1>Redes sociais conectadas</h1><p class="sub">Facebook Business, páginas comerciais do Facebook e Instagram profissional, pela API oficial da Meta.</p>
+ ${flash?`<div class="need ${flash==='ok'?'ok':'bad'}">${{ok:'Conectado com sucesso.',denied:'A conexão foi cancelada na Meta.',expired:'O pedido expirou. Tente de novo.',error:'A Meta recusou: '+esc(q.get('msg')||'')}[flash]||''}</div>`:''}
+ ${!m.app?`<div class="sec"><h2>O que falta configurar</h2>
+  <div class="need">1. Crie um app em <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a> (tipo <b>Business</b>) e adicione os produtos <b>Facebook Login for Business</b> e <b>Instagram</b>.</div>
+  <div class="need">2. Em Facebook Login → Settings → <b>Valid OAuth Redirect URIs</b>, cole: <code>${esc(m.redirect)}</code></div>
+  <div class="need">3. No Render (cleanconnect-api → Environment), adicione <b>META_APP_ID</b> e <b>META_APP_SECRET</b> (App settings → Basic).</div>
+  <div class="need">4. O Instagram precisa ser conta <b>profissional</b> ligada a uma página do Facebook.</div>
+  <p class="xs dim">Enquanto o app estiver em modo de desenvolvimento, funciona para as contas de quem administra o app (você). Para outras pessoas, a Meta exige a revisão do app.</p></div>`:''}
+ ${m.app?`<div class="sec"><div class="row sp"><div><h2 style="margin:0">${m.connected&&!m.broken?'Conectado como '+esc(m.user&&m.user.name):'Não conectado'}</h2>${m.at?`<p class="xs mut">Desde ${fmt(m.at)}</p>`:''}</div><div class="row"><button class="btn p" id="mc">${m.connected?'Reconectar / adicionar contas':'Conectar Facebook e Instagram'}</button>${m.connected?'<button class="btn d" id="md">Desconectar</button>':''}</div></div>
+  ${m.broken?'<div class="need bad">Não foi possível ler os tokens salvos (a chave de criptografia mudou). Reconecte.</div>':''}
+  <p class="xs dim">Permissões pedidas: ${m.scopes.map(s=>`<code>${s}</code>`).join(' ')}</p><p class="xs dim">URL de retorno (Valid OAuth Redirect URI): <code>${esc(m.redirect)}</code></p></div>`:''}
+ ${m.pages.length?`<div class="sec"><h2>Contas que recebem publicações</h2><div class="list">${m.pages.map(p=>`<div class="it"><div class="grow">Facebook · ${esc(p.name)}</div><label class="ck" style="margin:0"><input type="checkbox" data-en="fb:${p.id}" ${m.enabled['fb:'+p.id]!==false?'checked':''}> Ativa</label></div>${p.ig?`<div class="it"><div class="grow">Instagram · @${esc(p.ig.username)} <span class="dim xs">(via ${esc(p.name)})</span></div><label class="ck" style="margin:0"><input type="checkbox" data-en="ig:${p.ig.id}" ${m.enabled['ig:'+p.ig.id]!==false?'checked':''}> Ativa</label></div>`:''}`).join('')}</div>
+  <p class="xs dim">Páginas sem Instagram listado: o Instagram não está ligado a essa página ou não é conta profissional.</p></div>`:''}
+ <div class="sec"><h2>O que a API permite</h2><p class="mut sm">Instagram: imagem, vídeo (publicado como Reel), carrossel (2 a 10), Stories (imagem ou vídeo). Facebook: texto, imagem, várias imagens, vídeo e Story de imagem. Legendas e hashtags nas duas redes. Uma publicação pode ir para as duas redes ao mesmo tempo.</p></div>`);
+ const mc=$('#mc');if(mc)mc.onclick=async()=>{try{const r=await api('/api/admin/mkt/meta/connect',{method:'POST',body:'{}'});location.href=r.url}catch(e){toast(e.message)}};
+ const md=$('#md');if(md)md.onclick=async()=>{if(!confirm('Desconectar Facebook e Instagram? As publicações programadas vão falhar até reconectar.'))return;await api('/api/admin/mkt/meta',{method:'DELETE'});pSocial()};
+ document.querySelectorAll('[data-en]').forEach(c=>c.onchange=async()=>{const en={};document.querySelectorAll('[data-en]').forEach(x=>en[x.dataset.en]=x.checked);await api('/api/admin/mkt/meta/enable',{method:'PUT',body:JSON.stringify({enabled:en})});toast('Salvo')})}
+
+/* ---------- assistant ---------- */
+const QUICK=['Crie uma campanha de 7 dias para atrair donas de empresas de limpeza','Escreva 3 legendas para clientes sobre agendar limpeza pelo app','Crie um roteiro de Reel de 20 segundos sobre a ALICE IA','Sugira os melhores horários para publicar nos EUA','Crie uma promoção para o plano Ouro (para eu aprovar)','Traduza para inglês e espanhol:','Monte um calendário de marketing para o próximo mês'];
+async function pAssistant(){CHATS=(await api('/api/admin/mkt/ai/chats')).chats;
+ M(`<h1>Assistente de marketing IA</h1><p class="sub">Conversa exclusiva do administrador, que conhece o Clean Connect USA. Responde em inglês, português ou espanhol.</p>
+ <div class="chat"><div class="hist"><button class="btn s" id="ch_new" style="width:100%;margin-bottom:10px">Nova conversa</button>${CHATS.map(c=>`<a href="#assistant" data-ch="${c.id}" class="${CHAT.id===c.id?'on':''}">${esc(c.title)}</a>`).join('')}</div>
+ <div><div class="msgs" id="msgs">${CHAT.messages.map((m,i)=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.content)}${m.role==='assistant'?`<div class="acts row"><button class="btn s" data-cp="${i}">Copiar</button><button class="btn s" data-dr="${i}">Criar rascunho com este texto</button></div>`:''}</div>`).join('')||`<p class="mut">Comece com uma sugestão ou escreva o que precisa.</p>`}</div>
+ <div class="composer"><div class="quick">${QUICK.map((q,i)=>`<button data-q="${i}">${esc(q)}</button>`).join('')}</div><div class="row" style="align-items:flex-end"><textarea id="ch_in" class="grow" placeholder="Escreva para a IA…"></textarea><button class="btn p" id="ch_go">Enviar</button></div><p class="xs dim" id="ch_sp"></p></div></div></div>`);
+ $('#ch_new').onclick=()=>{CHAT={id:'',messages:[]};pAssistant()};
+ document.querySelectorAll('[data-ch]').forEach(a=>a.onclick=async e=>{e.preventDefault();const r=await api('/api/admin/mkt/ai/chats/'+a.dataset.ch);CHAT={id:r.chat.id,messages:r.chat.messages};pAssistant()});
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#ch_in').value=QUICK[+b.dataset.q]+' ';$('#ch_in').focus()});
+ document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(CHAT.messages[+b.dataset.cp].content).then(()=>toast('Copiado'))});
+ document.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>openSheet({...blank(),caption:CHAT.messages[+b.dataset.dr].content.slice(0,2200)}));
+ const send=async()=>{const t=$('#ch_in').value.trim();if(!t||busy)return;busy=true;CHAT.messages.push({role:'user',content:t});const box=$('#msgs');box.insertAdjacentHTML('beforeend',`<div class="msg u">${esc(t)}</div><div class="msg a" id="thk"><span class="spin"></span></div>`);$('#ch_in').value='';window.scrollTo(0,document.body.scrollHeight);
+  try{const r=await api('/api/admin/mkt/ai/chat',{method:'POST',body:JSON.stringify({chatId:CHAT.id,messages:CHAT.messages})});CHAT.id=r.chatId;CHAT.messages.push({role:'assistant',content:r.text});busy=false;await pAssistant();$('#ch_sp').textContent=`Gasto com IA este mês: US$ ${r.spend.usd.toFixed(2)}`;window.scrollTo(0,document.body.scrollHeight)}
+  catch(e){CHAT.messages.pop();$('#thk').outerHTML=`<div class="msg a bad">${esc(e.message)}</div>`;busy=false}};
+ $('#ch_go').onclick=send;$('#ch_in').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))send()}}
+
+/* ---------- reports ---------- */
+async function pReports(){REP=await api('/api/admin/mkt/reports');const r=REP,t=r.totals;const mx=Math.max(1,...r.rows.slice(0,10).map(x=>x.s.reach||x.s.views||x.s.likes));
+ const fmax=Math.max(1,...r.followers.map(f=>f.n)),fmin=Math.min(...r.followers.map(f=>f.n),fmax);const W=600,H=120;
+ const line=r.followers.length>1?`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><polyline fill="none" stroke="url(#g)" stroke-width="2" points="${r.followers.map((f,i)=>`${(i/(r.followers.length-1))*W},${H-8-((f.n-fmin)/Math.max(1,fmax-fmin))*(H-16)}`).join(' ')}"/><defs><linearGradient id="g"><stop offset="0" stop-color="#E9A0BF"/><stop offset="1" stop-color="#9BB8EE"/></linearGradient></defs></svg><p class="xs mut">${r.followers[0].n} → ${r.followers[r.followers.length-1].n} seguidores (todas as contas)</p>`:'<p class="dim sm">O gráfico aparece depois de alguns dias com a Meta conectada (uma leitura por dia).</p>';
+ const smx=Math.max(1,...r.spends.map(s=>s.usd));
+ M(`<div class="row sp"><div><h1>Relatórios de desempenho</h1><p class="sub">Dados reais da Meta das publicações feitas pelo Studio.</p></div><div class="row"><button class="btn" id="rf">Atualizar dados da Meta</button><button class="btn p" id="an">Análise da IA</button></div></div>
+ <div class="sec g4">${[['reach','Alcance'],['views','Visualizações'],['likes','Curtidas'],['comments','Comentários'],['shares','Compartilhamentos'],['clicks','Cliques'],['saved','Salvamentos']].map(([k,l])=>`<div class="stat"><b>${(t[k]||0).toLocaleString('pt-BR')}</b><span>${l}</span></div>`).join('')}<div class="stat"><b>${r.signupTotal}</b><span>Cadastros vindos das campanhas</span></div></div>
+ <div id="anl"></div>
+ <div class="sec g2"><div><h2>Crescimento de seguidores (30 dias)</h2>${line}</div><div><h2>Investimento em IA (US$)</h2>${r.spends.map(s=>`<div class="bar"><span style="width:60px" class="mut">${s.m}</span><div class="tr"><i style="width:${s.usd/smx*100}%"></i></div><span style="width:56px;text-align:right">${s.usd.toFixed(2)}</span></div>`).join('')}<p class="xs dim">Anúncios pagos na Meta aparecem aqui na Etapa 2.</p></div></div>
+ <div class="sec"><h2>Publicações com melhor desempenho</h2>${r.rows.slice(0,10).map(x=>`<div class="bar"><span class="grow clamp" style="max-width:45%">${esc(x.title)}</span><div class="tr"><i style="width:${(x.s.reach||x.s.views||x.s.likes)/mx*100}%"></i></div><span class="xs mut" style="width:200px;text-align:right">alcance ${x.s.reach} · ♥ ${x.s.likes} · 💬 ${x.s.comments}</span>${x.url?`<a class="xs" href="${esc(x.url)}" target="_blank" rel="noopener">↗</a>`:''}</div>`).join('')||'<p class="dim sm">Nenhuma publicação publicada ainda.</p>'}</div>`);
+ $('#rf').onclick=async()=>{const b=$('#rf');b.disabled=true;b.innerHTML='<span class="spin"></span>';try{const x=await api('/api/admin/mkt/reports/refresh',{method:'POST'});toast(x.updated+' publicação(ões) atualizada(s)');pReports()}catch(e){toast(e.message);b.disabled=false}};
+ $('#an').onclick=async()=>{const b=$('#an');b.disabled=true;b.innerHTML='<span class="spin"></span>';try{const x=await api('/api/admin/mkt/ai/analyze',{method:'POST'});$('#anl').innerHTML=`<div class="panel" style="white-space:pre-wrap">${esc(x.text)}</div>`}catch(e){toast(e.message)}b.disabled=false;b.textContent='Análise da IA'}}
+
+/* ---------- settings + brand ---------- */
+async function pSettings(){const [s,b,lg]=await Promise.all([api('/api/admin/mkt/settings'),api('/api/admin/mkt/brand'),api('/api/admin/mkt/log')]);SET=s;BR=b.brand;const st=s.settings;
+ const env=(k,ok,what)=>`<div class="it"><div class="grow"><code>${k}</code><div class="xs mut">${what}</div></div><span class="sm ${ok?'ok':'warn'}">${ok?'Configurada':'Falta'}</span></div>`;
+ const intg=`<div class="sec"><h2>Integrações (variáveis no Render → cleanconnect-api → Environment)</h2><div class="list">${env('OPENAI_API_KEY',s.openai,'Assistente, legendas, roteiros, traduções e imagens')}${env('META_APP_ID',s.metaApp,'App da Meta para conectar Facebook e Instagram')}${env('META_APP_SECRET',s.metaSecret,'Segredo do app da Meta (nunca vai para o navegador)')}
+  <div class="it"><div class="grow"><code>MKT_ENC_KEY</code> <span class="dim xs">(opcional)</span><div class="xs mut">Chave própria para criptografar os tokens da Meta. Sem ela, usa TOKEN_SECRET. Se a chave mudar, será preciso reconectar a Meta.</div></div></div></div>
+  <p class="xs dim">As chaves ficam só no servidor. Os tokens da Meta são guardados criptografados (AES-256-GCM).</p></div>
+ <div class="sec"><h2>IA e limite de gastos</h2><p class="mut sm">Gasto este mês: <b style="font-weight:500;color:var(--ink)">US$ ${s.spend.usd.toFixed(2)}</b> · ${s.spend.calls} chamadas · ${s.spend.images} imagens. O valor é uma estimativa pelos preços abaixo; o valor oficial está no painel da OpenAI.</p>
+  <div class="g3"><div class="f"><label for="s_lim">Limite mensal (US$)</label><input id="s_lim" type="number" min="0" step="1" value="${st.monthlyLimit}"></div><div class="f"><label for="s_model">Modelo de texto</label><input id="s_model" value="${esc(st.model)}"></div><div class="f"><label for="s_imodel">Modelo de imagem</label><input id="s_imodel" value="${esc(st.imageModel)}"></div></div>
+  <div class="g4"><div class="f"><label for="s_pin">Texto: entrada (US$/1M)</label><input id="s_pin" type="number" step="0.01" value="${st.priceIn}"></div><div class="f"><label for="s_pout">Texto: saída (US$/1M)</label><input id="s_pout" type="number" step="0.01" value="${st.priceOut}"></div><div class="f"><label for="s_iin">Imagem: entrada (US$/1M)</label><input id="s_iin" type="number" step="0.01" value="${st.imgPriceIn}"></div><div class="f"><label for="s_iout">Imagem: saída (US$/1M)</label><input id="s_iout" type="number" step="0.01" value="${st.imgPriceOut}"></div></div>
+  <div class="g2"><div class="f"><label for="s_q">Qualidade das imagens</label><select id="s_q">${['low','medium','high'].map(q=>`<option ${st.imageQuality===q?'selected':''} value="${q}">${{low:'Baixa (mais barata)',medium:'Média',high:'Alta (mais cara)'}[q]}</option>`).join('')}</select></div><div class="f"><label for="s_tz">Fuso horário das automações</label><input id="s_tz" value="${esc(st.tz)}"></div></div>
+  <button class="btn p" id="s_save">Salvar</button></div>
+ <div class="sec"><h2>Histórico de operações</h2><div style="max-height:320px;overflow:auto">${lg.log.slice(0,120).map(l=>`<p class="xs ${l.type==='error'?'bad':'mut'}" style="margin:3px 0">${fmt(l.ts)} · ${esc(l.msg)}</p>`).join('')||'<p class="dim sm">Vazio.</p>'}</div></div>`;
+ const im=id=>id?`<img src="${murl(id)}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:'<span class="dim xs">nenhuma</span>';
+ const brand=`<div class="sec"><p class="mut sm">A IA usa estas referências em todas as legendas, campanhas e imagens.</p>
+  <div class="g2"><div class="f"><label for="b_name">Nome</label><input id="b_name" value="${esc(BR.name)}"></div><div class="f"><label for="b_dev">Desenvolvedora</label><input id="b_dev" value="${esc(BR.developer)}"></div></div>
+  <div class="g2"><div class="f"><label>Logomarca oficial do Clean Connect USA</label><div class="row">${im(BR.logo)}<label class="btn s" style="margin:0">Enviar<input type="file" data-lg="logo" accept="image/png,image/jpeg,image/webp" hidden></label></div></div><div class="f"><label>Logomarca da ONOOBI Technologies</label><div class="row">${im(BR.devLogo)}<label class="btn s" style="margin:0">Enviar<input type="file" data-lg="devLogo" accept="image/png,image/jpeg,image/webp" hidden></label></div></div></div>
+  <div class="f"><label for="b_colors">Cores oficiais (hex, separadas por vírgula)</label><div class="row">${BR.colors.map(c=>`<span style="width:22px;height:22px;border-radius:6px;background:${esc(c)};border:1px solid var(--line2)"></span>`).join('')}<input id="b_colors" class="grow" value="${esc(BR.colors.join(', '))}"></div></div>
+  <div class="g2"><div class="f"><label for="b_fonts">Fontes</label><input id="b_fonts" value="${esc(BR.fonts)}"></div><div class="f"><label for="b_voice">Tom de voz</label><input id="b_voice" value="${esc(BR.voice)}"></div></div>
+  <div class="f"><label for="b_slog">Slogans (um por linha)</label><textarea id="b_slog">${esc(BR.slogans.join('\n'))}</textarea></div>
+  <div class="f"><label for="b_style">Estilo visual das imagens</label><textarea id="b_style">${esc(BR.style)}</textarea></div>
+  <div class="f"><label for="b_about">Sobre a plataforma (funcionalidades, planos, benefícios)</label><textarea id="b_about" style="min-height:150px">${esc(BR.about)}</textarea></div>
+  <div class="g2"><div class="f"><label for="b_alice">Alice IA</label><textarea id="b_alice">${esc(BR.alice)}</textarea></div><div class="f"><label for="b_gih">Gih IA</label><textarea id="b_gih">${esc(BR.gih)}</textarea></div></div>
+  <div class="f"><label for="b_tpl">Modelos de publicações (nome: texto — um por linha)</label><textarea id="b_tpl" style="min-height:130px">${esc((BR.templates||[]).map(t=>t.name+': '+t.text.replace(/\n/g,' ')).join('\n'))}</textarea></div>
+  <div class="f"><label>Imagens institucionais</label><div class="media">${(BR.images||[]).map((id,i)=>`<div class="m"><img src="${murl(id)}" alt=""><button data-bi="${i}">×</button></div>`).join('')}</div><label class="btn s" style="margin-top:8px">Adicionar<input type="file" id="b_img" accept="image/png,image/jpeg,image/webp" multiple hidden></label></div>
+  <button class="btn p" id="b_save">Salvar identidade visual</button></div>`;
+ M(`<h1>Configurações</h1><p class="sub">Integrações, limites e identidade visual.</p><div class="tabs">${[['int','Integrações e IA'],['brand','Identidade visual']].map(([k,l])=>`<button class="${setTab===k?'on':''}" data-st="${k}">${l}</button>`).join('')}</div>${setTab==='int'?intg:brand}`);
+ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{setTab=b.dataset.st;pSettings()});
+ if(setTab==='int'){$('#s_save').onclick=async()=>{const g=id=>$(id).value;try{await api('/api/admin/mkt/settings',{method:'PUT',body:JSON.stringify({monthlyLimit:+g('#s_lim'),model:g('#s_model'),imageModel:g('#s_imodel'),priceIn:+g('#s_pin'),priceOut:+g('#s_pout'),imgPriceIn:+g('#s_iin'),imgPriceOut:+g('#s_iout'),imageQuality:g('#s_q'),tz:g('#s_tz')})});toast('Salvo')}catch(e){toast(e.message)}};return}
+ const saveB=async extra=>{const g=id=>$(id).value;const body={name:g('#b_name'),developer:g('#b_dev'),colors:g('#b_colors').split(',').map(s=>s.trim()).filter(Boolean),fonts:g('#b_fonts'),voice:g('#b_voice'),slogans:g('#b_slog').split('\n').map(s=>s.trim()).filter(Boolean),style:g('#b_style'),about:g('#b_about'),alice:g('#b_alice'),gih:g('#b_gih'),
+  templates:g('#b_tpl').split('\n').map(l=>{const i=l.indexOf(':');return i>0?{name:l.slice(0,i).trim(),text:l.slice(i+1).trim()}:null}).filter(Boolean),...(extra||{})};try{const r=await api('/api/admin/mkt/brand',{method:'PUT',body:JSON.stringify(body)});BR=r.brand;toast('Salvo');pSettings()}catch(e){toast(e.message)}};
+ $('#b_save').onclick=()=>saveB();
+ document.querySelectorAll('[data-lg]').forEach(i=>i.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const m=await upload(f);await saveB({[i.dataset.lg]:m.id})}catch(x){toast(x.message)}});
+ $('#b_img').onchange=async e=>{const ids=[...(BR.images||[])];for(const f of e.target.files){try{ids.push((await upload(f)).id)}catch(x){toast(x.message)}}await saveB({images:ids})};
+ document.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{const ids=[...BR.images];ids.splice(+b.dataset.bi,1);saveB({images:ids})})}
+
+render();
+}
+</script>
+</body>
+</html>

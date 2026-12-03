@@ -167,6 +167,7 @@ const ORDER=['company','client','employee','helper'];
 const ARROW='<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></i>';
 const $=s=>document.querySelector(s);let L=(()=>{try{return localStorage.getItem('ccl')}catch(e){return null}})()||((navigator.language||'').slice(0,2)==='pt'?'pt':(navigator.language||'').slice(0,2)==='es'?'es':'en');
 const qs=new URLSearchParams(location.search);
+try{const rf=qs.get('ref');if(/^mkt-[a-f0-9]{8}$/.test(rf||''))localStorage.setItem('cc_ref',rf)}catch(e){}
 let role=ORDER.concat('indep').includes(qs.get('role'))?qs.get('role'):'',mode=location.hash==='#signup'?'up':'in',pane='main',view='start',from='start';
 const resetTok=(location.hash.match(/^#reset=([\w-]{20,})/)||[])[1];if(resetTok){pane='reset';view='form'}
 const INVITE=(qs.get('invite')||'').toUpperCase().match(/^CC-INV-\d{6}$/)?.[0]||'';if(INVITE&&!role)role='employee';
@@ -203,7 +204,7 @@ document.addEventListener('click',e=>{
  const p=e.target.closest('[data-p]');if(p){pane=p.dataset.p;if(pane==='forgot')$('#fem').value=$('#em').value;document.querySelectorAll('.msg').forEach(x=>x.textContent='');$('#eout').innerHTML='';render()}});
 $('#f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#msg'),b=$('#go');
  if(mode==='up'){if(!$('#nm').value.trim())return say(msg,t.err.name_required);if($('#pw').value!==$('#pw2').value)return say(msg,t.mismatch);if(!$('#ph').value.replace(/\D/g,''))return say(msg,t.err.invalid_phone)}b.disabled=true;say(msg,t.wait,1);
- try{const j=await post('/api/auth/'+(mode==='in'?'login':'signup'),{name:$('#nm').value,email:$('#em').value,password:$('#pw').value,role,phone:$('#ph').value,lang:L});await enter(j,mode==='up')}
+ try{const j=await post('/api/auth/'+(mode==='in'?'login':'signup'),{name:$('#nm').value,email:$('#em').value,password:$('#pw').value,role,phone:$('#ph').value,lang:L,ref:(()=>{try{return localStorage.getItem('cc_ref')||''}catch(e){return ''}})()});await enter(j,mode==='up')}
  catch(x){say(msg,t.err[x.message]||t.err.net);b.disabled=false}});
 $('#pforgot').addEventListener('submit',async e=>{e.preventDefault();const t=T[L],msg=$('#fmsg'),em=$('#fem').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return say(msg,t.err.invalid_email);say(msg,t.wait,1);
  try{const j=await post('/api/auth/forgot',{email:em,lang:L});say(msg,j.mail?t.fOk:t.fOff,j.mail)}catch(x){say(msg,t.err[x.message]||t.err.net)}});

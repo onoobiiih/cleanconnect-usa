@@ -74,36 +74,42 @@ module.exports = function gih(ctx) {
   }
   const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/wav': 'wav', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac' };
   async function dump(dir, id, name) { const m = await store.getMedia(id); if (!m) throw new Error('missing media'); const f = path.join(dir, name + '.' + (EXT[m.type] || 'bin')); fs.writeFileSync(f, Buffer.from(m.data)); return f; }
+  // Low-memory render: each scene is encoded on its own (fade in/out), then the parts are joined
+  // without re-encoding and the audio is added. Peak memory stays small on a 512 MB server.
+  const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-threads', '2', '-x264-params', 'rc-lookahead=10:threads=2'];
   async function render(job) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gih-')); const [W, H] = FORMATS[job.format]; const FPS = 30, FADE = 0.5;
     try {
-      const args = ['-y', '-hide_banner', '-loglevel', 'error']; const fl = []; let n = 0; const sc = job.scenes;
+      const sc = job.scenes; const parts = [];
       for (let k = 0; k < sc.length; k++) {
-        const s = sc[k]; const D = s.dur;
+        const s = sc[k]; const D = Math.max(1, s.dur - (k < sc.length - 1 ? FADE : 0));
+        const args = ['-y', '-hide_banner', '-loglevel', 'error', '-filter_threads', '1']; const fl = []; let n = 0;
         if (s.clip) { args.push('-i', await dump(dir, s.clip, 'c' + k));
-          fl.push(`[${n}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},setsar=1,tpad=stop_mode=clone:stop_duration=${D},trim=0:${D},setpts=PTS-STARTPTS[b${k}]`); }
+          fl.push(`[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},setsar=1,tpad=stop_mode=clone:stop_duration=${D},trim=0:${D},setpts=PTS-STARTPTS[b]`); }
         else { args.push('-i', await dump(dir, s.bg, 'b' + k)); const fr = Math.round(D * FPS); const zin = k % 2 === 0;
-          fl.push(`[${n}:v]scale=${W * 2}:${H * 2}:force_original_aspect_ratio=increase,crop=${W * 2}:${H * 2},zoompan=z='${zin ? `min(1+0.10*on/${fr},1.10)` : `max(1.10-0.10*on/${fr},1.0)`}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${fr}:s=${W}x${H}:fps=${FPS},setsar=1,trim=0:${D},setpts=PTS-STARTPTS[b${k}]`); }
-        n++;
+          fl.push(`[0:v]scale=${Math.round(W * 1.5 / 2) * 2}:${Math.round(H * 1.5 / 2) * 2}:force_original_aspect_ratio=increase,crop=${Math.round(W * 1.5 / 2) * 2}:${Math.round(H * 1.5 / 2) * 2},zoompan=z='${zin ? `min(1+0.10*on/${fr},1.10)` : `max(1.10-0.10*on/${fr},1.0)`}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${fr}:s=${W}x${H}:fps=${FPS},setsar=1,trim=0:${D},setpts=PTS-STARTPTS[b]`); }
+        n = 1; let v = '[b]';
         if (s.ov) { args.push('-loop', '1', '-t', String(D), '-i', await dump(dir, s.ov, 'o' + k));
-          fl.push(`[${n}:v]scale=${W}:${H},format=rgba,fade=in:st=0.15:d=0.45:alpha=1[o${k}]`, `[b${k}][o${k}]overlay=0:0:shortest=1,fps=${FPS},format=yuv420p,settb=AVTB[s${k}]`); n++; }
-        else fl.push(`[b${k}]fps=${FPS},format=yuv420p,settb=AVTB[s${k}]`);
+          fl.push(`[1:v]scale=${W}:${H},format=rgba,fade=in:st=0.15:d=0.45:alpha=1[o]`, `[b][o]overlay=0:0:shortest=1[v]`); v = '[v]'; n = 2; }
+        const fades = [k > 0 ? `fade=t=in:st=0:d=${FADE / 2}` : '', k < sc.length - 1 ? `fade=t=out:st=${(D - FADE / 2).toFixed(3)}:d=${FADE / 2}` : ''].filter(Boolean);
+        fl.push(`${v}fps=${FPS},format=yuv420p${fades.length ? ',' + fades.join(',') : ''},settb=AVTB[vout]`);
+        const part = path.join(dir, `p${k}.mp4`);
+        args.push('-filter_complex', fl.join(';'), '-map', '[vout]', '-an', ...X264, '-r', String(FPS), '-t', D.toFixed(3), part);
+        await run(args, 4 * 60e3); parts.push(part);
+        try { for (const f of fs.readdirSync(dir)) if (/^[bco]\d+\./.test(f)) fs.rmSync(path.join(dir, f)); } catch (e) {}
       }
-      let last = 's0', off = 0;
-      for (let k = 1; k < sc.length; k++) { off += sc[k - 1].dur - FADE; fl.push(`[${last}][s${k}]xfade=transition=fade:duration=${FADE}:offset=${off.toFixed(3)}[x${k}]`); last = 'x' + k; }
+      const list = path.join(dir, 'list.txt'); fs.writeFileSync(list, parts.map(f => `file '${f}'`).join('\n'));
       const total = sc.reduce((a, s) => a + s.dur, 0) - FADE * (sc.length - 1);
-      fl.push(`[${last}]fps=${FPS},format=yuv420p[vout]`);
-      const aud = [];
+      const args = ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list]; const fl = []; const aud = []; let n = 1;
       if (job.music.style !== 'none') { args.push('-f', 'lavfi', '-t', total.toFixed(2), '-i', `aevalsrc='${musicExpr(job.music.style)}':s=44100:c=stereo`);
         fl.push(`[${n}:a]aecho=0.8:0.6:70|140:0.25|0.15,lowpass=f=5000,volume=${(job.music.vol * 2).toFixed(2)},afade=t=in:d=0.8,afade=t=out:st=${Math.max(0, total - 1.6).toFixed(2)}:d=1.5[am]`); aud.push('[am]'); n++; }
       if (job.voiceFile) { args.push('-i', job.voiceFile); fl.push(`[${n}:a]aresample=44100,adelay=350|350,volume=${(job.voiceVol * 1.6).toFixed(2)},apad,atrim=0:${total.toFixed(2)}[av]`); aud.push('[av]'); n++; }
       if (aud.length === 2) fl.push(`[am][av]amix=inputs=2:duration=first:normalize=0[aout]`);
       else if (aud.length === 1) fl.push(`${aud[0]}anull[aout]`);
       const out = path.join(dir, 'out.mp4');
-      args.push('-filter_complex', fl.join(';'), '-map', '[vout]');
-      if (aud.length) args.push('-map', '[aout]', '-c:a', 'aac', '-b:a', '128k');
-      args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-t', total.toFixed(2), '-movflags', '+faststart', out);
-      await run(args, 8 * 60e3);
+      if (fl.length) args.push('-filter_complex', fl.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '128k'); else args.push('-map', '0:v');
+      args.push('-c:v', 'copy', '-t', total.toFixed(2), '-movflags', '+faststart', out);
+      await run(args, 4 * 60e3);
       return fs.readFileSync(out);
     } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} }
   }
@@ -115,7 +121,7 @@ module.exports = function gih(ctx) {
     const k = 'gih:job:' + id; const job = await store.get(k, null);
     try {
       if (!job) throw new Error('gone');
-      job.status = 'rendering'; job.started = Date.now(); await store.set(k, job);
+      if ((job.tries || 0) >= 2) throw new Error('too_many_tries'); job.tries = (job.tries || 0) + 1; job.status = 'rendering'; job.started = Date.now(); await store.set(k, job);
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gihv-'));
       try {
         if (job.voice && job.voice.media) job.voiceFile = await dump(dir, job.voice.media, 'voice');

@@ -134,7 +134,7 @@ const thumb=p=>{const m=(p.media||[])[0];return `<div class="th">${m?m.type.star
 const toLocalInput=ms=>{if(!ms)return '';const d=new Date(ms);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 const MENU=[['overview','Visão geral'],['create','Criar publicação'],['scheduled','Publicações programadas'],['calendar','Calendário de marketing'],['campaigns','Campanhas publicitárias'],['ads','Publicidades internas'],['library','Biblioteca de imagens e vídeos'],['social','Redes sociais conectadas'],['assistant','Assistente de marketing IA'],['reports','Relatórios de desempenho'],['settings','Configurações']];
 let page=(location.hash.slice(1)||'overview');if(!MENU.some(m=>m[0]===page))page='overview';
-let OV=null,SET=null,BR=null,LIB=null,META=null,POSTS=null,CAMPS=null,CHATS=null,CHAT={id:'',messages:[]},REP=null,calMode='month',calRef=new Date(),schedFilter='',sheet=null,setTab='int',busy=false;
+let autoNew=true,OV=null,SET=null,BR=null,LIB=null,META=null,POSTS=null,CAMPS=null,CHATS=null,CHAT={id:'',messages:[]},REP=null,calMode='month',calRef=new Date(),schedFilter='',sheet=null,setTab='int',busy=false;
 
 function login(){app.innerHTML=`<div class="login"><img src="../../logo-dark.png" alt=""><h1 style="margin-top:16px">Marketing Studio IA</h1><p class="sub">Acesso do administrador</p><div class="f" style="text-align:left"><label for="pw">Senha do admin</label><input id="pw" type="password" autocomplete="current-password"></div><button class="btn p" style="width:100%" id="go">Entrar</button><p class="mut sm" id="msg"></p></div>`;
  const go=async()=>{$('#go').disabled=true;$('#msg').textContent='Entrando… (pode levar até 1 minuto se o servidor estiver acordando)';try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});tok=r.token;try{sessionStorage.setItem('cctok',tok)}catch(e){}render()}catch(e){const m=$('#msg');if(m)m.textContent=e.message==='wrong password'?'Senha incorreta.':e.message}const g=$('#go');if(g)g.disabled=false};
@@ -145,7 +145,7 @@ function render(){if(!tok)return login();
  if(sheet){drawSheet();$('#ov').onclick=e=>{if(e.target.id==='ov')closeSheet()}}
  const f={overview:pOverview,create:pCreate,scheduled:pScheduled,calendar:pCalendar,campaigns:pCampaigns,ads:pAds,library:pLibrary,social:pSocial,assistant:pAssistant,reports:pReports,settings:pSettings}[page];
  Promise.resolve(f()).catch(e=>{$('#main').innerHTML=`<h1>Erro</h1><p class="bad">${esc(e.message)}</p>`})}
-window.addEventListener('hashchange',()=>{page=location.hash.slice(1)||'overview';sheet=null;render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{page=location.hash.slice(1)||'overview';sheet=null;autoNew=true;render();window.scrollTo(0,0)});
 const M=html=>{$('#main').innerHTML=html+`<p class="foot">Marketing Studio IA · Developed by ONOOBI Technologies · © 2026 ONOOBI Technologies. All rights reserved.</p>`};
 
 /* ---------- overview ---------- */
@@ -227,7 +227,7 @@ function pickFromLib(done){const sel=[];const d=document.createElement('div');d.
 /* ---------- create ---------- */
 function pCreate(){M(`<h1>Criar publicação</h1><p class="sub">Escreva, gere com IA, escolha as redes e programe.</p><div class="panel"><p class="mut">O editor abre ao lado.</p><button class="btn p" id="nw">Nova publicação</button></div>
  <div class="sec"><h2>Modelos da identidade visual</h2><div id="tpl" class="list"><p class="dim sm">Carregando…</p></div></div>`);
- $('#nw').onclick=()=>openSheet(blank());if(!sheet)openSheet(blank());
+ $('#nw').onclick=()=>openSheet(blank());if(!sheet&&autoNew){autoNew=false;openSheet(blank())}
  api('/api/admin/mkt/brand').then(r=>{BR=r.brand;const t=BR.templates||[];$('#tpl').innerHTML=t.map((x,i)=>`<div class="it"><div class="grow"><b style="font-weight:500">${esc(x.name)}</b><div class="xs mut clamp">${esc(x.text)}</div></div><button class="btn s" data-tp="${i}">Usar</button></div>`).join('')||'<p class="dim sm">Nenhum modelo. Cadastre em Configurações → Identidade visual.</p>';
   document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>openSheet({...blank(),caption:t[+b.dataset.tp].text,title:t[+b.dataset.tp].name}))}).catch(()=>{})}
 

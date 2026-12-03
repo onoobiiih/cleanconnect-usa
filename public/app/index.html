@@ -297,7 +297,7 @@ details.hd>summary::-webkit-details-marker{display:none}details.hd>summary>span:
 {
 /* ================= i18n ================= */
 const T={
-slogan:"Clean smarter. Work better. Grow together.|Clean smarter. Work better. Grow together.|Clean smarter. Work better. Grow together.",
+rights:"All rights reserved.|Todos os direitos reservados.|Todos los derechos reservados.",slogan:"Clean smarter. Work better. Grow together.|Clean smarter. Work better. Grow together.|Clean smarter. Work better. Grow together.",
 welcome:"Welcome to CleanConnect|Bem-vinda ao CleanConnect|Bienvenida a CleanConnect",
 welcomeD:"Find trusted cleaners, grow your cleaning business and talk to anyone in your own language.|Encontre profissionais de confiança, faça sua companhia crescer e converse com qualquer pessoa no seu idioma.|Encuentra limpiadoras de confianza, haz crecer tu negocio y habla con cualquiera en tu idioma.",
 getStarted:"Get started|Começar|Empezar",continue:"Continue|Continuar|Continuar",back:"Back|Voltar|Atrás",
@@ -926,7 +926,7 @@ V.me=()=>{const p=myProfile();const r=ratingOf(ME);const plan=myPlan();const it=
  <button class="btn soft s" style="margin-top:6px" data-go="editProfile">${ic('user')} ${t('s_profile')}</button></div>
  <div class="card" style="margin-top:18px;padding:4px 16px">${isPro()?it('crown','t4',t('s_plan'),'data-go="plans"',`<span class="mut sm">${plan?pn(plan):'Free'}</span>`):''}${S.role==='client'?it('house','t1',t('s_homes'),'data-go="homes"'):''}${it('shield','t3',t('s_docs'),'data-go="verify"')}${isPro()||S.role==='client'?it('list','t2',t('s_hist'),'data-go="history"'):''}${isPro()||S.role==='helper'||S.role==='employee'?it('lang','t1','Clean English','data-go="english"'):''}</div>
  <div class="card" style="padding:4px 16px">${it('globe','t2',t('s_lang'),'data-act="langSheet"',`<span class="mut sm">${LN[S.lang].split(' ')[0]}</span>`)}${it('moon','t1',t('s_theme'),'data-act="themeSheet"',`<span class="mut sm">${t(S.theme==='light'?'lightM':S.theme==='dark'?'darkM':'auto')}</span>`)}${it('lock','t3',t('s_sec'),'data-go="security"')}${it('book','t4',t('s_help'),'data-go="academy"')}</div>
- <div class="card" style="padding:4px 16px">${it('refresh','t2',t('s_switch'),'data-act="switchRole"')}</div><p class="mut sm" style="text-align:center;margin-top:16px">CleanConnect USA · ${t('slogan')}</p>`};
+ <div class="card" style="padding:4px 16px">${it('refresh','t2',t('s_switch'),'data-act="switchRole"')}</div><p class="mut sm" style="text-align:center;margin-top:16px">CleanConnect USA · ${t('slogan')}<br><span style="font-size:11.5px;opacity:.8">© 2026 ONOOBI Technologies. ${t('rights')}</span></p>`};
 function profileForm(){const p=myProfile();const h=p.helper||{};const r=S.role;
  return `<div class="card">${fld('pf_n',t('yourName'),S.name)}${r==='company'?fld('pf_bz',t('bizName'),S.biz):''}<div class="g2">${fld('pf_z',t('zip'),p.zip||'','text','inputmode="numeric" maxlength="5"')}${sel('pf_s',t('state'),opt(STATES,p.st||'FL'))}</div>${fld('pf_c',t('city'),p.city||'')}
  ${r==='employee'?(accTok?'':fld('pf_co',t('teamCode'),p.company||'','text','autocapitalize="off"'))+fld('pf_rt',t('hourly'),p.rate||'','number','min="0"'):''}

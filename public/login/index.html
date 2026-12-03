@@ -23,8 +23,9 @@ body{min-height:100vh;min-height:100dvh;font:300 16px/1.55 "Plus Jakarta Sans",s
 [hidden]{display:none!important}
 .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin:1vh 0 0}
 .brand img{width:76px;height:76px;border-radius:50%;display:block}
-.pw{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.pw b{font-weight:500;color:var(--mut)}
+.pw{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#7D8496;font-weight:400;text-align:center}
+.pw b{font-weight:600;color:#C9CDD6;letter-spacing:.24em}
+.copy{margin-top:18px;font-size:11px;letter-spacing:.04em;color:var(--dim);text-align:center}
 h1{font-weight:300;font-size:clamp(28px,8vw,34px);line-height:1.18;letter-spacing:-.02em;margin:0}
 h1 em{font-style:normal;font-weight:500;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--mut);font-size:15.5px;margin:12px 0 0}
@@ -91,12 +92,12 @@ input[type=file]::file-selector-button{font:500 13px inherit;color:var(--ink);ba
 <main class="box">
 
 <section class="v" id="vStart">
- <div class="brand"><img src="../logo-dark.png" alt="CleanConnect USA" width="76" height="76"><div class="pw">Powered by <b>Alice IA</b> &amp; <b>Gih IA</b></div></div>
+ <div class="brand"><img src="../logo-dark.png" alt="CleanConnect USA" width="76" height="76"><div class="pw"><span id="devBy"></span> <b>ONOOBI Technologies</b></div></div>
  <div class="hero"><h1 id="sH"></h1><p class="lead" id="sL"></p></div>
  <p class="q" id="sQ"></p>
  <div class="list" id="opts"></div>
  <div class="foot"><span id="hasAcc"></span> <button class="link" data-go="in" id="sIn"></button>
-  <div class="lang"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div></div>
+  <div class="lang"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div><p class="copy cpy"></p></div>
 </section>
 
 <section class="v" id="vRole" hidden>
@@ -119,7 +120,7 @@ input[type=file]::file-selector-button{font:500 13px inherit;color:var(--ink);ba
  <form class="pane" id="pforgot" hidden novalidate><h2 data-t="fTitle"></h2><p data-t="fSub"></p><label for="fem" data-t="email"></label><input id="fem" type="email" autocomplete="email" inputmode="email" maxlength="120"><div class="msg" id="fmsg" role="status"></div><button class="btn p" data-t="fBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
  <form class="pane" id="pfindmail" hidden novalidate><h2 data-t="eTitle"></h2><p data-t="eSub"></p><label for="eph" data-t="phone"></label><input id="eph" type="tel" inputmode="tel" maxlength="20" placeholder="(555) 123-4567"><div id="eout"></div><div class="msg" id="emsg" role="status"></div><button class="btn p" data-t="eBtn"></button><div class="small"><button type="button" data-p="main" data-t="back"></button></div></form>
  <form class="pane" id="preset" hidden novalidate><h2 data-t="rTitle"></h2><p data-t="rSub"></p><label for="rp1" data-t="newPass"></label><input id="rp1" type="password" autocomplete="new-password" maxlength="200"><label for="rp2" data-t="newPass2"></label><input id="rp2" type="password" autocomplete="new-password" maxlength="200"><div class="msg" id="rmsg" role="status"></div><button class="btn p" data-t="rBtn"></button></form>
- <div class="lang" style="margin-top:28px"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div>
+ <div class="lang" style="margin-top:28px"><button data-l="en">English</button><em>·</em><button data-l="pt">Português</button><em>·</em><button data-l="es">Español</button></div><p class="copy cpy"></p>
 </section>
 
 </main>
@@ -147,17 +148,17 @@ es:{in:"Entrar",up:"Crear cuenta",hIn:"Bienvenida de nuevo",hUp:"Crea tu cuenta"
  err:{wrong_login:"Correo o contraseña incorrectos.",email_exists:"Este correo ya tiene cuenta. Entra.",invalid_email:"Escribe un correo válido.",weak_password:"Usa al menos 8 caracteres.",name_required:"Escribe tu nombre.",too_many:"Demasiados intentos. Espera 15 minutos.",suspended:"Esta cuenta está suspendida. Habla con Soporte.",invalid_phone:"Escribe el celular completo.",link_expired:"Este enlace venció. Pide uno nuevo.",net:"Sin conexión. Intenta de nuevo."}}};
 
 const X={
-en:{sH:"We connect people and <em>simplify cleaning.</em>",sL:"A smart platform for companies, professionals and clients.",sQ:"How would you like to start?",hasAcc:"Already have an account?",sIn:"Sign in",bk:"Back",rUp:"Create account",rIn:"I already have an account",
+en:{devBy:"Developed by",cpy:"© 2026 ONOOBI Technologies. All rights reserved.",sH:"We connect people and <em>simplify cleaning.</em>",sL:"A smart platform for companies, professionals and clients.",sQ:"How would you like to start?",hasAcc:"Already have an account?",sIn:"Sign in",bk:"Back",rUp:"Create account",rIn:"I already have an account",
  R:{company:["I own a company","Organize, manage and grow your business.","Your company. Your next level.","Manage your team, schedule, communication and growth in one place."],
   client:["I'm a client","Find professionals and services more easily.","Your home in good hands.","Find services, book cleanings and talk to professionals with ease."],
   employee:["I'm an employee","Keep your work routine organized.","Your work, without the hassle.","Follow your schedule, clock in and talk to your company."],
   helper:["I'm a Helper","Connect with new opportunities.","New opportunities for your talent.","Show your experience and connect with people who need your work."]},eyeIn:"Welcome back",eyeUp:"New account"},
-pt:{sH:"Conectamos pessoas e <em>simplificamos a limpeza.</em>",sL:"Uma plataforma inteligente para empresas, profissionais e clientes.",sQ:"Como você deseja começar?",hasAcc:"Já possui uma conta?",sIn:"Entrar",bk:"Voltar",rUp:"Criar conta",rIn:"Já tenho conta",
+pt:{devBy:"Desenvolvido por",cpy:"© 2026 ONOOBI Technologies. Todos os direitos reservados.",sH:"Conectamos pessoas e <em>simplificamos a limpeza.</em>",sL:"Uma plataforma inteligente para empresas, profissionais e clientes.",sQ:"Como você deseja começar?",hasAcc:"Já possui uma conta?",sIn:"Entrar",bk:"Voltar",rUp:"Criar conta",rIn:"Já tenho conta",
  R:{company:["Sou dona de empresa","Organize, gerencie e expanda seu negócio.","Sua empresa. Seu próximo nível.","Gerencie equipe, agenda, comunicação e crescimento em um só lugar."],
   client:["Sou cliente","Encontre profissionais e serviços com mais praticidade.","Sua casa em boas mãos.","Encontre serviços, agende limpezas e fale com profissionais com facilidade."],
   employee:["Sou funcionária","Tenha sua rotina de trabalho mais organizada.","Seu trabalho, sem complicações.","Acompanhe agenda, registre ponto e fale com sua empresa."],
   helper:["Sou Helper","Conecte-se a novas oportunidades.","Novas oportunidades para o seu talento.","Mostre sua experiência e conecte-se com quem precisa do seu trabalho."]},eyeIn:"Bem-vinda de volta",eyeUp:"Nova conta"},
-es:{sH:"Conectamos personas y <em>simplificamos la limpieza.</em>",sL:"Una plataforma inteligente para empresas, profesionales y clientes.",sQ:"¿Cómo deseas empezar?",hasAcc:"¿Ya tienes una cuenta?",sIn:"Entrar",bk:"Volver",rUp:"Crear cuenta",rIn:"Ya tengo cuenta",
+es:{devBy:"Desarrollado por",cpy:"© 2026 ONOOBI Technologies. Todos los derechos reservados.",sH:"Conectamos personas y <em>simplificamos la limpieza.</em>",sL:"Una plataforma inteligente para empresas, profesionales y clientes.",sQ:"¿Cómo deseas empezar?",hasAcc:"¿Ya tienes una cuenta?",sIn:"Entrar",bk:"Volver",rUp:"Crear cuenta",rIn:"Ya tengo cuenta",
  R:{company:["Soy dueña de empresa","Organiza, gestiona y haz crecer tu negocio.","Tu empresa. Tu próximo nivel.","Gestiona equipo, agenda, comunicación y crecimiento en un solo lugar."],
   client:["Soy cliente","Encuentra profesionales y servicios con más facilidad.","Tu casa en buenas manos.","Encuentra servicios, agenda limpiezas y habla con profesionales fácilmente."],
   employee:["Soy empleada","Ten tu rutina de trabajo más organizada.","Tu trabajo, sin complicaciones.","Sigue tu agenda, registra tu horario y habla con tu empresa."],
@@ -173,7 +174,7 @@ if(!resetTok){if(INVITE){view='form';from='start'}else if(location.hash==='#sign
 try{if(localStorage.getItem('cc_token')&&location.hash!=='#switch'&&!resetTok){location.replace(INVITE?'../join/?c='+INVITE:'../app/');}}catch(e){}
 function render(){const t=T[L],x=X[L];document.documentElement.lang=L==='pt'?'pt-BR':L;
  $('#vStart').hidden=view!=='start';$('#vRole').hidden=view!=='role';$('#vForm').hidden=view!=='form';
- $('#sH').innerHTML=x.sH;$('#sL').textContent=x.sL;$('#sQ').textContent=x.sQ;$('#hasAcc').textContent=x.hasAcc;$('#sIn').textContent=x.sIn;
+ $('#devBy').textContent=x.devBy;document.querySelectorAll('.cpy').forEach(e=>e.textContent=x.cpy);$('#sH').innerHTML=x.sH;$('#sL').textContent=x.sL;$('#sQ').textContent=x.sQ;$('#hasAcc').textContent=x.hasAcc;$('#sIn').textContent=x.sIn;
  document.querySelectorAll('.bk').forEach(e=>e.textContent=x.bk);
  $('#opts').innerHTML=ORDER.map(k=>`<button class="opt" data-role="${k}"><span class="tx"><b>${x.R[k][0]}</b><span>${x.R[k][1]}</span></span>${ARROW}</button>`).join('');
  const R=x.R[role]||null;if(R){$('#rE').textContent=R[0];$('#rH').textContent=R[2];$('#rL').textContent=R[3]}$('#rUp').textContent=x.rUp;$('#rIn').textContent=x.rIn;
